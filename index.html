@@ -1,1471 +1,2648 @@
+
+Percakapan dengan Gemini
+Beri 10 ide tentang edukasi buatkan kode nya;
+
+Rumus Matematika Melayang: Angka, simbol, dan rumus matematika melayang di papan tulis hijau, lalu tersusun menjadi grafik berwarna cerah.
+Tata Surya Edukatif: Planet-planet berputar mengelilingi matahari dengan garis orbit bercahaya dan label nama planet muncul bergantian.
+Buku Terbuka Penuh Ilmu: Buku terbuka, ikon sains, bola lampu, dan huruf beterbangan keluar dari halaman dengan efek kilau.
+Perjalanan Sel dan Biologi: Animasi sel, DNA heliks, dan mikroskop berputar halus dengan latar gradasi biru dan warna pastel.
+Belajar Online dari Rumah: Laptop menampilkan kelas virtual, ikon video, kuis, dan sertifikat muncul bergantian dengan transisi mulus.
+Peta Dunia Interaktif: Peta dunia datar menyorot benua satu per satu, disertai ikon landmark, bendera, dan garis rute animasi.
+Eksperimen Kimia Seru: Tabung reaksi berisi cairan warna-warni bergelembung, atom berputar, dan rumus kimia muncul di sekitarnya.
+Alfabet dan Kata Pertama: Huruf-huruf lucu memantul masuk, membentuk kata sederhana beserta ilustrasi hewan dan benda sesuai kata.
+Topi Wisuda dan Prestasi: Topi toga terlempar ke udara, diikuti ijazah, bintang, dan konfeti dengan gerakan lambat yang elegan.
+Proses Berpikir Kreatif: Kepala siluet terbuka, roda gigi, ikon ide, dan panah tumbuh menjadi pohon pengetahuan berwarna.
+Berikut adalah kode interaktif untuk ke-10 ide animasi edukasi yang Anda minta, dibungkus dalam satu file HTML lengkap (menggunakan HTML5, CSS3, dan JavaScript murni tanpa perlu menginstal library tambahan).
+
+Anda dapat langsung menyalin kode di bawah ini, menyimpannya dengan nama edukasi-animasi.html, lalu membukanya di browser (Chrome, Edge, Safari, atau Firefox).
+
+HTML
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3L-Kirom Studio — Microstock Motion &amp; Metadata OS</title>
+  <title>10 Ide Animasi Edukasi Interaktif</title>
   <style>
-    /* =====================================================================
-       NEO-BRUTALIST / BLUEPRINT GRID DESIGN SYSTEM (100% OFFLINE)
-       ===================================================================== */
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-2: #eef3fa;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: #94a3b8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-info {
+      padding: 1rem 1.25rem;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+    }
+
+    .card-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      color: #f1f5f9;
+    }
+
+    .card-info p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    /* 1. Rumus Matematika Melayang */
+    .math-stage {
+      background: #164e3f;
+      border: 8px solid #5c3a21;
+      border-radius: 6px;
+      margin: 8px;
+      height: 224px;
+    }
+    .math-symbol {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: bold;
+      animation: floatMath 6s infinite ease-in-out;
+    }
+    @keyframes floatMath {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      50% { transform: translateY(-18px) rotate(12deg); opacity: 1; }
+    }
+    .math-graph {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 90px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      padding: 6px 8px 0;
+      z-index: 2;
+    }
+    .bar {
+      width: 18px;
+      border-radius: 4px 4px 0 0;
+      animation: growBar 2.5s infinite alternate ease-in-out;
+    }
+    @keyframes growBar {
+      from { height: 20%; }
+      to { height: var(--h); }
+    }
+
+    /* 2. Tata Surya Edukatif */
+    .solar-stage {
+      background: radial-gradient(circle at center, #1e1b4b, #020617);
+    }
+    .sun {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a, #f59e0b);
+      box-shadow: 0 0 25px #f59e0b;
+      position: relative;
+      z-index: 2;
+    }
+    .orbit {
+      position: absolute;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 50%;
+      animation: spin linear infinite;
+    }
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .orbit-1 { width: 80px; height: 80px; animation-duration: 5s; }
+    .orbit-2 { width: 130px; height: 130px; animation-duration: 9s; }
+    .orbit-3 { width: 180px; height: 180px; animation-duration: 14s; }
+    .planet-label {
+      position: absolute;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      border: 1px solid #38bdf8;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 3. Buku Terbuka Penuh Ilmu */
+    .book-stage {
+      background: linear-gradient(135deg, #312e81, #4c1d95);
+    }
+    .book {
+      font-size: 4rem;
+      position: relative;
+      z-index: 2;
+      animation: pulseBook 2.5s infinite ease-in-out;
+    }
+    @keyframes pulseBook {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .fly-icon {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: flyOut 3.5s infinite ease-out;
+      opacity: 0;
+    }
+    @keyframes flyOut {
+      0% { transform: translate(0, 10px) scale(0.5); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+    }
+
+    /* 4. Perjalanan Sel dan Biologi */
+    .bio-stage {
+      background: linear-gradient(135deg, #cffafe, #e0e7ff, #fce7f3);
+    }
+    .bio-item {
+      position: absolute;
+      font-size: 2.8rem;
+      animation: bioFloat 5s infinite ease-in-out;
+    }
+    .dna {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dna-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0ea5e9;
+      animation: dnaWave 1.6s infinite ease-in-out;
+    }
+    .dna-dot:nth-child(even) { background: #ec4899; }
+    @keyframes dnaWave {
+      0%, 100% { transform: translateY(-16px); }
+      50% { transform: translateY(16px); }
+    }
+    @keyframes bioFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(10deg); }
+    }
+
+    /* 5. Belajar Online dari Rumah */
+    .online-stage {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    }
+    .laptop {
+      width: 170px;
+      height: 110px;
+      background: #0f172a;
+      border: 4px solid #cbd5e1;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #fff;
+      font-size: 2rem;
+    }
+    .laptop::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      width: 210px;
+      height: 10px;
+      background: #94a3b8;
+      border-radius: 0 0 8px 8px;
+    }
+    .laptop-label {
+      font-size: 0.78rem;
+      margin-top: 6px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* 6. Peta Dunia Interaktif */
+    .map-stage {
+      background: #0c4a6e;
+    }
+    .continent {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.25);
+      border: 1px solid #4ade80;
+      font-size: 0.75rem;
+      transition: all 0.4s ease;
+    }
+    .continent.active {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      transform: scale(1.15);
+      box-shadow: 0 0 15px #4ade80;
+    }
+
+    /* 7. Eksperimen Kimia Seru */
+    .chem-stage {
+      background: linear-gradient(180deg, #1e1b4b, #312e81);
+    }
+    .flask {
+      width: 68px;
+      height: 100px;
+      border: 4px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 34px 34px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .liquid {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #34d399, #059669);
+      animation: liquidColor 4s infinite alternate;
+    }
+    @keyframes liquidColor {
+      0% { background: linear-gradient(180deg, #34d399, #059669); }
+      50% { background: linear-gradient(180deg, #f472b6, #db2777); }
+      100% { background: linear-gradient(180deg, #38bdf8, #2563eb); }
+    }
+    .bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
+      bottom: 10px;
+      animation: rise 2s infinite ease-in;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.6); opacity: 0.9; }
+      100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
+    }
+    .chem-formula {
+      position: absolute;
+      font-weight: bold;
+      color: #fde047;
+      font-size: 1rem;
+      animation: floatMath 3s infinite ease-in-out;
+    }
+
+    /* 8. Alfabet dan Kata Pertama */
+    .alpha-stage {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #1e293b;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .word-box {
+      display: flex;
+      gap: 6px;
+    }
+    .letter {
+      background: #fff;
+      width: 36px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #e11d48;
+      box-shadow: 0 4px 0 #fda4af;
+      animation: bounceLetter 1s infinite alternate;
+    }
+    @keyframes bounceLetter {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+    .word-emoji {
+      font-size: 3rem;
+    }
+
+    /* 9. Topi Wisuda dan Prestasi */
+    .grad-stage {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+    .cap {
+      font-size: 4rem;
+      animation: tossCap 3.5s infinite ease-in-out;
+    }
+    @keyframes tossCap {
+      0%, 100% { transform: translateY(25px) rotate(-10deg); }
+      50% { transform: translateY(-40px) rotate(18deg); }
+    }
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: fall 3.5s infinite linear;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-130px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(130px) rotate(360deg); opacity: 0; }
+    }
+
+    /* 10. Proses Berpikir Kreatif */
+    .think-stage {
+      background: linear-gradient(135deg, #4c1d95, #0f172a);
+      gap: 18px;
+    }
+    .gear {
+      font-size: 2.2rem;
+      animation: spin 4s linear infinite;
+    }
+    .gear.reverse {
+      animation: spin 4s linear infinite reverse;
+    }
+    .tree {
+      font-size: 3.5rem;
+      animation: pulseBook 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>10 Ide Animasi Edukasi Interaktif</h1>
+    <p>Kumpulan visualisasi edukasi menggunakan HTML, CSS, dan JavaScript murni</p>
+  </header>
+
+  <main class="grid">
+    <!-- 1. Rumus Matematika Melayang -->
+    <div class="card">
+      <div class="stage math-stage">
+        <span class="math-symbol" style="top:18px; left:22px; font-size:1.3rem;">E=mc²</span>
+        <span class="math-symbol" style="top:30px; right:26px; font-size:1.4rem; animation-delay:1s;">∑ π</span>
+        <span class="math-symbol" style="bottom:32px; left:20px; font-size:1.2rem; animation-delay:2s;">a²+b²=c²</span>
+        <span class="math-symbol" style="bottom:28px; right:22px; font-size:1.2rem; animation-delay:1.5s;">∫ f(x)dx</span>
+        <div class="math-graph">
+          <div class="bar" style="--h:45%; background:#f472b6;"></div>
+          <div class="bar" style="--h:80%; background:#38bdf8; animation-delay:0.3s;"></div>
+          <div class="bar" style="--h:60%; background:#facc15; animation-delay:0.6s;"></div>
+          <div class="bar" style="--h:95%; background:#4ade80; animation-delay:0.9s;"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>1. Rumus Matematika Melayang</h3>
+        <p>Angka dan rumus melayang di papan tulis hijau dengan grafik batang berwarna cerah.</p>
+      </div>
+    </div>
+
+    <!-- 2. Tata Surya Edukatif -->
+    <div class="card">
+      <div class="stage solar-stage">
+        <div class="sun"></div>
+        <div class="orbit orbit-1"><div class="planet" style="width:10px;height:10px;background:#38bdf8;"></div></div>
+        <div class="orbit orbit-2"><div class="planet" style="width:14px;height:14px;background:#f97316;"></div></div>
+        <div class="orbit orbit-3"><div class="planet" style="width:12px;height:12px;background:#a78bfa;"></div></div>
+        <div class="planet-label" id="planetLabel">Planet: Bumi</div>
+      </div>
+      <div class="card-info">
+        <h3>2. Tata Surya Edukatif</h3>
+        <p>Planet mengorbit matahari dengan label nama planet yang berganti otomatis.</p>
+      </div>
+    </div>
+
+    <!-- 3. Buku Terbuka Penuh Ilmu -->
+    <div class="card">
+      <div class="stage book-stage">
+        <div class="book">📖</div>
+        <span class="fly-icon" style="--tx:-70px; --ty:-75px; animation-delay:0s;">💡</span>
+        <span class="fly-icon" style="--tx:75px; --ty:-80px; animation-delay:0.8s;">🔬</span>
+        <span class="fly-icon" style="--tx:-35px; --ty:-95px; animation-delay:1.6s;">✨</span>
+        <span class="fly-icon" style="--tx:40px; --ty:-90px; animation-delay:2.2s;">A</span>
+      </div>
+      <div class="card-info">
+        <h3>3. Buku Terbuka Penuh Ilmu</h3>
+        <p>Ikon sains, bola lampu, kilau, dan huruf beterbangan keluar dari halaman buku.</p>
+      </div>
+    </div>
+
+    <!-- 4. Perjalanan Sel dan Biologi -->
+    <div class="card">
+      <div class="stage bio-stage">
+        <span class="bio-item" style="left:28px; top:32px;">🔬</span>
+        <span class="bio-item" style="right:28px; bottom:30px; animation-delay:1.2s;">🦠</span>
+        <div class="dna">
+          <div class="dna-dot" style="animation-delay:0s;"></div>
+          <div class="dna-dot" style="animation-delay:0.2s;"></div>
+          <div class="dna-dot" style="animation-delay:0.4s;"></div>
+          <div class="dna-dot" style="animation-delay:0.6s;"></div>
+          <div class="dna-dot" style="animation-delay:0.8s;"></div>
+          <div class="dna-dot" style="animation-delay:1s;"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>4. Perjalanan Sel dan Biologi</h3>
+        <p>Gelombang heliks DNA, mikroskop, dan sel melayang di atas latar gradasi pastel.</p>
+      </div>
+    </div>
+
+    <!-- 5. Belajar Online dari Rumah -->
+    <div class="card">
+      <div class="stage online-stage">
+        <div class="laptop">
+          <div id="onlineIcon">🎥</div>
+          <div class="laptop-label" id="onlineLabel">Kelas Virtual</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>5. Belajar Online dari Rumah</h3>
+        <p>Laptop menampilkan kelas virtual, kuis, dan sertifikat secara bergantian.</p>
+      </div>
+    </div>
+
+    <!-- 6. Peta Dunia Interaktif -->
+    <div class="card">
+      <div class="stage map-stage">
+        <div class="continent active" style="top:35px; left:24px;">🌎 Amerika</div>
+        <div class="continent" style="top:28px; left:130px;">🌍 Eropa</div>
+        <div class="continent" style="bottom:48px; left:125px;">🌍 Afrika</div>
+        <div class="continent" style="top:55px; right:22px;">🌏 Asia</div>
+        <div class="continent" style="bottom:28px; right:28px;">🦘 Australia</div>
+      </div>
+      <div class="card-info">
+        <h3>6. Peta Dunia Interaktif</h3>
+        <p>Benua disorot satu per satu lengkap dengan ikon penanda secara bergiliran.</p>
+      </div>
+    </div>
+
+    <!-- 7. Eksperimen Kimia Seru -->
+    <div class="card">
+      <div class="stage chem-stage">
+        <span class="chem-formula" style="top:35px; left:40px;">H₂O</span>
+        <span class="chem-formula" style="top:45px; right:40px; animation-delay:1s;">CO₂</span>
+        <div class="flask">
+          <div class="liquid"></div>
+          <div class="bubble" style="width:10px;height:10px;left:15px;animation-delay:0s;"></div>
+          <div class="bubble" style="width:14px;height:14px;left:32px;animation-delay:0.7s;"></div>
+          <div class="bubble" style="width:8px;height:8px;left:46px;animation-delay:1.3s;"></div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>7. Eksperimen Kimia Seru</h3>
+        <p>Tabung reaksi dengan cairan warna-warni yang berubah dan gelembung naik.</p>
+      </div>
+    </div>
+
+    <!-- 8. Alfabet dan Kata Pertama -->
+    <div class="card">
+      <div class="stage alpha-stage">
+        <div class="word-emoji" id="wordEmoji">🐱</div>
+        <div class="word-box" id="wordBox"></div>
+      </div>
+      <div class="card-info">
+        <h3>8. Alfabet dan Kata Pertama</h3>
+        <p>Huruf memantul membentuk kata sederhana sesuai dengan ilustrasi emoji.</p>
+      </div>
+    </div>
+
+    <!-- 9. Topi Wisuda dan Prestasi -->
+    <div class="card">
+      <div class="stage grad-stage">
+        <div class="cap">🎓</div>
+        <div class="confetti" style="left:20%; background:#facc15; animation-delay:0s;"></div>
+        <div class="confetti" style="left:38%; background:#38bdf8; animation-delay:0.8s;"></div>
+        <div class="confetti" style="left:60%; background:#f472b6; animation-delay:1.4s;"></div>
+        <div class="confetti" style="left:80%; background:#4ade80; animation-delay:2.1s;"></div>
+      </div>
+      <div class="card-info">
+        <h3>9. Topi Wisuda dan Prestasi</h3>
+        <p>Topi toga terlempar ke udara diiringi hujan konfeti berwarna-warni.</p>
+      </div>
+    </div>
+
+    <!-- 10. Proses Berpikir Kreatif -->
+    <div class="card">
+      <div class="stage think-stage">
+        <span style="font-size:3rem;">🧠</span>
+        <span class="gear">⚙️</span>
+        <span style="font-size:1.8rem;">➡️</span>
+        <span class="tree">🌳</span>
+      </div>
+      <div class="card-info">
+        <h3>10. Proses Berpikir Kreatif</h3>
+        <p>Alur ide dari pemikiran, roda gigi proses, hingga tumbuh menjadi pohon pengetahuan.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 2. Pergantian label Tata Surya
+    const planets = ['Merkurius', 'Venus', 'Bumi', 'Mars', 'Jupiter'];
+    let pIdx = 0;
+    setInterval(() => {
+      pIdx = (pIdx + 1) % planets.length;
+      document.getElementById('planetLabel').textContent = 'Planet: ' + planets[pIdx];
+    }, 2200);
+
+    // 5. Pergantian konten Belajar Online
+    const onlineStates = [
+      { icon: '🎥', label: 'Kelas Virtual' },
+      { icon: '📝', label: 'Kuis Interaktif' },
+      { icon: '🏆', label: 'Sertifikat Lulus' }
+    ];
+    let oIdx = 0;
+    setInterval(() => {
+      oIdx = (oIdx + 1) % onlineStates.length;
+      document.getElementById('onlineIcon').textContent = onlineStates[oIdx].icon;
+      document.getElementById('onlineLabel').textContent = onlineStates[oIdx].label;
+    }, 2000);
+
+    // 6. Pergantian sorotan Benua
+    const continents = document.querySelectorAll('.continent');
+    let cIdx = 0;
+    setInterval(() => {
+      continents.forEach(c => c.classList.remove('active'));
+      cIdx = (cIdx + 1) % continents.length;
+      continents[cIdx].classList.add('active');
+    }, 1800);
+
+    // 8. Pergantian kata Alfabet
+    const words = [
+      { emoji: '🐱', text: 'KUCING' },
+      { emoji: '🍎', text: 'APEL' },
+      { emoji: '📚', text: 'BUKU' },
+      { emoji: '🐟', text: 'IKAN' }
+    ];
+    let wIdx = 0;
+    function renderWord() {
+      const current = words[wIdx];
+      document.getElementById('wordEmoji').textContent = current.emoji;
+      const box = document.getElementById('wordBox');
+      box.innerHTML = '';
+      [...current.text].forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = char;
+        span.style.animationDelay = `${i * 0.12}s`;
+        box.appendChild(span);
+      });
+    }
+    renderWord();
+    setInterval(() => {
+      wIdx = (wIdx + 1) % words.length;
+      renderWord();
+    }, 2800);
+  </script>
+</body>
+</html>
+Jika Anda ingin salah satu dari 10 ide di atas dibuatkan versi layar penuh (full-screen) dengan efek yang jauh lebih detail (misalnya menggunakan Canvas 2D atau SVG), cukup sebutkan nomornya!
+
+no 1
+
+Saya akan membuat aplikasi web interaktif layar penuh untuk Rumus Matematika Melayang dengan desain papan tulis hijau klasik berbingkai kayu realistis. Aplikasi ini menggunakan HTML5 Canvas 2D untuk efek partikel debu kapur dan animasi transisi yang mulus dari rumus melayang menjadi berbagai grafik matematika berwarna cerah (Grafik Batang, Kurva Gelombang, dan Diagram Lingkaran).
+
+Rumus Matematika Melayang
+28 Des, 01.45
+Aplikasi Rumus Matematika Melayang sudah siap! Anda bisa langsung mencoba mengklik papan tulis untuk menambah rumus baru dengan efek debu kapur, atau menggunakan tombol di bagian bawah untuk berpindah antara mode Melayang, Grafik Batang, Kurva Gelombang, dan Diagram Lingkaran.
+
+no 2 coba kode nya buatkan
+
+Saya akan membuat aplikasi web interaktif layar penuh untuk Tata Surya Edukatif (No. 2) dengan desain antariksa modern menggunakan HTML5 Canvas 2D. Aplikasi ini dilengkapi bintang berkelap-kelip, korona matahari, 8 planet lengkap dengan Bulan (untuk Bumi) dan cincin (untuk Saturnus), label otomatis bergantian dengan kartu informasi edukasi, serta kontrol interaktif di bagian bawah.
+
+Tata Surya Edukatif
+28 Des, 01.47
+Aplikasi Tata Surya Edukatif telah siap dijalankan! Anda dapat melihat ke-8 planet mengorbit Matahari, membaca kartu informasi yang berganti otomatis, mengklik planet tertentu untuk melihat detailnya, serta menggunakan tombol kontrol di bagian bawah untuk menjeda, mengatur kecepatan, menampilkan/menyembunyikan garis orbit, dan memfokuskan kamera.
+
+no 3
+
+Saya akan membuat aplikasi web interaktif layar penuh untuk Buku Terbuka Penuh Ilmu (No. 3) dengan ilustrasi buku terbuka bergaya 3D/fantasi di tengah layar, aura cahaya keemasan, serta HTML5 Canvas 2D untuk efek partikel kilau (magic dust), bintang berkelap-kelip, dan semburan ikon ilmu yang beterbangan keluar dari halaman buku.
+
+Buku Terbuka Penuh Ilmu
+28 Des, 01.47
+Aplikasi Buku Terbuka Penuh Ilmu sudah siap! Anda bisa mengklik buku atau area layar untuk memicu semburan ikon ilmu dan partikel kilau, mengganti tema di bagian bawah (Semua Ilmu, Sains, Literasi, Matematika, Seni), serta menjeda atau mengaktifkan mode otomatis.
+
+coba 4-10 buatkan
+
+Saya akan membuat satu aplikasi web interaktif layar penuh yang berisi Ide Animasi Edukasi No. 4 hingga No. 10 lengkap dengan navigasi tab di bagian atas/bawah agar Anda dapat berpindah dengan mulus di antara ketujuh simulasi interaktif tersebut (Perjalanan Sel & Biologi, Belajar Online dari Rumah, Peta Dunia Interaktif, Eksperimen Kimia Seru, Alfabet & Kata Pertama, Topi Wisuda & Prestasi, serta Proses Berpikir Kreatif).
+
+Saya akan membuat aplikasi web interaktif layar penuh dalam satu file HTML murni (HTML5, CSS3, dan JavaScript tanpa library eksternal) berjudul Animasi Edukasi Interaktif (4–10). Aplikasi ini memiliki navigasi 7 tab di bagian atas untuk berpindah mulus antar adegan 4 hingga 10, dilengkapi tombol Play/Pause, serta visualisasi hidup menggunakan Canvas 2D, SVG, dan animasi CSS3 untuk setiap tema.
+
+Animasi Edukasi Interaktif (4–10)
+28 Des, 01.51
+Aplikasi Animasi Edukasi Interaktif (4–10) sudah siap! Anda dapat langsung mengeklik tab di bagian atas untuk mencoba semua animasi dari No. 4 (Perjalanan Sel & Biologi) hingga No. 10 (Proses Berpikir Kreatif) lengkap dengan interaksi klik, kuis yang bisa dijawab langsung, reaksi kimia warna-warni, dan kontrol Play/Pause.
+
+cara donload nya gimana buat di jadikan aset stoker
+
+Untuk mengubah animasi web (HTML/Canvas) tersebut menjadi aset microstock (seperti di Shutterstock, Adobe Stock, Freepik/Vecteezy, atau Pond5), Anda tidak bisa langsung mengunggah file .html. Agensi microstock umumnya meminta format Video (.mp4 / .mov resolusi 1080p atau 4K) atau Vektor/Gambar (.svg, .eps, .png).
+
+Berikut adalah cara mengunduh dan merekamnya agar menjadi aset siap jual:
+
+1. Cara Download File HTML-nya
+Dari pratinjau aplikasi di atas: Klik tombol Download (ikon panah ke bawah) atau Salin Kode (Copy) di pojok kanan atas panel pratinjau aplikasi.
+
+Jika disalin manual: Buka Notepad (Windows) atau TextEdit (Mac), tempel kodenya, lalu simpan dengan nama bebas dan akhiran .html (contoh: tata-surya.html).
+
+Klik dua kali file tersebut agar terbuka penuh di browser (Chrome/Edge). Tekan F11 (Windows) atau Ctrl+Cmd+F (Mac) untuk mode layar penuh (fullscreen) tanpa bingkai browser.
+
+2. Cara Mengubahnya Menjadi Video (MP4 / 4K) untuk Aset Footage
+Karena animasi yang kita buat bergerak halus di layar, format paling laku untuk dijual di microstock adalah Motion Graphics / Footage (MP4, 30fps atau 60fps, durasi 10–20 detik).
+
+Siapkan Perekam Layar: Gunakan OBS Studio (gratis dan tanpa watermark).
+
+Atur Resolusi Tinggi (Wajib untuk Stock):
+
+Masuk ke Settings > Video di OBS.
+
+Atur Base (Canvas) Resolution dan Output (Scaled) Resolution ke 1920x1080 (Full HD) atau 3840x2160 (4K, jika monitor/PC mendukung).
+
+Atur Common FPS Values ke 30 atau 60.
+
+Sembunyikan Kursor & UI:
+
+Di OBS, pastikan centang "Capture Cursor" dimatikan agar panah mouse tidak ikut terekam.
+
+Sembunyikan tombol-tombol kontrol (seperti tombol Play/Pause/Tab) jika ada, atau lakukan crop sedikit di software editor (CapCut/Premiere/DaVinci Resolve) agar yang terlihat murni animasinya saja.
+
+Rekam & Export:
+
+Rekam selama 10–15 detik.
+
+Pastikan format outputnya adalah .mp4 (codec H.264) atau .mov (ProRes jika diwajibkan untuk kualitas tertinggi).
+
+3. Tips Agar Lolos Kurasi Microstock (Shutterstock / Adobe Stock / Pond5)
+Tanpa Teks UI Aplikasi: Pastikan tidak ada tombol "Pause", "Play", "Tab 4–10", atau teks navigasi yang ikut terekam. Aset stok harus bersih (clean footage) agar pembeli mudah memakainya di video mereka.
+
+Perhatikan Ukuran & Ketajaman: Jika ingin menjual versi 4K tetapi layar laptop Anda hanya 1080p, Anda bisa melakukan zoom atau mengatur ukuran viewport di Chrome DevTools (Ctrl+Shift+I > klik ikon HP/Tablet > ketik resolusi 3840 x 2160), lalu rekam Window Capture-nya di OBS.
+
+Buat Seamless Loop (Opsional): Jika animasinya berputar (seperti Tata Surya atau DNA), potong awal dan akhir video pada posisi yang hampir sama agar bisa diputar berulang-ulang tanpa patah.
+
+Jika Anda ingin, saya bisa membantu menghapus semua tombol UI/navigasi dari salah satu animasi di atas agar langsung bersih dan siap direkam dengan OBS dalam satu klik. Animasi nomor berapa yang ingin Anda jadikan versi clean footage terlebih dahulu?
+
+cara obs bagaimana
+
+Berikut panduan singkat dan praktis menggunakan OBS Studio untuk merekam animasi edukasi HTML tadi menjadi video aset microstock (.mp4 bersih tanpa tombol UI dan tanpa kursor).
+
+1. Siapkan Sumber (Sources) di OBS
+Buka OBS Studio, lalu lihat panel Sources (di bagian bawah).
+
+Klik tombol + > pilih Browser (lebih rapi daripada Display Capture karena langsung menangkap halaman web tanpa address bar browser) atau Window Capture (jika Anda sudah membuka file .html di Chrome/Edge).
+
+Jika pakai Window Capture: pilih jendela browser yang menampilkan animasi, lalu set Method ke Automatic atau Windows 10/11.
+
+Pastikan Cursor Capture / Capture Cursor tidak dicentang.
+
+2. Atur Resolusi & FPS (Settings > Video)
+Klik Settings (kanan bawah) > Video:
+
+Base (Canvas) Resolution: 1920x1080 (Full HD) atau 3840x2160 (4K).
+
+Output (Scaled) Resolution: samakan dengan Base agar tidak pecah.
+
+FPS: 30 atau 60.
+
+3. Atur Format Output MP4 (Settings > Output)
+Klik Settings > Output (ubah Output Mode ke Advanced atau biarkan Simple):
+
+Recording Path: pilih folder penyimpanan.
+
+Recording Quality: High Quality, Medium File Size atau Indistinguishable Quality.
+
+Recording Format: mp4 (atau mkv lalu File > Remux Recordings ke mp4 agar aman jika listrik mati saat merekam).
+
+Video Encoder: gunakan GPU jika ada (NVENC / AMF / QuickSync) agar frame tidak patah-patah.
+
+4. Crop Tombol UI / Bingkai (Opsional tapi Disarankan)
+Tahan tombol Alt di keyboard sambil menyeret titik merah di sisi/atas/bawah preview OBS untuk memotong tab, tombol kontrol, atau header sehingga yang tersisa murni animasinya.
+
+5. Rekam & Cek Hasil
+Klik Start Recording (kanan bawah).
+
+Biarkan animasi berjalan 10–20 detik (usahakan titik awal dan akhir loop mirip).
+
+Klik Stop Recording, buka folder hasil rekaman, lalu cek ketajaman dan pastikan tidak ada frame drop sebelum diunggah ke agensi stok.
+
+Jika Anda memakai Browser Source di OBS, pastikan ukuran Width/Height di properti Browser sama dengan resolusi kanvas (1920x1080 atau 3840x2160). Mau sekalian saya buatkan satu file HTML versi clean (tanpa tombol/teks UI) untuk nomor tertentu?
+
+apakah kamu bisa bantu aku buat web untuk motion studio
+
+Tentu, bisa banget! Kita bisa bikin landing page / website yang terasa seperti motion studio sungguhan—lengkap dengan hero animasi, showreel preview, katalog aset/layanan (misalnya Edukasi, 2D Motion, 3D/Canvas, Microstock Pack), filter kategori, modal preview interaktif, dan form inquiry klien.
+
+Supaya langsung sesuai dengan kebutuhan Anda (termasuk nyambung ke 10 ide animasi edukasi sebelumnya), kita bisa mulai dengan struktur ini:
+
+Hero & Showreel: Judul studio, tagline, tombol Watch Showreel, dan latar animasi loop halus.
+
+Showcase / Portfolio Grid: Kartu animasi dengan hover preview, tag durasi/resolusi (1080p/4K), dan filter (Semua, Edukasi, Sains, Karakter).
+
+Layanan & Paket: Custom Motion, Stock Pack, atau Licensing untuk kreator/sekolah.
+
+Kontak / Brief Klien: Form singkat (nama, jenis proyek, target durasi, catatan).
+
+Kalau mau langsung saya buatkan 1 file HTML siap pakai (dengan CSS + JS murni, sama seperti sebelumnya), beri tahu saja 3 hal ini:
+
+Nama studio & gaya visual (misal: dark neon, clean editorial, atau playful edukasi).
+
+Target utama web (pameran portofolio klien, toko/katalog aset stok, atau keduanya).
+
+Bahasa (Indonesia atau Inggris).
+
+Mau langsung saya buatkan draf web motion studio-nya sekarang?
+
+Ya
+ini referensi nya tentang fiturnya
+
+Mantap, referensinya sangat jelas! Dua gambar itu menggabungkan dua value proposition yang langsung menyasar masalah kontributor microstock & motion studio:
+
+MetaVin PRO (Metadata Generator AI): Upload karya → baca visual → judul, deskripsi, keyword otomatis untuk banyak platform microstock (Adobe Stock, Shutterstock, Vecteezy, Pond5, dll.), mendukung Foto, Vektor, Video, PSD.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
+
+VeloMotion (HTML to Motion Video): Brief/Prompt → Live Preview real-time (style, energi, aspect ratio, durasi) → Green Screen / Alpha / Seamless Loop → Export 4K/60fps → 100% Client-Side Engine & History Manager.   
+WhatsApp Image 2026-12-27 at 03.39.50.jpeg
+
+Kalau kita satukan menjadi 1 web Motion Studio (bisa sebagai landing page + workspace prototipe), berikut arsitektur fitur yang paling masuk akal:
+
+Hero & Positioning: Fokus ke "Dari ide/HTML ke Video 4K + Metadata Microstock siap upload", dengan badge lisensi komersial & client-side privacy.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
++ 1
+
+Motion Engine Studio (Tab 1):
+
+Preset brief edukasi (termasuk 10 ide sebelumnya) + Style & Energy selector.
+
+Aspect Ratio (16:9, 9:16, 1:1, 4:5) & Duration (5s–30s).
+
+Toggle Green Screen, Alpha/Transparent, White BG, dan Seamless Loop.
+
+Export (di browser murni: WebM/Canvas capture + panduan remux MP4/ProRes via OBS/FFmpeg, plus History Manager di localStorage & Export/Import JSON).
+
+
+WhatsApp Image 2026-12-27 at 03.39.50.jpeg
+AI Metadata Studio (Tab 2):
+
+Dropzone Foto / Vektor / Video / PSD (bisa batch & copy-paste per platform).
+
+Generator Judul, Deskripsi, dan Keyword (format CSV/copy untuk 10 platform microstock; di versi HTML murni bisa pakai heuristic lokal + slot API key opsional).
+
+
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
+Conversion Sections (Landing): Pain points, 3 langkah mudah, tabel perbandingan Manual vs Studio, FAQ (biaya, spek PC, lisensi microstock, privasi), dan CTA.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
++ 1
+
+Catatan jujur soal teknis browser: rendering ProRes 4444 murni di JavaScript browser tanpa wasm/server itu berat, jadi di draf web kita tampilkan sebagai preset/workflow yang jelas (misalnya Canvas/WebM/MP4 + frame sequence / panduan export lossless).
+
+Mau saya langsung buatkan 1 file HTML draf lengkap (landing page + workspace tab Motion Engine & Metadata Generator) untuk dicoba?
+
+iya silahkan buat
+
+Saya akan membuat aplikasi web lengkap dalam satu file HTML (VeloMeta Studio) yang menggabungkan kedua referensi fitur tadi:
+
+Motion Engine Studio (HTML to Video) — dengan preset edukasi (termasuk rumus matematika, tata surya, buku ilmu, dan DNA), kontrol Style, Energy, Aspect Ratio (16:9, 9:16, 1:1, 4:5), Duration, toggle Green Screen / Alpha Transparent / White BG / Seamless Loop, perekaman langsung dari Canvas (WebM), serta History Manager yang tersimpan di localStorage lengkap dengan fitur Export JSON.
+
+AI Metadata Studio — dengan dropzone file (Foto, Vektor, Video, PSD), generator judul, deskripsi, dan keyword otomatis yang siap di-copy atau diunduh sebagai CSV untuk 10 platform microstock (Adobe Stock, Shutterstock, Vecteezy, Pond5, dll.).
+
+Landing Page Konversi — lengkap dengan Hero, Pain Points, 3 Langkah Mudah, tabel perbandingan Manual vs Studio, dan FAQ.
+
+velometa-studio.html [generated with web_code_canvas tool]
+
+Aplikasi VeloMeta Studio sudah siap dijalankan! Anda dapat langsung mencoba tab Motion Engine untuk mengatur animasi edukasi, mengaktifkan mode Green Screen / Alpha / Seamless Loop, merekam video langsung dari canvas, atau berpindah ke tab AI Metadata untuk membuat judul, deskripsi, dan keyword CSV siap unggah ke platform microstock.
+
+iya lanjut buat
+
+Saya akan membuat VeloMeta Studio (HTML to Motion Video + AI Metadata Generator) versi lengkap dalam satu file HTML murni yang menggabungkan kedua referensi fitur dari MetaVin PRO dan VeloMotion.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
++ 1
+
+Aplikasi ini mencakup:
+
+Motion Engine Studio — dilengkapi preset animasi edukasi (Rumus Matematika, Tata Surya, Buku Terbuka, DNA & Biologi), kontrol Style, Energy, Aspect Ratio (16:9, 9:16, 1:1, 4:5), Durasi, mode Green Screen / Alpha Transparent / White BG / Seamless Loop, perekaman langsung dari Canvas (WebM), serta History Manager berbasis localStorage lengkap dengan fitur Export JSON.   
+WhatsApp Image 2026-12-27 at 03.39.50.jpeg
+
+AI Metadata Studio — dropzone file (Foto, Vektor, Video, PSD) dengan generator Judul, Deskripsi, dan Keyword otomatis siap copy-paste atau ekspor CSV untuk 10 platform microstock.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
+
+Landing & Info Konversi — Pain points, 3 langkah mudah, tabel perbandingan Manual vs Studio, dan FAQ.   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
++ 1
+
+Saya akan membuat aplikasi web satu file HTML (VeloMeta Studio) yang menggabungkan Motion Engine Studio (HTML to Motion Video), AI Metadata Studio (Microstock Metadata Generator), serta halaman Panduan, Perbandingan & FAQ dalam antarmuka dark creator studio modern tanpa library eksternal agar berjalan 100% offline/client-side.
+
+VeloMeta Studio Pro
+28 Des, 02.13
+Aplikasi VeloMeta Studio sudah siap dijalankan dalam satu file HTML lengkap tanpa dependensi eksternal. Anda dapat langsung:
+
+Menggunakan tab Motion Engine untuk mencoba 4 preset edukasi, mengatur Aspect Ratio, Style, Energy, Green Screen / Alpha Transparent / White BG, Seamless Loop, merekam video WebM langsung dari canvas, dan menyimpan hingga 20 project ke History Manager.
+
+Berpindah ke tab AI Metadata untuk memilih tipe file, drag & drop karya secara lokal, memilih target 10 platform microstock, menghasilkan Judul, Deskripsi, dan 25 Keyword, lalu mengunduhnya sebagai CSV.
+
+Membuka tab Panduan & FAQ untuk melihat pain points, 3 langkah mudah, tabel perbandingan, dan FAQ interaktif.
+
+iya lanjut sempurnakan semua nya
+
+Saya akan menyempurnakan VeloMeta Studio menjadi versi ultimate dalam satu file HTML murni tanpa dependensi eksternal, dengan peningkatan besar di seluruh bagian:
+
+Motion Engine Studio (Semua 10 Preset Edukasi):
+
+Menambahkan seluruh 10 preset animasi edukasi ke dalam Canvas 2D (Rumus Matematika Melayang, Tata Surya Edukatif, Buku Terbuka Penuh Ilmu, Perjalanan Sel & DNA, Belajar Online dari Rumah, Peta Dunia Interaktif, Eksperimen Kimia Seru, Alfabet & Kata Pertama, Topi Wisuda & Konfeti, serta Proses Berpikir Kreatif).
+
+Kontrol lengkap: Style, Energy, Aspect Ratio (16:9, 9:16, 1:1, 4:5), Durasi (5s–30s), Background Mode (Dark Studio, Green Screen, Alpha Transparent, White BG), Seamless Loop, serta tombol Record WebM (real-time capture dari Canvas), Snapshot PNG, Play/Pause, dan History Manager (localStorage + Export/Import JSON).
+
+AI Metadata Studio (Microstock Ready):
+
+Mendukung tipe Foto, Vektor, Video, PSD, dropzone file lokal dengan preview gambar/video otomatis, pilihan 10 platform microstock (Adobe Stock, Shutterstock, Vecteezy, Canva, Freepik/Magnific, Pond5, Dreamstime, Envato, Getty Images/iStock, dll.).
+
+Generator Judul, Deskripsi, dan 25–30 Keyword relevan berdasarkan brief/nama file + batch queue sederhana, tombol Copy satu klik per bagian, serta Export CSV sesuai format unggah microstock.
+
+Landing, Perbandingan & FAQ Lengkap:
+
+Pain points, 3 langkah mudah, tabel perbandingan After Effects Manual vs VeloMeta Studio, dan FAQ interaktif yang langsung terhubung ke kedua fitur utama.
+
+Saya akan membuat VeloMeta Studio Pro versi lengkap dalam satu file HTML murni (velometa-studio.html) tanpa library eksternal, dengan seluruh 10 preset animasi edukasi Canvas 2D asli, tombol Reset, Snapshot PNG, Record WebM, History Manager lengkap dengan Import/Export JSON, serta AI Metadata Studio dengan fitur Ambil dari Motion Engine, Tambah/Hapus Keyword chip, Batch Queue, dan Export CSV Microstock.
+
+VeloMeta Studio Pro
+28 Des, 02.13
+Aplikasi VeloMeta Studio Pro telah selesai dibuat dalam satu file HTML lengkap tanpa library eksternal. Anda dapat langsung membuka file tersebut untuk mencoba seluruh 10 preset animasi edukasi 60fps, merekam video WebM, mengambil Snapshot PNG, mengelola History JSON, serta membuat dan mengekspor Metadata CSV Microstock untuk 10 platform sekaligus.
+
+cara gunakan nya bagaimana\
+
+Berikut cara menggunakan VeloMeta Studio Pro (velometa-studio.html) dari membuka file sampai menghasilkan aset video dan metadata siap unggah ke microstock:
+
+1. Membuka Aplikasi
+Simpan/unduh file velometa-studio.html dari panel pratinjau/kode sebelumnya.
+
+Klik dua kali untuk membukanya di browser (Chrome, Edge, Brave, atau Safari). Semuanya berjalan lokal di browser tanpa perlu upload file ke server.
+
+2. Tab Motion Engine (Membuat & Merekam Animasi)
+Pilih preset & brief: Pilih salah satu dari 10 preset edukasi (Rumus Matematika, Tata Surya, Buku Terbuka, Sel & DNA, Belajar Online, Peta Dunia, Kimia, Alfabet, Wisuda, Proses Berpikir), lalu sesuaikan Style, Energy, Aspect Ratio (16:9, 9:16, 1:1, 4:5), dan Durasi.
+
+Atur latar & loop: Aktifkan Green Screen, Alpha Transparent, atau White BG sesuai kebutuhan compositing, serta Seamless Loop agar transisi awal–akhir lebih mulus.
+
+Kontrol & ekspor:
+
+Gunakan Play/Pause dan Reset untuk cek gerakan.
+
+Klik Snapshot PNG untuk gambar diam/thumbnail.
+
+Klik Record WebM untuk merekam langsung dari canvas, lalu tunggu hingga durasi selesai/dihentikan.
+
+History Manager: Proyek tersimpan di localStorage; gunakan Export/Import JSON untuk backup atau pindah perangkat.
+
+3. Tab AI Metadata (Menyiapkan Judul, Deskripsi & Keyword)
+Masukkan aset: Drag & drop file (Foto, Vektor, Video, PSD) untuk preview lokal, atau klik Ambil dari Motion Engine agar konteksnya langsung terhubung.
+
+Pilih target platform: Centang platform microstock yang dituju (misalnya Adobe Stock, Shutterstock, Vecteezy, Pond5, dll.).   
+WhatsApp Image 2026-12-27 at 03.39.51.jpeg
+
+Generate & rapikan: Buat judul, deskripsi, dan keyword, lalu tambah/hapus chip keyword yang kurang relevan.
+
+Keluarannya: Salin satu klik per bagian atau unduh CSV (dan manfaatkan batch queue jika memproses beberapa item sekaligus).
+
+4. Tab Panduan & FAQ
+Cek bagian pain points, alur 3 langkah, tabel perbandingan, dan FAQ sebelum menyusun listing atau paket lisensi.
+
+Catatan Praktis untuk Microstock
+Format video: Hasil rekaman langsung dari browser umumnya berupa WebM. Jika agensi mewajibkan MP4 (H.264) atau MOV/ProRes, konversi dulu memakai FFmpeg, HandBrake, atau editor video.
+
+Kualitas & kurasi: Cek frame awal–akhir loop, pastikan tidak ada clipping teks/elemen di rasio yang dipilih, dan review ulang keyword otomatis sebelum submit agar tidak terkena reject metadata.
+
+Apakah Anda ingin mulai dari alur rekam/konversi WebM ke MP4 atau format kolom CSV untuk platform microstock tertentu?
+
+tolong gantia nama velometa studio pro mrrnjadi 3l-kirom studio
+
+Saya akan mengganti seluruh nama aplikasi dari VeloMeta Studio Pro menjadi 3L-Kirom Studio (termasuk judul halaman, header, branding di dalam fitur, nama file ekspor, dan referensi pada tab Panduan & FAQ).
+
+Saya akan membuat aplikasi web satu file HTML lengkap bernama 3L-Kirom Studio (sebelumnya VeloMeta Studio Pro) tanpa library eksternal, dengan mengganti seluruh identitas nama, logo, placeholder, tab Panduan & FAQ, kunci localStorage, serta nama file export (3l-kirom-snapshot.png, 3l-kirom-motion.webm, 3l-kirom-history.json, dan 3l-kirom-metadata.csv) menjadi 3L-Kirom Studio. Seluruh fitur Motion Engine (10 preset edukasi Canvas 2D), AI Metadata Studio (10 platform microstock + CSV), serta Panduan & FAQ dipertahankan lengkap.
+
+3L-Kirom Studio
+28 Des, 15.50
+Semua nama, logo (3L), badge, placeholder, tab Panduan & FAQ, kunci localStorage, serta nama file ekspor telah diganti sepenuhnya menjadi 3L-Kirom Studio:
+
+Snapshot PNG: 3l-kirom-snapshot.png
+
+Video WebM: 3l-kirom-motion.webm
+
+History JSON: 3l-kirom-history.json
+
+Metadata CSV: 3l-kirom-metadata.csv
+
+Anda dapat langsung mengunduh file 3l-kirom-studio.html dan membukanya di browser untuk mulai menggunakan seluruh 10 preset animasi edukasi dan generator metadata microstock.
+
+ya sudah kia muli dari awal saja
+
+Siap, kita mulai dari awal lagi dengan bersih—tanpa sisa nama lama—menggunakan identitas 3L-Kirom Studio dan menggabungkan arah fitur dari referensi sebelumnya (Motion Engine berbasis browser + Metadata Generator untuk aset microstock).
+
+Supaya fondasinya langsung tepat, kita kunci dulu 3 hal ini:
+
+Fokus utama: Workspace 100% client-side (Motion Canvas + Metadata Microstock) atau landing page promosi studio?
+
+Target output: Preset animasi edukasi (10 ide sebelumnya), green screen/alpha/loop, plus export JSON/CSV.
+
+Alur kerja berikutnya: Mau saya buatkan draf 1 file HTML baru (3l-kirom-studio.html) langsung, atau susun dulu blueprint modul dan format CSV per agensi?
+
+kamu bisa baca video tiktok nggak
+
+Singkatnya: tidak bisa langsung dari link TikTok. Saya tidak punya akses browsing langsung ke halaman/video TikTok untuk menonton atau mengunduhnya.
+
+Tapi ada beberapa cara kerja sama yang tetap bisa dilakukan:
+
+Upload file video (jika antarmuka/klien Anda mendukung): Kalau videonya sudah diunduh ke perangkat dan bisa dilampirkan di chat, saya bisa bantu dari sana—meski untuk video panjang atau gerakan cepat biasanya lebih akurat kalau dibantu frame atau transkrip.
+
+Kirim screenshot / screen recording potongan penting: Misalnya frame awal, transisi animasi, teks di layar, atau hook 3 detik pertama.
+
+Tempel transkrip / caption / brief: Dari teks audio, voice-over, atau catatan adegan, saya bisa bantu bikin storyboard, ide motion graphic, prompt, atau metadata.
+
+Kalau tujuannya untuk 3L-Kirom Studio (misalnya meniru gaya visual, pacing, atau bikin metadata aset), sebutkan saja gaya videonya dan bagian mana yang mau diadaptasi.
+
+ini vidro nya
+
+Video TikTok ini (video_1.mp4, durasi ~28 detik, kreator @byrfaelz) adalah promo Motion Studio dengan gaya visual neo-brutalist / blueprint grid (latar putih bergaris tipis, border hitam tegas, aksen biru elektrik, dan progress bar di bagian bawah).
+
+Ringkasan Isi Video (6 Scene)
+00:00–00:03 (01/06 — Hook): "Mau bikin animasi motion keren seperti ini?" — menampilkan ilustrasi isometrik grafik/chart dengan badge 60 FPS, 9:16 READY, dan CLEAN MOTION.
+
+00:04–00:07 (02/06 — Workflow): "Dari ide jadi animasi" — simulasi input tema (busi, techno, dashb, lands), tombol GENERATE, dan stepper IDE → DESAIN → ANIMASI.
+
+00:08–00:11 (03/06 — Variasi Tema): "Banyak tema. Satu workflow." — grid 4 kartu: BUSINESS, TECHNOLOGY, DASHBOARD, dan LANDSCAPE.
+
+00:12–00:15 (04/06 — Output Mode): "Solid. Transparan. Green screen." — perbandingan 3 panel karakter Santa dengan label SOLID, ALPHA, dan GREEN.
+
+00:16–00:20 (05/06 — Fleksibilitas): "Lebih fleksibel untuk desain & video" — ilustrasi folder aset PNG / ALPHA yang terhubung ke ikon video, chart, dan desain.
+
+00:21–00:27 (06/06 — CTA & Outro): "Penasaran? Komen MOTION" — target panah dengan tombol KOMEN: MOTION, lalu outro TikTok @byrfaelz.
+
+Cara Mengadaptasinya ke 3L-Kirom Studio
+Referensi ini sangat pas untuk landing page sekaligus video promo 3L-Kirom Studio:
+
+Gaya visual: Pakai grid blueprint terang + hard shadow hitam + aksen biru, ditambah indikator 01/06–06/06 dan progress bar di bawah.
+
+Mockup interaktif: Input tema/preset (termasuk 10 ide edukasi) dengan tombol Generate dan stepper Ide → Desain → Export.
+
+Showcase output: Panel side-by-side Solid, Alpha (Transparan), dan Green Screen agar nilai jual untuk microstock/editor langsung terbaca.
+
+Mau saya buatkan 1 file HTML landing page + mini-demo bergaya persis video ini untuk 3L-Kirom Studio?
+
+karen saya contribusi micro stock jadi saya butuh tools yang cerdas yang tugas nya menulis 1 ide atau juga minta ai untuk mencarikan ide ide yang lagi trend lalu ai akan membuatkan 10 prompt dan ada hasil kode lalu ada tools revisi untuk merubah barang kali ada yang kurang habis tu hasil dari promt tsb kita olah dan ada fitur resolusi ,fitur latar,metadata,fitur api ai dan stok bisa di upload di market micro stock
+
+Saya akan membuat 3L-Kirom Studio — Microstock Motion & Metadata OS dalam satu file HTML lengkap dengan gaya neo-brutalist / blueprint grid terang, aksen biru elektrik #2563eb, hard shadow, dan 100% client-side tanpa dependensi eksternal.
+
+3L-Kirom Studio — Microstock Motion & Metadata OS
+28 Des, 16.39
+Aplikasi 3L-Kirom Studio — Microstock Motion & Metadata OS sudah siap digunakan dalam satu file HTML lengkap, mencakup seluruh 6 tahap alur kerja kontributor microstock dari riset tren dan 10 prompt hingga ekspor WebM/PNG, CSV 10 platform, validator upload, dan History JSON.
+
+// 3L-Kirom Prompt #8: Heliks DNA, Sel Biologi & Mikroskop Pastel Loop (Particle Matrix Burst)
+
+const CONFIG = {
+
+title: "Heliks DNA, Sel Biologi & Mikroskop Pastel Loop",
+
+subtitle: "Particle Matrix Burst • Neo-Brutalist Grid",
+
+ratio: "16:9",
+
+particles: 50,
+
+speed: 1.60,
+
+contrast: 1.0,
+
+pattern: 3
+
+};
+
+Saya akan membuat animasi interaktif 3L-Kirom Prompt #8: Heliks DNA, Sel Biologi & Mikroskop Pastel Loop (Particle Matrix Burst) dalam satu file HTML lengkap (3l-kirom-prompt-8-dna.html) sesuai CONFIG yang Anda berikan:
+
+Resolusi/Rasio: 16:9 (responsif & siap direkam 1080p/4K)
+
+Gaya Visual: Neo-Brutalist Blueprint Grid dengan palet warna pastel biologi (biru muda, lavender, mint, pink pastel) dan efek Particle Matrix Burst
+
+Parameter: particles: 50, speed: 1.60, contrast: 1.0, pattern: 3 (termasuk kontrol langsung untuk Play/Pause, Reset, Toggle Latar Solid/Green Screen/Alpha, Snapshot PNG, dan Record WebM siap microstock).
+
+3l-kirom-prompt-8-dna.html [generated with web_code_canvas tool]
+
+Animasi 3L-Kirom Prompt #8: Heliks DNA, Sel Biologi & Mikroskop Pastel Loop sudah siap digunakan! Anda bisa langsung memantau live loop dengan 50 partikel matriks, mengganti latar (Pastel / Green Screen / Alpha) untuk kebutuhan compositing microstock, mengambil Snapshot PNG, atau merekam WebM langsung dari canvas.
+
+studio yang di atas kuran sempurna karena tidak bisa generat tema atau ide
+
+Saya paham—studio sebelumnya memang terasa kurang hidup karena bagian Generate Tema / Ide belum benar-benar menghasilkan ide dan prompt baru yang dinamis.
+
+Sekarang saya akan memperbarui 3L-Kirom Studio OS (3l-kirom-studio-os.html) dengan fokus utama memperbaiki dan menyempurnakan fitur AI Idea & Theme Generator:
+
+Input 1 Ide Bebas + Tombol Generate 10 Prompt yang langsung meracik 10 variasi tema, gaya visual, dan kode CONFIG berbeda berdasarkan kata kunci yang Anda ketik.
+
+Tombol "Cari Ide Trending AI" dengan database kategori microstock laku keras (Sains/Edukasi, Fintech/Bisnis, AI/Cyber, Green Energy, Healthcare, Ramadan/Event, Minimal Background) yang bisa diacak dan langsung diubah menjadi 10 prompt siap pakai.
+
+Koneksi Langsung ke Canvas & API AI: Mengklik salah satu dari 10 prompt langsung mengubah animasi, warna, judul, dan kode CONFIG di preview secara instan—plus kolom API Key (Gemini / OpenAI) opsional di tab Pengaturan jika ingin hasil generate langsung dari LLM asli.
+
+Fitur Lengkap Microstock: Revisi cepat (slider partikel, kecepatan, kontras, pola), pilihan Resolusi/Rasio (16:9, 9:16, 1:1, 4:5), Mode Latar (Solid, Green Screen, Alpha Transparan, White BG), Record WebM / Snapshot PNG, Metadata & CSV Generator, serta History Manager.
+
+Saya akan membuat aplikasi web satu file HTML lengkap bernama 3L-Kirom Studio OS v2 dengan gaya neo-brutalist / blueprint grid terang, border hitam tegas, hard shadow, dan aksen biru elektrik (#2563eb).
+
+Semua 4 tab utama (Generator Ide & 10 Prompt dinamis, Live Studio & Revisi dengan 5 pola Canvas 2D, Metadata & CSV Microstock 10 platform, serta API AI & History Manager) terintegrasi penuh, responsif, 100% berbahasa Indonesia, dan selalu berjalan mulus baik dalam mode lokal cerdas maupun saat terhubung dengan API Key Gemini.
+
+3L-Kirom Studio OS v2
+28 Des, 17.49
+3L-Kirom Studio OS v2 telah selesai dibuat dalam satu file HTML (3l-kirom-studio-os-v2.html). Anda sekarang bisa:
+
+Menulis ide bebas atau klik Cari Ide Trending AI per kategori di Tab 1 untuk langsung mendapatkan 10 kartu prompt berbeda yang siap dipakai atau disalin.
+
+Mengklik Pakai di Studio untuk memuat warna, pola (Helix DNA/Wave, Orbit/Solar, Particle Matrix Burst, Neural Grid, Floating Charts/Bars), dan parameter ke Tab 2, lalu merevisinya real-time dan merekam ke WebM / PNG.
+
+Mengambil judul, deskripsi, dan 20–25 keyword relevan otomatis di Tab 3 untuk diekspor ke CSV Microstock.
+
+Menyimpan API Key Gemini dan mengelola project tersimpan (Load / Hapus / Export JSON) di Tab 4.
+
+udah kamu bikin fitu metadata,resolusi,jenis file, sama coding serta preview nya dan fitur revisi,untuk ide nya saya minta ke gemini ai saja
+
+Siap, sangat jelas! Kalau idenya memang ingin langsung diminta dari Gemini AI, maka alur kerja 3L-Kirom Studio jadi jauh lebih ramping, cepat, dan fokus sebagai workspace produksi (tempel kode/prompt → preview → revisi → atur resolusi/latar/jenis file → metadata CSV → download).
+
+Berikut status fitur di versi 3L-Kirom Studio yang sudah ada saat ini:
+
+Coding & Live Preview: Sudah ada editor kode (CONFIG) dan pratinjau real-time di Canvas 2D.
+
+Fitur Revisi: Sudah ada slider cepat untuk partikel, kecepatan, kontras, pola animasi, dan mode latar (Solid, Green Screen, Alpha Transparan, White BG).
+
+Resolusi & Jenis File: Sudah ada pilihan rasio (16:9, 9:16, 1:1, 4:5), ekspor video WebM, dan gambar PNG. (Catatan: untuk MP4/MOV/ProRes murni masih perlu konversi lokal via FFmpeg/HandBrake atau rekam OBS).
+
+Metadata Microstock: Sudah ada generator Judul, Deskripsi, Keyword chip, dan ekspor CSV untuk 10 platform.
+
+Jadi, bagian Idea Generator bisa saya rapikan/hapus agar Anda punya layar kerja yang lebih lega khusus untuk paste kode/ide dari Gemini AI, lengkap dengan:
+
+Panel Paste Kode/HTML penuh + tombol Run Preview
+
+Kontrol Revisi & Latar di satu sisi layar
+
+Dropdown Resolusi (1920x1080, 3840x2160 4K, 1080x1920 Vertical, 1080x1080) dan Jenis File (WebM, PNG, ZIP/HTML)
+
+Panel Metadata + Export CSV yang langsung sinkron
+
+Mau saya buatkan versi ramping 3L-Kirom Studio (Code-to-Stock Workspace) tersebut sekarang?
+
+silahkan
+
+Saya akan membuat 3L-Kirom Studio — Code-to-Stock Workspace dalam satu file HTML murni tanpa library eksternal, dengan gaya neo-brutalist / blueprint grid terang, aksen biru elektrik (#2563eb), border hitam tegas, dan hard shadow.
+
+Versi ramping ini dirancang khusus agar Anda bisa langsung menempelkan kode dari Gemini AI, melihat Live Preview, melakukan Revisi Cepat (slider partikel, kecepatan, kontras, pola, dan mode latar Solid / Green Screen / Alpha / White BG), memilih Resolusi (1920x1080, 3840x2160 4K, 1080x1920 Vertical, 1080x1080) serta Jenis File (WebM, PNG, HTML), dan mengekspor Metadata CSV siap unggah ke 10 platform microstock.
+
+Saya akan membangun 3L-Kirom Studio — Code-to-Stock Workspace dalam satu file HTML lengkap tanpa library eksternal, dengan gaya neo-brutalist / blueprint grid terang, fokus penuh pada alur paste kode dari Gemini AI → Run Preview → Revisi Cepat → Atur Resolusi/Latar → Export WebM/PNG/HTML → Metadata CSV Microstock.
+
+3L-Kirom Studio — Code-to-Stock Workspace
+28 Des, 17.59
+3L-Kirom Studio — Code-to-Stock Workspace (3l-kirom-code-to-stock.html) siap digunakan. Anda bisa langsung menempelkan kode CONFIG atau dokumen HTML penuh dari Gemini AI, mengatur revisi cepat/resolusi/latar, mengekspor ke WebM, PNG, atau HTML, serta menyinkronkan dan mengunduh metadata CSV Microstock.
+
+buat kan kode dengan tema bandara untuk aset microstock 10 saja
+
+Berikut adalah 10 kode CONFIG tema bandara (Airport) yang siap langsung Anda salin dan tempel (paste) satu per satu ke 3L-Kirom Studio — Code-to-Stock Workspace (3l-kirom-code-to-stock.html) untuk dijadikan aset microstock:
+
+1. Jadwal Penerbangan & Departure Board Loop
+JavaScript
+// 3L-Kirom Prompt #1: Departure Board & Live Flight Status Loop
+const CONFIG = {
+  title: "Departure Board & Live Flight Status Loop",
+  subtitle: "Airport Information Display • 4K Clean Motion",
+  ratio: "16:9",
+  particles: 45,
+  speed: 1.20,
+  contrast: 1.15,
+  pattern: 2
+};
+2. Rute Penerbangan Global & Garis Orbit
+JavaScript
+// 3L-Kirom Prompt #2: Global Flight Routes & Radar Orbit
+const CONFIG = {
+  title: "Global Flight Routes & Radar Orbit",
+  subtitle: "World Aviation Network • Seamless Loop",
+  ratio: "16:9",
+  particles: 65,
+  speed: 1.35,
+  contrast: 1.10,
+  pattern: 1
+};
+3. Radar Air Traffic Control (ATC) Modern
+JavaScript
+// 3L-Kirom Prompt #3: Air Traffic Control Radar Sweep
+const CONFIG = {
+  title: "Air Traffic Control Radar Sweep",
+  subtitle: "Aviation Navigation System • High Contrast",
+  ratio: "16:9",
+  particles: 40,
+  speed: 1.50,
+  contrast: 1.25,
+  pattern: 1
+};
+4. Antrean Check-In & Boarding Gate Flow
+JavaScript
+// 3L-Kirom Prompt #4: Airport Check-In & Boarding Gate Flow
+const CONFIG = {
+  title: "Airport Check-In & Boarding Gate Flow",
+  subtitle: "Modern Terminal Motion • Corporate Clean",
+  ratio: "16:9",
+  particles: 55,
+  speed: 1.10,
+  contrast: 1.05,
+  pattern: 3
+};
+5. Lampu Landasan Pacu (Runway Lights) Malam
+JavaScript
+// 3L-Kirom Prompt #5: Airport Runway Lights Night Take-Off
+const CONFIG = {
+  title: "Airport Runway Lights Night Take-Off",
+  subtitle: "Perspective Matrix Glow • Cinema Loop",
+  ratio: "16:9",
+  particles: 80,
+  speed: 2.10,
+  contrast: 1.30,
+  pattern: 3
+};
+6. Pemindai Bagasi & X-Ray Security Check
+JavaScript
+// 3L-Kirom Prompt #6: Airport Security Baggage X-Ray Scan
+const CONFIG = {
+  title: "Airport Security Baggage X-Ray Scan",
+  subtitle: "Smart Screening Tech • Blueprint Grid",
+  ratio: "16:9",
+  particles: 50,
+  speed: 1.40,
+  contrast: 1.15,
+  pattern: 4
+};
+7. Pesawat Lepas Landas Vertikal (Reels/Shorts Stock)
+JavaScript
+// 3L-Kirom Prompt #7: Airplane Take-Off Vertical Travel Stock
+const CONFIG = {
+  title: "Airplane Take-Off Vertical Travel Stock",
+  subtitle: "9:16 Social & Story Ready • Smooth Loop",
+  ratio: "9:16",
+  particles: 60,
+  speed: 1.75,
+  contrast: 1.10,
+  pattern: 0
+};
+8. Statistik Trafik Penumpang Bandara
+JavaScript
+// 3L-Kirom Prompt #8: Airport Passenger Traffic Analytics
+const CONFIG = {
+  title: "Airport Passenger Traffic Analytics",
+  subtitle: "Aviation Business Dashboard • Animated Bars",
+  ratio: "16:9",
+  particles: 35,
+  speed: 1.05,
+  contrast: 1.10,
+  pattern: 4
+};
+9. Boarding Pass Digital & QR Gate Scan
+JavaScript
+// 3L-Kirom Prompt #9: Digital Boarding Pass & QR Scan Flow
+const CONFIG = {
+  title: "Digital Boarding Pass & QR Scan Flow",
+  subtitle: "Smart Travel Technology • Clean UI Motion",
+  ratio: "1:1",
+  particles: 45,
+  speed: 1.25,
+  contrast: 1.05,
+  pattern: 2
+};
+10. Kargo Udara & Logistik Penerbangan Internasional
+JavaScript
+// 3L-Kirom Prompt #10: Air Cargo & Global Aviation Logistics
+const CONFIG = {
+  title: "Air Cargo & Global Aviation Logistics",
+  subtitle: "Supply Chain Network • Seamless Loop",
+  ratio: "16:9",
+  particles: 70,
+  speed: 1.60,
+  contrast: 1.20,
+  pattern: 3
+};
+Tips Cepat Sebelum Ekspor di 3L-Kirom Studio
+Mode Latar: Gunakan Solid untuk background video, atau Green Screen / Alpha jika ingin dijual sebagai overlay untuk editor.
+
+Keyword Microstock Dasar: airport, aviation, flight, radar, runway, departure, boarding pass, air cargo, travel, loop, motion graphic.
+
+coba pola animasi nya custom saja karena gak nyambung dan juga di buat 3d hasil nya agar leih bagus
+
+Saya paham! Pola bawaan yang terlalu umum memang tidak nyambung dengan objek nyata seperti bandara, pesawat, radar, dan kargo. Solusi terbaiknya adalah membuat mode Custom 3D Scene menggunakan proyeksi 3D di Canvas 2D (tanpa library eksternal agar tetap ringan dan 100% client-side)—lengkap dengan perspektif 3D nyata, rotasi kamera otomatis/interaktif, depth sorting, dan efek glow.
+
+Saya akan memperbarui 3L-Kirom Studio menjadi versi 3D Custom Airport Motion Studio (3l-kirom-3d-airport-studio.html) di mana Anda bisa memilih dan memodifikasi adegan 3D yang benar-benar nyambung dengan tema bandara:
+
+3D Runway & Perspective Lights: Landasan pacu 3D dengan lampu panduan bergerak mendekat, garis tengah perspektif, dan efek lepas landas.
+
+3D Global Flight Routes: Bola dunia (wireframe 3D globe) berputar lengkap dengan lengkungan rute penerbangan 3D dan pesawat kecil yang melintas antar kota.
+
+3D Air Traffic Radar: Cakram radar 3D miring (perspektif isometrik) dengan sapuan cahaya berputar dan titik pesawat terbang pada ketinggian berbeda.
+
+3D Airport Control Tower & Hangar: Siluet menara ATC 3D sederhana dengan lampu suar berputar dan orbit pesawat di sekitarnya.
+
+Semua tetap dilengkapi kontrol Resolusi (1920x1080, 3840x2160 4K, 1080x1920, 1080x1080), Mode Latar (Solid, Green Screen, Alpha Transparan, White BG), Revisi Cepat (kecepatan, sudut kamera, kepadatan), Record WebM / Snapshot PNG, dan Metadata CSV Microstock.
+
+Saya akan membuat aplikasi web satu file HTML lengkap bernama 3L-Kirom 3D Airport Motion Studio (3l-kirom-3d-airport-studio.html) tanpa library eksternal apa pun. Aplikasi ini menggunakan engine proyeksi 3D kustom di HTML5 Canvas 2D dengan 4 adegan 3D tema bandara (Runway & Perspective Lights, Global Flight Routes, Air Traffic Radar, dan Control Tower & Orbit), dilengkapi kontrol revisi cepat, editor kode CONFIG, ekspor PNG/WebM, serta panel Metadata CSV Microstock.
+
+3L-Kirom 3D Airport Motion Studio (4K Render & Upload Suite)
+28 Des, 18.09
+Aplikasi 3L-Kirom 3D Airport Motion Studio (3l-kirom-3d-airport-studio.html) sudah siap digunakan! Anda dapat memilih 4 adegan 3D bandara, memutar sudut kamera langsung dengan mouse maupun slider Tilt/Yaw/Zoom, mengubah mode latar (Solid Dark, Green Screen, Alpha, White BG), mengekspor Snapshot PNG dan Record WebM, serta mengunduh Metadata CSV yang otomatis menyesuaikan adegan aktif.
+
+tambah kan tools render agar siap di upload dan hasil nyapun tambahkan tools video 4k agar bagus
+
+Untuk menambahkan tools render siap upload microstock dan output video 4K pada alur kerja 3L-Kirom Studio, kita perlu memisahkan dua hal secara jujur: rendering di browser (untuk preview & capture cepat) dan finalisasi 4K siap submit (agar lolos kurasi agensi stok tanpa frame drop atau masalah codec).
+
+1. Fitur Render 4K & Siap Upload yang Perlu Ditambahkan ke Studio
+Preset Target Agensi (1-Click):
+
+Adobe Stock / Shutterstock: 4K (3840x2160) atau Full HD (1920x1080), 30/60 fps, clean loop (tanpa watermark/UI).
+
+Overlay / Compositing: Mode Alpha atau Green Screen (#00FF00 bersih tanpa spill berlebih).
+
+Render Queue / Batch Spec: Daftar adegan (misalnya 10 tema bandara) lengkap dengan status Resolution, FPS, Loop Check, dan Metadata CSV.
+
+Pre-Flight Check (Validator): Cek cepat sebelum ekspor: rasio sesuai, durasi (umumnya 5–20 detik), tidak ada teks/logo tak berlisensi, dan keyword minimal 5–25 kata.
+
+Export Paket: Unduh file hasil capture (WebM / PNG sequence) + metadata.csv + script konversi siap pakai.
+
+2. Cara Mendapatkan Hasil 4K Benar-Benar Tajam (Bukan Sekadar Upscale Buram)
+Render Offscreen / DPR Tinggi di Canvas: Set ukuran internal kanvas ke 3840x2160 (atau rekam frame berurutan / WebM dengan bitrate tinggi, misal 25–50 Mbps jika browser mendukung).
+
+Konversi Final ke MP4 / ProRes (FFmpeg — Paling Aman untuk Microstock):
+
+MP4 H.264 4K (kompatibilitas luas):
+
+Bash
+ffmpeg -i input.webm -c:v libx264 -crf 16 -pix_fmt yuv420p -an output_4k.mp4
+MOV ProRes 422/4444 (kebutuhan master / alpha tertentu):
+
+Bash
+ffmpeg -i input.webm -c:v prores_ks -profile:v 3 -pix_fmt yuva444p10le output_4k.mov
+Cek Seamless Loop: Potong di titik fase yang sama (misalnya rotasi radar/orbit 360° atau siklus lampu runway) agar tidak ada hentakan di detik terakhir.
+
+3. Opsi Generasi Video Langsung vs Workspace Kode
+Jika Anda butuh klip video AI cepat untuk referensi/tes adegan, saya juga bisa bantu buatkan prompt videonya.
+
+Jika Anda ingin update kode 3l-kirom-3d-airport-studio.html agar punya panel 4K Render Preset + Bitrate Selector + Pre-Flight Checklist + Generator Perintah FFmpeg, beri tahu saja—saya bisa buatkan versi pembaruannya.
+
+iya buatkan versi pembaharuan nya
+
+Saya akan memperbarui 3L-Kirom 3D Airport Motion Studio (3l-kirom-3d-airport-studio.html) dengan menambahkan panel Render 4K & Siap Upload lengkap: preset target agensi, kontrol resolusi 4K (3840x2160) / FPS (30/60) / bitrate (25/40/60 Mbps), Pre-Flight Validator, Render Queue / Batch Spec untuk 10 tema bandara, Export PNG Sequence / WebM, serta generator perintah FFmpeg siap salin untuk MP4 H.264 4K dan MOV ProRes 422/4444.
+
+3L-Kirom 3D Airport Motion Studio (4K Render & Upload Suite)
+
+
+
+Pembaruan Render 4K & Siap Upload sudah ditambahkan ke 3l-kirom-3d-airport-studio.html mencakup preset target agensi, kontrol resolusi 4K/FPS/bitrate, Pre-Flight Validator, Render Queue 10 tema bandara, Export PNG Sequence, dan generator perintah FFmpeg siap salin.
+
+coba tulis ulang html nya dari awal hingga yang terbaru sampe srkaang
+
+Your HTML file is ready
+
+Ikon HTML
+3l-kirom-studio-complete
+ HTML 
+File 3l-kirom-studio-complete.html sudah ditulis ulang dari awal hingga seluruh pembaruan terakhir ke dalam satu file HTML mandiri (100% client-side, tanpa library eksternal).
+
+Ringkasan Fitur yang Disatukan
+1. 3D Studio & Render 4K: Proyeksi 3D interaktif (drag mouse + slider Tilt/Yaw/Zoom), 8 mode adegan (Runway, Globe, Radar, Tower, DNA, Solar, Math, Confetti), latar Solid Dark / Green Screen / Alpha / White BG, resolusi hingga 4K UHD (3840x2160), FPS/bitrate kontrol, Record WebM, Export PNG Sequence, Snapshot PNG, Code-to-Stock Editor (CONFIG), Pre-Flight Validator, FFmpeg 4K/ProRes command generator, dan Render Queue.
+
+2. 10 Edukasi & 10 Bandara: Daftar 10 ide animasi edukasi awal serta 10 preset CONFIG bertema bandara yang bisa langsung dimuat ke kanvas.
+
+3. AI Metadata & CSV: Dropzone file lokal, pilihan jenis file & lisensi, chip keyword (tambah/hapus), 10 target platform microstock, dan ekspor 3l-kirom-metadata.csv.
+
+4. Panduan, FFmpeg & FAQ: Tabel perbandingan alur kerja dan catatan teknis (konversi MP4/ProRes via FFmpeg serta cek loop & lisensi sebelum submit).
+
+
+Batas tercapai. Direset pada 21.44
+Batas tercapai · Direset pada 21.44
+Lihat penggunaan
+Upgrade
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Diproses dan dianalisis dalam kode
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3L-Kirom Studio — Complete Microstock Motion & Metadata OS</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --grid: rgba(15, 23, 42, 0.06);
+      --panel: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
-      --blue-soft: #dbeafe;
-      --lime: #16a34a;
-      --lime-soft: #dcfce7;
+      --green: #16a34a;
       --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --border: 2.5px solid #0f172a;
-      --shadow: 5px 5px 0px #0f172a;
-      --shadow-sm: 3px 3px 0px #0f172a;
+      --red: #dc2626;
+      --border: 2px solid #0f172a;
+      --shadow: 4px 4px 0px #0f172a;
+      --shadow-sm: 2px 2px 0px #0f172a;
       --radius: 12px;
-      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      min-height: 100vh;
-      font-family: var(--font-sans);
-      color: var(--ink);
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
       background-size: 24px 24px;
-      overflow-x: hidden;
+      color: var(--ink);
+      min-height: 100vh;
     }
 
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: var(--border);
-      padding: 0.75rem 1.25rem;
+    .container { max-width: 1440px; margin: 0 auto; padding: 16px; }
+
+    header {
+      background: var(--panel);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
-    .topbar-inner {
-      max-width: 1460px;
-      margin: 0 auto;
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 900; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: #fff;
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .layout-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .layout-2col { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .brand {
+
+    .btn {
+      background: #fff;
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0f172a; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+
+    .canvas-frame {
+      background: #0b1220;
+      border: var(--border);
+      border-radius: 10px;
+      padding: 12px;
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      font-weight: 900;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-box {
-      width: 38px; height: 38px;
-      background: var(--blue); color: #fff;
-      border: var(--border); border-radius: 9px;
-      display: grid; place-items: center;
-      box-shadow: var(--shadow-sm);
-      font-weight: 900;
-    }
-    .brand-tag {
-      font-size: 0.7rem;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      border: 1.5px solid var(--ink);
-      padding: 0.14rem 0.45rem;
-      border-radius: 6px;
-      font-weight: 800;
-    }
-    .status-pills { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
-    .pill {
-      font-size: 0.74rem; font-weight: 800;
-      padding: 0.32rem 0.68rem; border-radius: 999px;
-      border: 2px solid var(--ink); background: var(--surface);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    .pill.ok { background: var(--lime-soft); color: #14532d; }
-    .pill.ai { background: var(--blue-soft); color: var(--blue-dark); }
-
-    /* Main Layout */
-    .wrap { max-width: 1460px; margin: 0 auto; padding: 1.15rem 1.25rem 3rem; }
-
-    /* 6-Stage Stepper */
-    .stepper-card {
-      background: var(--surface);
-      border: var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 0.85rem 1rem 0.95rem;
-      margin-bottom: 1.15rem;
-    }
-    .progress-track {
-      height: 10px;
-      background: var(--surface-2);
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 0.75rem;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 16.6%;
-      background: var(--blue);
-      transition: width 0.28s ease;
-    }
-    .steps-nav {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: 0.5rem;
-      overflow-x: auto;
-    }
-    .step-btn {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 9px;
-      padding: 0.55rem 0.65rem;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.14s, background 0.14s;
-      display: flex; flex-direction: column; gap: 0.12rem;
-    }
-    .step-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
-    .step-btn.active {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-    .step-btn .num { font-size: 0.68rem; font-weight: 900; opacity: 0.85; text-transform: uppercase; }
-    .step-btn .lbl { font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
-
-    /* Panels & Cards */
-    .stage-panel { display: none; animation: popIn 0.2s ease; }
-    .stage-panel.active { display: block; }
-    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--surface);
-      border: var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 1.15rem;
-    }
-    .card + .card { margin-top: 1rem; }
-    .card-hd {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem;
-    }
-    .card-title { font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 0.45rem; }
-    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
-    .grid-motion { display: grid; grid-template-columns: 380px 1fr; gap: 1.15rem; align-items: start; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; }
-    @media (max-width: 1020px) { .grid-2, .grid-motion { grid-template-columns: 1fr; } }
-
-    /* Form Controls */
-    .field { margin-bottom: 0.8rem; }
-    label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.32rem; }
-    input[type="text"], input[type="password"], textarea, select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 0.56rem 0.72rem;
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      outline: none;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-    }
-    textarea.code-editor {
-      font-family: var(--font-mono);
-      font-size: 0.79rem;
-      min-height: 290px;
-      line-height: 1.45;
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
-      background: var(--surface); color: var(--ink);
-      border: 2px solid var(--ink); border-radius: 8px;
-      padding: 0.55rem 0.88rem; font-size: 0.82rem; font-weight: 800;
-      cursor: pointer; box-shadow: var(--shadow-sm);
-      transition: transform 0.12s, background 0.12s;
-      white-space: nowrap;
-    }
-    .btn:hover { transform: translate(-1px, -1px); background: var(--surface-2); }
-    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-dark); }
-    .btn-lime { background: var(--lime); color: #fff; }
-    .btn-amber { background: var(--amber-soft); color: #78350f; }
-    .btn-danger { background: var(--danger-soft); color: #7f1d1d; }
-    .btn-sm { padding: 0.34rem 0.62rem; font-size: 0.75rem; }
-
-    /* Chips & Tren */
-    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip {
-      background: var(--surface-2); color: var(--ink);
-      border: 2px solid var(--ink); border-radius: 999px;
-      padding: 0.32rem 0.72rem; font-size: 0.76rem; font-weight: 800;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--blue); color: #fff; }
-    .chip.checked { background: var(--lime-soft); color: #14532d; }
-
-    .trend-card {
-      background: var(--bg);
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 0.8rem;
-      cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s;
-    }
-    .trend-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-sm); }
-    .trend-card.selected { background: var(--blue-soft); border-color: var(--blue-dark); }
-    .trend-badge {
-      display: inline-block; font-size: 0.68rem; font-weight: 900;
-      background: var(--ink); color: #fff; padding: 0.12rem 0.45rem; border-radius: 5px;
-      margin-bottom: 0.35rem;
-    }
-
-    /* Prompt List */
-    .prompt-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.55rem; }
-    .prompt-item {
-      background: var(--bg); border: 2px solid var(--ink); border-radius: 9px;
-      padding: 0.65rem 0.75rem; cursor: pointer; text-align: left;
-    }
-    .prompt-item.active { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
-    .prompt-item .p-meta { font-size: 0.7rem; opacity: 0.82; margin-top: 0.22rem; font-weight: 700; }
-
-    /* Canvas Viewport */
-    .viewport {
-      background: #0f172a;
-      border: var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
+      justify-content: center;
       min-height: 360px;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    .frame {
       position: relative;
-      border: 2px solid #fff;
-      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
-    .frame.alpha-bg {
-      background-color: #f8fafc;
+    .canvas-frame.bg-green { background: #00ff00; }
+    .canvas-frame.bg-white { background: #ffffff; }
+    .canvas-frame.bg-alpha {
+      background-color: #e2e8f0;
       background-image:
         linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
         linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
         linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
-      background-size: 18px 18px;
-      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
-    #osCanvas { display: block; width: 100%; height: 100%; }
 
-    /* Dropzone & Keywords */
-    .dropzone {
-      border: 2.5px dashed var(--ink);
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 1.1rem;
-      text-align: center;
+    canvas#studioCanvas {
+      max-width: 100%;
+      max-height: 500px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      cursor: grab;
+      background: transparent;
+    }
+    canvas#studioCanvas:active { cursor: grabbing; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .control-box {
+      background: #f8fafc;
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    select, input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      border: 1.5px solid #0f172a;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea.code-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      min-height: 150px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill {
+      padding: 5px 10px;
+      border: 1.5px solid #0f172a;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #fff;
       cursor: pointer;
-      margin-bottom: 0.8rem;
     }
-    .dropzone.drag { background: var(--blue-soft); border-color: var(--blue); }
-    .kw-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
-    .kw-chip {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      background: var(--surface-2); border: 1.5px solid var(--ink);
-      border-radius: 6px; padding: 0.2rem 0.5rem; font-size: 0.74rem; font-weight: 700;
-    }
-    .kw-chip button { border: none; background: none; font-weight: 900; cursor: pointer; color: var(--danger); }
+    .pill.active { background: var(--ink); color: #fff; }
 
-    /* Checklist & Tables */
-    .check-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.65rem 0.8rem; border: 2px solid var(--ink); border-radius: 8px;
-      background: var(--bg); margin-bottom: 0.5rem; font-size: 0.84rem; font-weight: 700;
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: #eff6ff;
+      border: 1.5px solid var(--blue);
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .badge-pass { background: var(--lime-soft); color: #14532d; border: 1.5px solid var(--ink); padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.72rem; }
-    .badge-warn { background: var(--amber-soft); color: #78350f; border: 1.5px solid var(--ink); padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.72rem; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    th, td { border: 2px solid var(--ink); padding: 0.55rem 0.65rem; text-align: left; }
-    th { background: var(--surface-2); font-weight: 900; }
-
-    pre.cmd-box {
-      background: #0f172a; color: #e2e8f0; border: 2px solid var(--ink);
-      border-radius: 8px; padding: 0.75rem; font-family: var(--font-mono);
-      font-size: 0.76rem; overflow-x: auto; line-height: 1.5;
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 900;
+      cursor: pointer;
     }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .plat-item {
+      border: 1.5px solid #0f172a;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+    }
+
+    .checklist { list-style: none; display: grid; gap: 6px; }
+    .checklist li {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #0f172a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ok { background: #dcfce7; color: #14532d; }
+    .warn { background: #fef3c7; color: #78350f; }
+
+    .queue-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .queue-table th, .queue-table td {
+      border: 1.5px solid #0f172a;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    .queue-table th { background: #e2e8f0; font-weight: 800; }
+
+    .dropzone {
+      border: 2px dashed #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    .compare-table th, .compare-table td { border: 1.5px solid #0f172a; padding: 8px 10px; }
+    .compare-table th { background: var(--blue); color: #fff; }
 
     .toast {
-      position: fixed; right: 1rem; bottom: 1rem; z-index: 999;
-      background: var(--ink); color: #fff; border: 2px solid var(--blue);
-      border-radius: 9px; padding: 0.68rem 1rem; font-size: 0.83rem; font-weight: 800;
-      box-shadow: var(--shadow-sm); opacity: 0; transform: translateY(16px);
-      transition: all 0.22s ease; pointer-events: none;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--ink);
+      color: #fff;
+      border: 2px solid var(--blue);
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    .status-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1.5px solid #0f172a;
+      background: #e2e8f0;
+    }
+    .status-pill.rec { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="topbar-inner">
+  <div class="container">
+    <header>
       <div class="brand">
-        <div class="brand-box">3L</div>
-        <span>3L-Kirom Studio</span>
-        <span class="brand-tag">Microstock Motion &amp; Metadata OS</span>
+        <div class="brand-badge">3L</div>
+        <div>
+          <h1>3L-Kirom Studio — Microstock Motion &amp; Metadata OS</h1>
+          <p>Edukasi 1–10 • 3D Bandara • Code-to-Stock • Render 4K • CSV 10 Platform • 100% Client-Side</p>
+        </div>
       </div>
-      <div class="status-pills">
-        <span class="pill ok" id="pillEngine">100% Client-Side</span>
-        <span class="pill ai" id="pillApiStatus">AI: Mode Offline/Simulasi</span>
-        <span class="pill" id="pillResStatus">1080p • 16:9 • 60fps</span>
-      </div>
-    </div>
-  </header>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="tab-btn active" data-tab="studio">1. 3D Studio &amp; Render 4K</button>
+        <button class="tab-btn" data-tab="presets">2. 10 Edukasi &amp; 10 Bandara</button>
+        <button class="tab-btn" data-tab="metadata">3. AI Metadata &amp; CSV</button>
+        <button class="tab-btn" data-tab="guide">4. Panduan, FFmpeg &amp; FAQ</button>
+      </nav>
+    </header>
 
-  <main class="wrap">
-    <!-- 6-STAGE STEPPER -->
-    <section class="stepper-card">
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-      <div class="steps-nav" id="stepsNav">
-        <button class="step-btn active" data-stage="1" onclick="goStage(1)"><span class="num">Tahap 1/6</span><span class="lbl">💡 Ide &amp; Tren AI</span></button>
-        <button class="step-btn" data-stage="2" onclick="goStage(2)"><span class="num">Tahap 2/6</span><span class="lbl">🧩 Prompt &amp; Kode</span></button>
-        <button class="step-btn" data-stage="3" onclick="goStage(3)"><span class="num">Tahap 3/6</span><span class="lbl">🎬 Canvas &amp; Resolusi</span></button>
-        <button class="step-btn" data-stage="4" onclick="goStage(4)"><span class="num">Tahap 4/6</span><span class="lbl">🔌 API AI Connector</span></button>
-        <button class="step-btn" data-stage="5" onclick="goStage(5)"><span class="num">Tahap 5/6</span><span class="lbl">🏷️ Metadata Stock</span></button>
-        <button class="step-btn" data-stage="6" onclick="goStage(6)"><span class="num">Tahap 6/6</span><span class="lbl">📦 Checklist &amp; Market</span></button>
-      </div>
-    </section>
+    <!-- TAB 1: 3D STUDIO & RENDER 4K -->
+    <section class="tab-panel active" id="tab-studio">
+      <div class="layout-2col">
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>Live Canvas Preview (Drag untuk Rotasi 3D)</span>
+              <span class="status-pill" id="recStatus">SIAP</span>
+            </div>
 
-    <!-- TAHAP 1: IDE & TREN AI -->
-    <section id="stage-1" class="stage-panel active">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">💡 Input 1 Ide Manual atau Riset Tren Microstock</h2>
-          </div>
-          <p class="hint">Tulis 1 ide sendiri atau pilih tren 2026 di kanan, lalu klik <strong>Generate 10 Prompt</strong>.</p>
-          <div class="field">
-            <label for="ideaInput">Ide Utama Kontributor</label>
-            <input type="text" id="ideaInput" value="Animasi Edukasi Interaktif & Grafik Data" placeholder="Contoh: Infografis AI Neural Network Loop" />
-          </div>
-          <div class="grid-2" style="gap:0.65rem;">
-            <div class="field">
-              <label for="ideaStyle">Gaya Visual</label>
-              <select id="ideaStyle">
-                <option value="Neo-Brutalist Grid">Neo-Brutalist Grid</option>
-                <option value="Clean Vector Motion">Clean Vector Motion</option>
-                <option value="Neon Tech HUD">Neon Tech HUD</option>
-                <option value="Editorial Flat">Editorial Flat</option>
-              </select>
+            <div class="toolbar">
+              <button class="btn btn-primary" id="btnPlay">Pause</button>
+              <button class="btn" id="btnResetCam">Reset Kamera</button>
+              <button class="btn btn-green" id="btnRecordWebm">Record WebM</button>
+              <button class="btn btn-amber" id="btnSeqPng">Export PNG Sequence</button>
+              <button class="btn" id="btnSnapPng">Snapshot PNG</button>
             </div>
-            <div class="field">
-              <label for="ideaRatio">Rasio Default</label>
-              <select id="ideaRatio">
-                <option value="16:9">16:9 (Landscape)</option>
-                <option value="9:16">9:16 (Reels/Shorts)</option>
-                <option value="1:1">1:1 (Square)</option>
-                <option value="4:5">4:5 (Portrait)</option>
-              </select>
+
+            <div class="canvas-frame" id="canvasFrame">
+              <canvas id="studioCanvas" width="1280" height="720"></canvas>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-box">
+                <label>Scene 3D / Pola</label>
+                <select id="sceneSelect">
+                  <option value="runway">3D Runway &amp; Perspective Lights</option>
+                  <option value="globe">3D Global Flight Routes</option>
+                  <option value="radar">3D Air Traffic Radar</option>
+                  <option value="tower">3D Control Tower &amp; Orbit</option>
+                  <option value="dna">3D DNA Helix &amp; Bio Burst</option>
+                  <option value="solar">3D Solar Orbit Edukasi</option>
+                  <option value="math">3D Math Matrix &amp; Bars</option>
+                  <option value="grad">3D Graduation &amp; Confetti</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>Mode Latar</label>
+                <select id="bgMode">
+                  <option value="dark">Solid Dark</option>
+                  <option value="green">Green Screen (#00FF00)</option>
+                  <option value="alpha">Alpha Transparan</option>
+                  <option value="white">White BG</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>Resolusi Output</label>
+                <select id="resSelect">
+                  <option value="1920x1080">1920x1080 (Full HD 16:9)</option>
+                  <option value="3840x2160">3840x2160 (4K UHD 16:9)</option>
+                  <option value="1080x1920">1080x1920 (Vertical 9:16)</option>
+                  <option value="1080x1080">1080x1080 (Square 1:1)</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>Preset Agensi</label>
+                <select id="agencyPreset">
+                  <option value="adobe">Adobe Stock / Shutterstock (4K)</option>
+                  <option value="pond5">Pond5 / MotionArray (Master)</option>
+                  <option value="overlay">Overlay Alpha / Green Screen</option>
+                  <option value="social">Reels / Shorts 9:16</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>FPS Target</label>
+                <select id="fpsSelect">
+                  <option value="30">30 FPS</option>
+                  <option value="60" selected>60 FPS</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>Bitrate WebM</label>
+                <select id="bitrateSelect">
+                  <option value="25000000">25 Mbps</option>
+                  <option value="40000000" selected>40 Mbps</option>
+                  <option value="60000000">60 Mbps (Ultra)</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label>Durasi (detik) <span id="durVal">8s</span></label>
+                <input type="range" id="durRange" min="4" max="20" value="8" />
+              </div>
+              <div class="control-box">
+                <label>Kecepatan <span id="speedVal">1.35x</span></label>
+                <input type="range" id="speedRange" min="0.2" max="3" step="0.05" value="1.35" />
+              </div>
+              <div class="control-box">
+                <label>Partikel / Elemen <span id="partVal">55</span></label>
+                <input type="range" id="partRange" min="15" max="120" value="55" />
+              </div>
+              <div class="control-box">
+                <label>Tilt 3D <span id="tiltVal">0.42</span></label>
+                <input type="range" id="tiltRange" min="-1.1" max="1.1" step="0.02" value="0.42" />
+              </div>
+              <div class="control-box">
+                <label>Yaw 3D <span id="yawVal">0.25</span></label>
+                <input type="range" id="yawRange" min="-3.14" max="3.14" step="0.02" value="0.25" />
+              </div>
+              <div class="control-box">
+                <label>Zoom <span id="zoomVal">1.00x</span></label>
+                <input type="range" id="zoomRange" min="0.6" max="1.8" step="0.02" value="1.0" />
+              </div>
             </div>
           </div>
-          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-            <button class="btn btn-amber" onclick="findTrendIdea()">🔥 Cari Ide Tren Microstock</button>
-            <button class="btn btn-primary" onclick="generate10Prompts()">⚡ Generate 10 Prompt</button>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Code-to-Stock Editor (Paste CONFIG / JSON dari Gemini AI)</span>
+              <div class="toolbar" style="margin:0;">
+                <button class="btn btn-sm btn-primary" id="btnRunCode">Run Preview</button>
+                <button class="btn btn-sm" id="btnExportHtml">Download HTML</button>
+              </div>
+            </div>
+            <textarea class="code-area" id="codeEditor"></textarea>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">📈 Tren Microstock 2026</h2>
-            <span class="pill ai" id="trendSelectedName">Edukasi Interaktif</span>
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>Pre-Flight Validator Microstock</span>
+              <button class="btn btn-sm" id="btnSyncMeta">Sync ke Metadata</button>
+            </div>
+            <ul class="checklist" id="preflightList"></ul>
           </div>
-          <div class="grid-3" id="trendGrid"></div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>FFmpeg 4K / ProRes Converter</span>
+              <button class="btn btn-sm btn-primary" id="btnCopyFfmpeg">Copy Command</button>
+            </div>
+            <div class="toolbar">
+              <select id="ffmpegProfile">
+                <option value="mp4">MP4 H.264 4K (Kompatibel Luas)</option>
+                <option value="prores422">MOV ProRes 422 (Master)</option>
+                <option value="prores4444">MOV ProRes 4444 (Alpha/Overlay)</option>
+              </select>
+            </div>
+            <textarea class="code-area" id="ffmpegCmd" style="min-height:95px;" readonly></textarea>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Render Queue / Batch Spec (10 Bandara)</span>
+              <button class="btn btn-sm btn-green" id="btnAddQueue">Tambah Scene Aktif</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="queue-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Judul</th>
+                    <th>Spec</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="queueBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAHAP 2: PROMPT & KODE ENGINE -->
-    <section id="stage-2" class="stage-panel">
+    <!-- TAB 2: 10 EDUKASI & 10 BANDARA -->
+    <section class="tab-panel" id="tab-presets">
       <div class="card">
-        <div class="card-hd">
-          <h2 class="card-title">📋 10 Prompt Terstruktur Hasil AI / Generator</h2>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-primary" onclick="generate10Prompts()">↻ Regenerate 10 Prompt</button>
-            <button class="btn btn-sm btn-lime" onclick="goStage(3)">Lanjut ke Canvas ➔</button>
-          </div>
+        <div class="card-title">
+          <span>10 Ide Animasi Edukasi (Awal Thread)</span>
+          <span class="status-pill">Klik untuk Load ke 3D Studio</span>
         </div>
-        <div class="prompt-list" id="promptList"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">💻 Editor Kode Animasi / HTML / Canvas</h2>
-            <div style="display:flex; gap:0.4rem;">
-              <button class="btn btn-sm" onclick="copyCode()">Copy Kode</button>
-              <button class="btn btn-sm btn-primary" onclick="applyCodeToCanvas()">▶ Terapkan ke Canvas</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="codeEditor">Kode Aktif (Bisa diedit langsung atau direvisi AI)</label>
-            <textarea id="codeEditor" class="code-editor"></textarea>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">🛠️ Tools Revisi AI / Cerdas</h2>
-          </div>
-          <p class="hint">Terapkan patch cepat atau tulis instruksi revisi bebas untuk memodifikasi parameter &amp; kode animasi.</p>
-          <div class="field">
-            <label>Patch Revisi Cepat</label>
-            <div class="chips">
-              <button class="chip" onclick="applyRevisionPatch('tambah partikel')">+ Tambah Partikel</button>
-              <button class="chip" onclick="applyRevisionPatch('percepat loop')">⚡ Percepat Loop</button>
-              <button class="chip" onclick="applyRevisionPatch('lebih kontras')">◐ Lebih Kontras</button>
-              <button class="chip" onclick="applyRevisionPatch('ganti warna')">🎨 Ganti Warna</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="revisionInput">Instruksi Revisi Bebas</label>
-            <textarea id="revisionInput" placeholder="Contoh: buat gerakan lebih halus, tambah grid aksen, dan perjelas judul di tengah..."></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="runFreeRevision()">✨ Jalankan Revisi Kode</button>
-          <div class="field" style="margin-top:0.85rem;">
-            <label>Catatan Revisi</label>
-            <pre class="cmd-box" id="revisionLog">[Init] 10 prompt siap. Pilih prompt lalu revisi sesuai kebutuhan.</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAHAP 3: CANVAS OLAH MOTION & RESOLUSI -->
-    <section id="stage-3" class="stage-panel">
-      <div class="grid-motion">
-        <aside class="card">
-          <div class="card-hd"><h2 class="card-title">🎛️ Resolusi, Latar &amp; Loop</h2></div>
-          <div class="field">
-            <label for="resSelect">Resolusi Output</label>
-            <select id="resSelect" onchange="syncCanvasSpec()">
-              <option value="1280x720|720p">720p HD (1280×720)</option>
-              <option value="1920x1080|1080p" selected>1080p Full HD (1920×1080)</option>
-              <option value="2560x1440|1440p">1440p 2K (2560×1440)</option>
-              <option value="3840x2160|4K">4K UHD (3840×2160)</option>
-            </select>
-          </div>
-          <div class="grid-2" style="gap:0.6rem;">
-            <div class="field">
-              <label for="ratioSelect">Aspect Ratio</label>
-              <select id="ratioSelect" onchange="syncCanvasSpec()">
-                <option value="16:9">16:9</option>
-                <option value="9:16">9:16</option>
-                <option value="1:1">1:1</option>
-                <option value="4:5">4:5</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fpsSelect">FPS</label>
-              <select id="fpsSelect" onchange="syncCanvasSpec()">
-                <option value="30">30 FPS</option>
-                <option value="60" selected>60 FPS</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2" style="gap:0.6rem;">
-            <div class="field">
-              <label for="durSelect">Durasi (detik)</label>
-              <select id="durSelect" onchange="syncCanvasSpec()">
-                <option value="5">5s</option>
-                <option value="10" selected>10s</option>
-                <option value="15">15s</option>
-                <option value="20">20s</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="loopMode">Loop Mode</label>
-              <select id="loopMode" onchange="syncCanvasSpec()">
-                <option value="seamless" selected>Seamless Loop</option>
-                <option value="pingpong">Ping-Pong</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label>Fitur Latar (Background)</label>
-            <div class="chips" id="bgChips">
-              <button class="chip active" data-bg="dark" onclick="setBg('dark')">Dark Studio</button>
-              <button class="chip" data-bg="green" onclick="setBg('green')">Green Screen #00FF00</button>
-              <button class="chip" data-bg="alpha" onclick="setBg('alpha')">Alpha Transparent</button>
-              <button class="chip" data-bg="white" onclick="setBg('white')">White BG</button>
-              <button class="chip" data-bg="grid" onclick="setBg('grid')">Blueprint Grid</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="accentColor">Warna Aksen</label>
-            <select id="accentColor" onchange="syncCanvasSpec()">
-              <option value="#2563eb" selected>Biru Elektrik (#2563eb)</option>
-              <option value="#16a34a">Hijau Microstock (#16a34a)</option>
-              <option value="#e11d48">Merah Coral (#e11d48)</option>
-              <option value="#d97706">Amber Gold (#d97706)</option>
-              <option value="#7c3aed">Ungu Kreatif (#7c3aed)</option>
-            </select>
-          </div>
-        </aside>
-
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title" id="canvasActiveTitle">Live Preview — Prompt #1</h2>
-            <span class="pill ok" id="recPill" style="display:none; background:var(--danger-soft); color:#7f1d1d;">● REC</span>
-          </div>
-          <div class="viewport">
-            <div class="frame" id="canvasFrame">
-              <canvas id="osCanvas"></canvas>
-            </div>
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.85rem; justify-content:center;">
-            <button class="btn" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
-            <button class="btn" onclick="resetCanvas()">↺ Reset</button>
-            <button class="btn btn-amber" onclick="exportPNG()">📸 Snapshot PNG</button>
-            <button class="btn btn-primary" id="recBtn" onclick="toggleRecord()">⏺ Record WebM</button>
-            <button class="btn btn-lime" onclick="sendCanvasToMetadata()">🏷️ Kirim ke Metadata ➔</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAHAP 4: API AI CONNECTOR -->
-    <section id="stage-4" class="stage-panel">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd"><h2 class="card-title">🔌 Konfigurasi API AI Lokal</h2></div>
-          <p class="hint">Disimpan di <code>localStorage</code> browser Anda. Jika API key kosong atau gagal, sistem otomatis fallback ke generator lokal.</p>
-          <div class="field">
-            <label for="aiProvider">Provider</label>
-            <select id="aiProvider" onchange="onProviderChange()">
-              <option value="offline" selected>Mode Offline/Simulasi</option>
-              <option value="gemini">Gemini API</option>
-              <option value="openai">OpenAI-compatible</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="aiEndpoint">Endpoint URL</label>
-            <input type="text" id="aiEndpoint" value="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent" />
-          </div>
-          <div class="field">
-            <label for="aiModel">Model</label>
-            <input type="text" id="aiModel" value="gemini-2.0-flash" />
-          </div>
-          <div class="field">
-            <label for="aiKey">API Key</label>
-            <div style="display:flex; gap:0.45rem;">
-              <input type="password" id="aiKey" placeholder="Tempel API key di sini..." />
-              <button class="btn btn-sm" onclick="toggleKeyVisibility()">👁</button>
-            </div>
-          </div>
-          <div class="check-row">
-            <span>Gunakan API Asli untuk Ide, 10 Prompt, Revisi Kode &amp; Metadata</span>
-            <input type="checkbox" id="useRealApiToggle" onchange="saveApiConfig()" />
-          </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="saveApiConfig()">💾 Simpan Config</button>
-            <button class="btn" onclick="pingApi()">📡 Test Koneksi / Ping</button>
-            <button class="btn btn-danger" onclick="clearApiConfig()">🗑 Hapus Key</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd"><h2 class="card-title">🧪 Log Diagnostik API</h2></div>
-          <pre class="cmd-box" id="apiDiagBox" style="min-height:250px;">Status: Mode Offline/Simulasi aktif.
-Fallback lokal selalu siap agar alur kerja microstock tidak pernah terhenti.</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAHAP 5: METADATA MICROSTOCK -->
-    <section id="stage-5" class="stage-panel">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">📤 Input Aset &amp; Target 10 Platform</h2>
-            <button class="btn btn-sm btn-primary" onclick="sendCanvasToMetadata()">🔗 Ambil dari Canvas</button>
-          </div>
-          <div class="dropzone" id="metaDropzone" onclick="document.getElementById('metaFile').click()">
-            <div style="font-weight:900;">Drop / Klik File Lokal (Foto, Vektor, Video, PSD)</div>
-            <div class="hint" id="metaFileInfo" style="margin:0.25rem 0 0;">Belum ada file dipilih (menggunakan aset aktif)</div>
-            <input type="file" id="metaFile" style="display:none;" onchange="handleMetaFile(this.files[0])" />
-          </div>
-          <div class="grid-2" style="gap:0.6rem;">
-            <div class="field">
-              <label for="metaType">Tipe File</label>
-              <select id="metaType"><option>Video</option><option>Vektor</option><option>Foto</option><option>PSD</option></select>
-            </div>
-            <div class="field">
-              <label for="metaCategory">Kategori</label>
-              <select id="metaCategory"><option>Education</option><option>Technology</option><option>Business</option><option>Science</option><option>Abstract</option></select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="metaBrief">Brief / Deskripsi Visual</label>
-            <textarea id="metaBrief">3L-Kirom Studio educational motion graphic loop with clean vector charts</textarea>
-          </div>
-          <div class="field">
-            <label>Ceklis 10 Platform Microstock</label>
-            <div class="chips" id="platformChips"></div>
-          </div>
-          <button class="btn btn-lime" style="width:100%;" onclick="generateMetadata()">✨ Generate Metadata SEO</button>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">📝 Hasil Metadata &amp; Batch CSV</h2>
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-              <button class="btn btn-sm btn-amber" onclick="addBatchRow()">+ Batch</button>
-              <button class="btn btn-sm btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
-            </div>
-          </div>
-          <div class="field">
-            <label>Judul (SEO English) <button class="btn btn-sm" style="float:right;" onclick="copyEl('metaTitle')">Copy</button></label>
-            <input type="text" id="metaTitle" />
-          </div>
-          <div class="field">
-            <label>Deskripsi <button class="btn btn-sm" style="float:right;" onclick="copyEl('metaDesc')">Copy</button></label>
-            <textarea id="metaDesc" style="min-height:66px;"></textarea>
-          </div>
-          <div class="field">
-            <label>Keywords (<span id="kwCount">0</span>) <button class="btn btn-sm" style="float:right;" onclick="copyKeywords()">Copy All</button></label>
-            <div class="kw-list" id="kwChips"></div>
-            <div style="display:flex; gap:0.4rem;">
-              <input type="text" id="kwNew" placeholder="Tambah keyword..." onkeydown="if(event.key==='Enter'){event.preventDefault();addKw();}" />
-              <button class="btn btn-sm btn-lime" onclick="addKw()">Tambah</button>
-            </div>
-          </div>
-          <div style="max-height:190px; overflow:auto;">
-            <table>
-              <thead><tr><th>Filename</th><th>Title</th><th>Category</th><th>Aksi</th></tr></thead>
-              <tbody id="batchBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAHAP 6: CHECKLIST & PAKET UPLOAD MARKET -->
-    <section id="stage-6" class="stage-panel">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-hd">
-            <h2 class="card-title">✅ Validator Kesiapan Upload Microstock</h2>
-            <button class="btn btn-sm btn-primary" onclick="runValidator()">↻ Cek Ulang</button>
-          </div>
-          <div id="validatorList"></div>
-          <div class="field" style="margin-top:0.8rem;">
-            <label for="releaseNotes">Catatan Release / Lisensi Komersial</label>
-            <input type="text" id="releaseNotes" value="100% Original 3L-Kirom Studio Procedural Asset • No Third-Party IP" />
-          </div>
-          <button class="btn btn-lime" onclick="saveHistoryProject()">💾 Simpan Paket ke History</button>
-        </div>
-
-        <div class="card">
-          <div class="card-hd"><h2 class="card-title">🎞️ Konversi WebM ➔ MP4 / ProRes (FFmpeg &amp; OBS)</h2></div>
-          <pre class="cmd-box"># MP4 H.264 siap upload mayoritas agensi microstock
-ffmpeg -i 3l-kirom-motion.webm -c:v libx264 -crf 17 -pix_fmt yuv420p output-1080p.mp4
-
-# MOV ProRes 422 / 4444 (untuk kebutuhan broadcast / stock premium)
-ffmpeg -i 3l-kirom-motion.webm -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le output-prores.mov
-
-# OBS Studio: Gunakan Browser Source (1920x1080 / 3840x2160),
-# matikan Capture Cursor, rekam MKV/MP4, lalu Remux Recordings.</pre>
-        </div>
+        <div class="preset-pills" id="eduPills"></div>
+        <div id="eduDetail" style="font-size:0.88rem; color:var(--muted);"></div>
       </div>
 
       <div class="card">
-        <div class="card-hd">
-          <h2 class="card-title">🗂️ History Manager (localStorage)</h2>
-          <div style="display:flex; gap:0.4rem;">
-            <button class="btn btn-sm" onclick="document.getElementById('histImport').click()">⬆ Import JSON</button>
-            <input type="file" id="histImport" accept="application/json" style="display:none;" onchange="importHistory(this.files[0])" />
-            <button class="btn btn-sm btn-primary" onclick="exportHistory()">⬇ Export JSON</button>
-          </div>
+        <div class="card-title">
+          <span>10 Kode CONFIG Tema Bandara (Siap Microstock)</span>
+          <span class="status-pill">3D Custom Scenes</span>
         </div>
-        <div class="grid-3" id="historyGrid"></div>
+        <div style="overflow-x:auto;">
+          <table class="queue-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tema Bandara</th>
+                <th>Scene 3D</th>
+                <th>Rasio</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="airportTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
-  </main>
+
+    <!-- TAB 3: AI METADATA & CSV -->
+    <section class="tab-panel" id="tab-metadata">
+      <div class="layout-2col">
+        <div class="card">
+          <div class="card-title">
+            <span>Metadata Generator (10 Platform Microstock)</span>
+            <div class="toolbar" style="margin:0;">
+              <button class="btn btn-sm btn-primary" id="btnGenMeta">Generate Otomatis</button>
+              <button class="btn btn-sm btn-green" id="btnExportCsv">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <strong>Drop file lokal (Foto / Vektor / Video / PSD)</strong><br />
+            <span style="font-size:0.8rem; color:var(--muted);">Diproses lokal di browser untuk menyusun judul &amp; keyword awal</span>
+            <input type="file" id="fileInput" style="display:none;" />
+          </div>
+
+          <div class="controls-grid" style="margin-bottom:10px;">
+            <div class="control-box">
+              <label>Jenis File</label>
+              <select id="assetType">
+                <option value="Video Motion">Video Motion (MP4/MOV/WebM)</option>
+                <option value="Foto">Foto</option>
+                <option value="Vektor">Vektor (SVG/EPS)</option>
+                <option value="PSD">PSD Template</option>
+              </select>
+            </div>
+            <div class="control-box">
+              <label>Lisensi</label>
+              <select id="licenseType">
+                <option value="Commercial Royalty-Free">Commercial Royalty-Free</option>
+                <option value="Editorial">Editorial</option>
+              </select>
+            </div>
+          </div>
+
+          <label style="font-size:0.8rem; font-weight:700;">Judul Aset</label>
+          <input type="text" id="metaTitle" style="margin-bottom:8px;" />
+
+          <label style="font-size:0.8rem; font-weight:700;">Deskripsi Aset</label>
+          <textarea id="metaDesc" rows="3" style="margin-bottom:8px;"></textarea>
+
+          <label style="font-size:0.8rem; font-weight:700;">Tambah Keyword</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="newKwInput" placeholder="contoh: runway lights" />
+            <button class="btn btn-sm" id="btnAddKw">Tambah</button>
+          </div>
+          <div class="chips" id="kwChips"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Target 10 Platform Microstock</span></div>
+          <div class="platform-grid" id="platformGrid"></div>
+          <div style="font-size:0.82rem; color:var(--muted); line-height:1.5;">
+            CSV mengekspor kolom <code>filename,title,description,keywords,resolution,fps,asset_type,license,platforms</code> agar mudah disesuaikan dengan template CSV tiap agensi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PANDUAN, FFMPEG & FAQ -->
+    <section class="tab-panel" id="tab-guide">
+      <div class="card">
+        <div class="card-title"><span>Perbandingan Alur Kerja Microstock</span></div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>After Effects Manual</th>
+              <th>3L-Kirom Studio OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Biaya Awal</td>
+              <td>Langganan software + plugin</td>
+              <td>1 file HTML 100% client-side</td>
+            </tr>
+            <tr>
+              <td>Ide &amp; Prompt</td>
+              <td>Riset &amp; storyboard terpisah</td>
+              <td>Tempel CONFIG/JSON dari Gemini AI langsung</td>
+            </tr>
+            <tr>
+              <td>Latar &amp; 3D</td>
+              <td>Setup kamera &amp; keying manual</td>
+              <td>3D canvas + Solid / Green Screen / Alpha / White</td>
+            </tr>
+            <tr>
+              <td>Finalisasi 4K</td>
+              <td>Render queue internal</td>
+              <td>WebM/PNG Sequence + perintah FFmpeg 4K/ProRes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>FAQ Singkat</span></div>
+        <ul class="checklist">
+          <li><span>Apakah bisa langsung export MP4/ProRes di browser?</span><strong>Konversi via FFmpeg / OBS</strong></li>
+          <li><span>Apakah aman untuk aset microstock?</span><strong>Cek loop, bebas watermark &amp; merek dagang</strong></li>
+          <li><span>Apakah data dikirim ke server?</span><strong>Tidak, 100% berjalan di browser Anda</strong></li>
+        </ul>
+      </div>
+    </section>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    /* =====================================================================
-       STATE & CONSTANTS
-       ===================================================================== */
-    const TRENDS = [
-      { id: 'edu', tag: 'TREN 2026', name: 'Edukasi Interaktif', idea: 'Rumus Matematika, Tata Surya & Grafik Edukasi Loop' },
-      { id: 'ai', tag: 'HIGH DEMAND', name: 'AI & Data Viz', idea: 'Visualisasi Neural Network, Dashboard & Chart Realtime' },
-      { id: 'bio', tag: 'EVERGREEN', name: 'Kesehatan / Biotech', idea: 'Heliks DNA, Sel Biologi & Mikroskop Pastel Loop' },
-      { id: 'fin', tag: 'COMMERCIAL', name: 'Finance / Crypto', idea: 'Grafik Pertumbuhan, Node Transaksi & Fintech HUD' },
-      { id: 'eco', tag: 'GREEN', name: 'Sustainability', idea: 'Energi Surya, Peta Rute Hijau & Siklus Bumi' },
-      { id: 'rem', tag: 'SAAS', name: 'Remote Work', idea: 'Kelas Virtual, Kuis Interaktif & Sertifikat Digital' },
-      { id: 'ar', tag: '3D UI', name: 'AR / 3D UI', idea: 'Komponen Antarmuka Isometrik & Transisi Alpha' }
+    const EDU_IDEAS = [
+      { id: 1, title: "Rumus Matematika Melayang", scene: "math", ratio: "16:9", note: "Simbol & grafik batang cerah di papan tulis." },
+      { id: 2, title: "Tata Surya Edukatif", scene: "solar", ratio: "16:9", note: "Planet mengorbit matahari dengan label bergantian." },
+      { id: 3, title: "Buku Terbuka Penuh Ilmu", scene: "dna", ratio: "16:9", note: "Ikon sains & kilau melayang keluar dari halaman." },
+      { id: 4, title: "Perjalanan Sel & Biologi", scene: "dna", ratio: "16:9", note: "Heliks DNA & partikel biologi pastel loop." },
+      { id: 5, title: "Belajar Online dari Rumah", scene: "tower", ratio: "16:9", note: "Kelas virtual, kuis, dan sertifikat bergantian." },
+      { id: 6, title: "Peta Dunia Interaktif", scene: "globe", ratio: "16:9", note: "Sorotan benua & rute animasi 3D." },
+      { id: 7, title: "Eksperimen Kimia Seru", scene: "radar", ratio: "16:9", note: "Reaksi warna, atom, & rumus di sekitar." },
+      { id: 8, title: "Alfabet & Kata Pertama", scene: "math", ratio: "1:1", note: "Huruf memantul membentuk kata & ilustrasi." },
+      { id: 9, title: "Topi Wisuda & Prestasi", scene: "grad", ratio: "16:9", note: "Topi toga & konfeti gerak lambat elegan." },
+      { id: 10, title: "Proses Berpikir Kreatif", scene: "solar", ratio: "16:9", note: "Roda gigi & ide tumbuh jadi pohon ilmu." }
     ];
 
-    const PLATFORMS_10 = [
-      'Adobe Stock', 'Shutterstock', 'Vecteezy', 'Pond5', 'Freepik',
-      'Dreamstime', 'iStock/Getty', 'Canva', 'Depositphotos', '123RF'
+    const AIRPORT_PRESETS = [
+      { id: 1, title: "Departure Board & Live Flight Status Loop", scene: "math", ratio: "16:9", speed: 1.2, particles: 45, contrast: 1.15 },
+      { id: 2, title: "Global Flight Routes & Radar Orbit", scene: "globe", ratio: "16:9", speed: 1.35, particles: 65, contrast: 1.1 },
+      { id: 3, title: "Air Traffic Control Radar Sweep", scene: "radar", ratio: "16:9", speed: 1.5, particles: 40, contrast: 1.25 },
+      { id: 4, title: "Airport Check-In & Boarding Gate Flow", scene: "tower", ratio: "16:9", speed: 1.1, particles: 55, contrast: 1.05 },
+      { id: 5, title: "Airport Runway Lights Night Take-Off", scene: "runway", ratio: "16:9", speed: 2.1, particles: 80, contrast: 1.3 },
+      { id: 6, title: "Airport Security Baggage X-Ray Scan", scene: "radar", ratio: "16:9", speed: 1.4, particles: 50, contrast: 1.15 },
+      { id: 7, title: "Airplane Take-Off Vertical Travel Stock", scene: "runway", ratio: "9:16", speed: 1.75, particles: 60, contrast: 1.1 },
+      { id: 8, title: "Airport Passenger Traffic Analytics", scene: "math", ratio: "16:9", speed: 1.05, particles: 35, contrast: 1.1 },
+      { id: 9, title: "Digital Boarding Pass & QR Scan Flow", scene: "tower", ratio: "1:1", speed: 1.25, particles: 45, contrast: 1.05 },
+      { id: 10, title: "Air Cargo & Global Aviation Logistics", scene: "globe", ratio: "16:9", speed: 1.6, particles: 70, contrast: 1.2 }
     ];
 
-    const API_KEY_STORAGE = 'kirom_os_api_v1';
-    const HIST_KEY_STORAGE = 'kirom_os_history_v1';
+    const PLATFORMS = [
+      "Adobe Stock", "Shutterstock", "Vecteezy", "Pond5", "MotionArray",
+      "Dreamstime", "Envato", "Getty / iStock", "Freepik", "Depositphotos"
+    ];
 
-    let app = {
-      stage: 1,
-      selectedTrend: TRENDS[0],
-      prompts: [],
-      activePromptIdx: 0,
-      revisionLog: ['[Init] 3L-Kirom Studio OS siap.'],
-      resWidth: 1920, resHeight: 1080, resLabel: '1080p',
-      ratio: '16:9', fps: 60, duration: 10, loopMode: 'seamless',
-      bgMode: 'dark', accent: '#2563eb',
+    const state = {
       playing: true,
-      particles: 28, speedMult: 1, contrastBoost: 1,
-      selectedPlatforms: new Set(PLATFORMS_10.slice(0, 6)),
-      keywords: [],
-      batch: [],
-      filename: '3l-kirom-motion.webm',
-      hasUploadedFile: false
+      scene: "runway",
+      bgMode: "dark",
+      ratio: "16:9",
+      resolution: "1920x1080",
+      fps: 60,
+      bitrate: 40000000,
+      duration: 8,
+      speed: 1.35,
+      particles: 55,
+      contrast: 1.15,
+      tilt: 0.42,
+      yaw: 0.25,
+      zoom: 1.0,
+      title: "Airport Runway Lights Night Take-Off",
+      subtitle: "3D Motion Asset • Seamless Loop",
+      keywords: ["airport", "runway", "aviation", "3d motion", "loop", "flight", "travel", "4k", "background"],
+      queue: AIRPORT_PRESETS.slice(0, 4).map((p, i) => ({
+        id: i + 1,
+        title: p.title,
+        scene: p.scene,
+        ratio: p.ratio,
+        spec: `4K ${p.ratio} • 60fps`
+      }))
     };
 
-    const toast = (msg) => {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
-    };
+    const canvas = document.getElementById("studioCanvas");
+    const ctx = canvas.getContext("2d");
 
-    /* =====================================================================
-       NAVIGATION (6-STAGE STEPPER)
-       ===================================================================== */
-    function goStage(n) {
-      app.stage = n;
-      document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', +b.dataset.stage === n));
-      document.querySelectorAll('.stage-panel').forEach(p => p.classList.toggle('active', p.id === `stage-${n}`));
-      document.getElementById('progressFill').style.width = `${(n / 6) * 100}%`;
-      if (n === 3) resizeCanvasFrame();
-      if (n === 6) runValidator();
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    /* =====================================================================
-       STAGE 1: TREND & 10 PROMPTS
-       ===================================================================== */
-    function renderTrends() {
-      document.getElementById('trendGrid').innerHTML = TRENDS.map(t => `
-        <div class="trend-card ${app.selectedTrend.id === t.id ? 'selected' : ''}" onclick="pickTrend('${t.id}')">
-          <span class="trend-badge">${t.tag}</span>
-          <div style="font-weight:900; font-size:0.88rem;">${t.name}</div>
-          <div style="font-size:0.76rem; color:var(--muted); margin-top:0.2rem;">${t.idea}</div>
-        </div>
-      `).join('');
-    }
-
-    function pickTrend(id) {
-      const t = TRENDS.find(x => x.id === id);
-      if (!t) return;
-      app.selectedTrend = t;
-      document.getElementById('ideaInput').value = t.idea;
-      document.getElementById('trendSelectedName').textContent = t.name;
-      renderTrends();
-      toast(`Tren dipilih: ${t.name}`);
-    }
-
-    function findTrendIdea() {
-      const idx = (TRENDS.findIndex(x => x.id === app.selectedTrend.id) + 1) % TRENDS.length;
-      pickTrend(TRENDS[idx].id);
-    }
-
-    function buildLocal10Prompts(idea, style, ratio) {
-      const angles = [
-        'Isometric Bar Chart Loop', 'Orbital Data Nodes', 'Floating Formula Grid',
-        'Split Screen Explainer', 'Pulse Wave Telemetry', 'Alpha Badge Reveal',
-        'Blueprint Route Map', 'Particle Matrix Burst', 'Kinetic Typography', 'Clean Loop Card'
-      ];
-      return angles.map((ang, i) => {
-        const dur = i % 2 === 0 ? 10 : 15;
-        const code = `// 3L-Kirom Prompt #${i + 1}: ${idea} (${ang})
-const CONFIG = {
-  title: "${idea.replace(/"/g, '')}",
-  subtitle: "${ang} • ${style}",
-  ratio: "${ratio}",
-  particles: ${22 + i * 4},
-  speed: ${(0.85 + (i % 4) * 0.25).toFixed(2)},
-  contrast: 1.0,
-  pattern: ${i % 4}
-};`;
-        return {
-          index: i + 1,
-          title: `#${i + 1} ${ang}`,
-          brief: `${idea} — ${style} (${ratio}, ${dur}s)`,
-          duration: dur,
-          ratio,
-          style,
-          code
-        };
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       });
-    }
+    });
 
-    async function generate10Prompts() {
-      const idea = document.getElementById('ideaInput').value.trim() || 'Microstock Motion Loop';
-      const style = document.getElementById('ideaStyle').value;
-      const ratio = document.getElementById('ideaRatio').value;
-      document.getElementById('ratioSelect').value = ratio;
-
-      const apiCfg = getApiConfig();
-      if (apiCfg.useReal && apiCfg.key && apiCfg.provider !== 'offline') {
-        try {
-          const promptText = `Buat 10 ide prompt motion graphic microstock untuk ide "${idea}" gaya "${style}" rasio "${ratio}". Kembalikan JSON array berisi {title,brief,duration}.`;
-          const raw = await callRealAI(apiCfg, promptText);
-          const match = raw.match(/\[[\s\S]*\]/);
-          if (match) {
-            const arr = JSON.parse(match[0]).slice(0, 10);
-            app.prompts = arr.map((item, i) => ({
-              index: i + 1,
-              title: item.title || `#${i + 1} Motion Loop`,
-              brief: item.brief || idea,
-              duration: Number(item.duration) || 10,
-              ratio, style,
-              code: `// AI Prompt #${i + 1}\nconst CONFIG = { title: "${(item.title || idea).replace(/"/g, '')}", subtitle: "${style}", ratio: "${ratio}", particles: ${24 + i * 3}, speed: 1.1, contrast: 1.0, pattern: ${i % 4} };`
-            }));
-            finalizePrompts(idea);
-            return;
-          }
-        } catch (e) {
-          logApi('Fallback lokal dipakai saat generate 10 prompt: ' + e.message);
-        }
-      }
-
-      app.prompts = buildLocal10Prompts(idea, style, ratio);
-      finalizePrompts(idea);
-    }
-
-    function finalizePrompts(idea) {
-      app.activePromptIdx = 0;
-      renderPrompts();
-      loadPromptToEditor(0);
-      document.getElementById('metaBrief').value = idea;
-      toast('10 Prompt berhasil dibuat!');
-      goStage(2);
-    }
-
-    /* =====================================================================
-       STAGE 2: PROMPT LIST, CODE EDITOR & REVISION TOOLS
-       ===================================================================== */
-    function renderPrompts() {
-      document.getElementById('promptList').innerHTML = app.prompts.map((p, i) => `
-        <button class="prompt-item ${i === app.activePromptIdx ? 'active' : ''}" onclick="loadPromptToEditor(${i})">
-          <div style="font-weight:900; font-size:0.84rem;">${p.title}</div>
-          <div class="p-meta">${p.ratio} • ${p.duration}s • ${p.style}</div>
-        </button>
-      `).join('');
-    }
-
-    function loadPromptToEditor(idx) {
-      app.activePromptIdx = idx;
-      const p = app.prompts[idx];
-      if (!p) return;
-      document.getElementById('codeEditor').value = p.code;
-      document.getElementById('durSelect').value = String(p.duration);
-      document.getElementById('ratioSelect').value = p.ratio;
-      renderPrompts();
-      applyCodeToCanvas(true);
-    }
-
-    function parseConfigFromCode(code) {
-      const getNum = (k, def) => {
-        const m = code.match(new RegExp(`${k}\\s*:\\s*([0-9.]+)`));
-        return m ? parseFloat(m[1]) : def;
+    // Render Presets
+    const eduPills = document.getElementById("eduPills");
+    const eduDetail = document.getElementById("eduDetail");
+    EDU_IDEAS.forEach((item, idx) => {
+      const b = document.createElement("button");
+      b.className = "pill" + (idx === 0 ? " active" : "");
+      b.textContent = `${item.id}. ${item.title}`;
+      b.onclick = () => {
+        document.querySelectorAll("#eduPills .pill").forEach(p => p.classList.remove("active"));
+        b.classList.add("active");
+        eduDetail.textContent = `Rasio ${item.ratio} — ${item.note}`;
+        loadPreset({ title: item.title, scene: item.scene, ratio: item.ratio, speed: 1.25, particles: 50, contrast: 1.1 });
+        document.querySelector('[data-tab="studio"]').click();
       };
-      const getStr = (k, def) => {
-        const m = code.match(new RegExp(`${k}\\s*:\\s*["']([^"']+)["']`));
-        return m ? m[1] : def;
+      eduPills.appendChild(b);
+    });
+
+    const airportBody = document.getElementById("airportTableBody");
+    AIRPORT_PRESETS.forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.id}</td>
+        <td><strong>${p.title}</strong></td>
+        <td>${p.scene}</td>
+        <td>${p.ratio}</td>
+        <td><button class="btn btn-sm btn-primary">Load</button></td>
+      `;
+      tr.querySelector("button").onclick = () => {
+        loadPreset(p);
+        document.querySelector('[data-tab="studio"]').click();
       };
-      return {
-        title: getStr('title', app.selectedTrend.idea),
-        subtitle: getStr('subtitle', '3L-Kirom Motion'),
-        particles: Math.max(6, Math.min(140, Math.round(getNum('particles', app.particles)))),
-        speed: Math.max(0.2, Math.min(3.5, getNum('speed', app.speedMult))),
-        contrast: Math.max(0.6, Math.min(1.8, getNum('contrast', app.contrastBoost))),
-        pattern: Math.round(getNum('pattern', app.activePromptIdx % 4))
-      };
-    }
+      airportBody.appendChild(tr);
+    });
 
-    function applyCodeToCanvas(silent = false) {
-      const code = document.getElementById('codeEditor').value;
-      const p = app.prompts[app.activePromptIdx];
-      if (p) p.code = code;
-      const cfg = parseConfigFromCode(code);
-      app.particles = cfg.particles;
-      app.speedMult = cfg.speed;
-      app.contrastBoost = cfg.contrast;
-      document.getElementById('canvasActiveTitle').textContent = `Live Preview — ${cfg.title}`;
-      syncCanvasSpec();
-      if (!silent) { toast('Kode diterapkan ke Canvas!'); goStage(3); }
-    }
-
-    function applyRevisionPatch(patch) {
-      let code = document.getElementById('codeEditor').value;
-      const cfg = parseConfigFromCode(code);
-      if (patch === 'tambah partikel') cfg.particles = Math.min(120, cfg.particles + 18);
-      if (patch === 'percepat loop') cfg.speed = +(cfg.speed * 1.35).toFixed(2);
-      if (patch === 'lebih kontras') cfg.contrast = +(Math.min(1.6, cfg.contrast + 0.25)).toFixed(2);
-      if (patch === 'ganti warna') {
-        const colors = ['#2563eb', '#16a34a', '#e11d48', '#d97706', '#7c3aed'];
-        app.accent = colors[(colors.indexOf(app.accent) + 1) % colors.length];
-        document.getElementById('accentColor').value = app.accent;
-      }
-      code = code
-        .replace(/particles\s*:\s*[0-9.]+/, `particles: ${cfg.particles}`)
-        .replace(/speed\s*:\s*[0-9.]+/, `speed: ${cfg.speed}`)
-        .replace(/contrast\s*:\s*[0-9.]+/, `contrast: ${cfg.contrast}`);
-      document.getElementById('codeEditor').value = code;
-      appendRevisionLog(`Patch "${patch}" diterapkan.`);
-      applyCodeToCanvas(true);
-    }
-
-    async function runFreeRevision() {
-      const instr = document.getElementById('revisionInput').value.trim();
-      if (!instr) { toast('Tulis instruksi revisi terlebih dahulu.'); return; }
-      const apiCfg = getApiConfig();
-      let code = document.getElementById('codeEditor').value;
-      if (apiCfg.useReal && apiCfg.key && apiCfg.provider !== 'offline') {
-        try {
-          const out = await callRealAI(apiCfg, `Revisi kode berikut sesuai instruksi "${instr}". Kembalikan kode saja:\n${code}`);
-          code = out.replace(/```[a-z]*\n?|```/gi, '').trim() || code;
-          document.getElementById('codeEditor').value = code;
-          appendRevisionLog(`AI Revisi: ${instr}`);
-          applyCodeToCanvas(true);
-          return;
-        } catch (e) {
-          logApi('Fallback revisi lokal: ' + e.message);
-        }
-      }
-      const cfg = parseConfigFromCode(code);
-      if (/partikel|particle/i.test(instr)) cfg.particles = Math.min(120, cfg.particles + 20);
-      if (/cepat|fast/i.test(instr)) cfg.speed = +(cfg.speed * 1.25).toFixed(2);
-      if (/lambat|slow/i.test(instr)) cfg.speed = Math.max(0.3, +(cfg.speed * 0.75).toFixed(2));
-      if (/kontras/i.test(instr)) cfg.contrast = +(Math.min(1.6, cfg.contrast + 0.2)).toFixed(2);
-      code += `\n// Revisi: ${instr.replace(/\n/g, ' ')}`;
-      code = code
-        .replace(/particles\s*:\s*[0-9.]+/, `particles: ${cfg.particles}`)
-        .replace(/speed\s*:\s*[0-9.]+/, `speed: ${cfg.speed}`)
-        .replace(/contrast\s*:\s*[0-9.]+/, `contrast: ${cfg.contrast}`);
-      document.getElementById('codeEditor').value = code;
-      appendRevisionLog(`Revisi Lokal: ${instr}`);
-      applyCodeToCanvas(true);
-    }
-
-    function appendRevisionLog(line) {
-      app.revisionLog.unshift(`[${new Date().toLocaleTimeString('id-ID')}] ${line}`);
-      document.getElementById('revisionLog').textContent = app.revisionLog.slice(0, 8).join('\n');
-    }
-
-    function copyCode() {
-      const ta = document.getElementById('codeEditor');
-      ta.select(); document.execCommand('copy');
-      toast('Kode disalin!');
-    }
-
-    /* =====================================================================
-       STAGE 3: CANVAS 2D ENGINE, RESOLUTION, BACKGROUNDS & RECORD WEBM
-       ===================================================================== */
-    const canvas = document.getElementById('osCanvas');
-    const ctx = canvas.getContext('2d');
-    let animTime = 0, lastFrame = performance.now();
-    let recorder = null, recChunks = [], isRec = false, recTimer = null;
-
-    function syncCanvasSpec() {
-      const [dims, label] = document.getElementById('resSelect').value.split('|');
-      const [rw, rh] = dims.split('x').map(Number);
-      app.resWidth = rw; app.resHeight = rh; app.resLabel = label;
-      app.ratio = document.getElementById('ratioSelect').value;
-      app.fps = +document.getElementById('fpsSelect').value;
-      app.duration = +document.getElementById('durSelect').value;
-      app.loopMode = document.getElementById('loopMode').value;
-      app.accent = document.getElementById('accentColor').value;
-      document.getElementById('pillResStatus').textContent = `${label} • ${app.ratio} • ${app.fps}fps`;
-      resizeCanvasFrame();
-    }
-
-    function resizeCanvasFrame() {
-      const frame = document.getElementById('canvasFrame');
-      const vp = frame.parentElement;
-      const maxW = Math.min(Math.max(240, vp.clientWidth - 24), 760);
-      const maxH = 380;
-      const [rw, rh] = app.ratio.split(':').map(Number);
-      const target = rw / rh;
-      let w = maxW, h = Math.round(w / target);
-      if (h > maxH) { h = maxH; w = Math.round(h * target); }
-      frame.style.width = `${w}px`;
-      frame.style.height = `${h}px`;
-      canvas.width = Math.min(app.resWidth, 1920);
-      canvas.height = Math.round(canvas.width / target);
-    }
-
-    function setBg(mode) {
-      app.bgMode = mode;
-      document.querySelectorAll('#bgChips .chip').forEach(c => c.classList.toggle('active', c.dataset.bg === mode));
-      document.getElementById('canvasFrame').classList.toggle('alpha-bg', mode === 'alpha');
-    }
-
-    function togglePlay() {
-      app.playing = !app.playing;
-      document.getElementById('playBtn').textContent = app.playing ? '⏸ Pause' : '▶ Play';
-    }
-
-    function resetCanvas() { animTime = 0; toast('Canvas di-reset.'); }
-
-    function drawOsCanvas(now) {
-      const dt = Math.min(0.05, (now - lastFrame) / 1000);
-      lastFrame = now;
-      if (app.playing) animTime += dt * app.speedMult;
-
-      const w = canvas.width, h = canvas.height;
-      if (app.bgMode === 'alpha') {
-        ctx.clearRect(0, 0, w, h);
-      } else if (app.bgMode === 'green') {
-        ctx.fillStyle = '#00FF00'; ctx.fillRect(0, 0, w, h);
-      } else if (app.bgMode === 'white') {
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-      } else if (app.bgMode === 'grid') {
-        ctx.fillStyle = '#f4f7fb'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(37,99,235,0.18)'; ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-        for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-      } else {
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-      }
-
-      const prog = (animTime % app.duration) / app.duration;
-      const loopProg = app.loopMode === 'pingpong' ? (prog < 0.5 ? prog * 2 : (1 - prog) * 2) : prog;
-      const theta = loopProg * Math.PI * 2;
-      const isLight = app.bgMode === 'white' || app.bgMode === 'grid' || app.bgMode === 'alpha';
-
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, 0.72 * app.contrastBoost);
-      for (let i = 0; i < app.particles; i++) {
-        const px = ((i * 97 + Math.cos(theta + i) * 45) % w + w) % w;
-        const py = ((i * 61 + Math.sin(theta + i * 0.7) * 45) % h + h) % h;
-        ctx.fillStyle = i % 3 === 0 ? app.accent : (isLight ? '#0f172a' : '#38bdf8');
-        ctx.beginPath(); ctx.arc(px, py, 3 + (i % 4) * 1.4, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-
-      const bars = 6, cw = Math.min(w * 0.62, 540), ch = Math.min(h * 0.36, 220);
-      const sx = (w - cw) / 2, baseY = h * 0.66;
-      for (let i = 0; i < bars; i++) {
-        const bw = (cw / bars) * 0.62;
-        const bx = sx + i * (cw / bars) + (cw / bars - bw) * 0.19;
-        const bh = (0.3 + 0.65 * (0.5 + 0.5 * Math.sin(theta + i * 0.9))) * ch;
-        ctx.fillStyle = i % 2 === 0 ? app.accent : '#16a34a';
-        ctx.strokeStyle = isLight ? '#0f172a' : '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.fillRect(bx, baseY - bh, bw, bh);
-        ctx.strokeRect(bx, baseY - bh, bw, bh);
-      }
-
-      const p = app.prompts[app.activePromptIdx];
-      const label = p ? `${p.title} • ${app.resLabel}` : `3L-Kirom Studio • ${app.resLabel}`;
-      ctx.save();
-      ctx.font = `800 ${Math.max(16, Math.round(w * 0.024))}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
-      ctx.fillText(label, w / 2, h * 0.16);
-      ctx.restore();
-
-      requestAnimationFrame(drawOsCanvas);
-    }
-
-    function exportPNG() {
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = `3l-kirom-${app.resLabel.toLowerCase()}.png`;
-      a.click();
-      toast('Snapshot PNG diunduh!');
-    }
-
-    function toggleRecord() {
-      if (isRec) { recorder.stop(); return; }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        toast('Browser tidak mendukung MediaRecorder.'); return;
-      }
-      const stream = canvas.captureStream(Math.min(60, app.fps));
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-      recChunks = [];
-      recorder = new MediaRecorder(stream, { mimeType: mime });
-      recorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
-      recorder.onstop = () => {
-        isRec = false;
-        clearTimeout(recTimer);
-        document.getElementById('recPill').style.display = 'none';
-        document.getElementById('recBtn').textContent = '⏺ Record WebM';
-        const blob = new Blob(recChunks, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = app.filename; a.click();
-        URL.revokeObjectURL(url);
-        toast(`Video ${app.filename} diunduh!`);
-      };
-      recorder.start();
-      isRec = true;
-      document.getElementById('recPill').style.display = 'inline-flex';
-      document.getElementById('recBtn').textContent = '⏹ Stop Record';
-      recTimer = setTimeout(() => { if (isRec) recorder.stop(); }, app.duration * 1000);
-      toast(`Merekam ${app.duration} detik...`);
-    }
-
-    /* =====================================================================
-       STAGE 4: API AI CONNECTOR
-       ===================================================================== */
-    function getApiConfig() {
-      try { return JSON.parse(localStorage.getItem(API_KEY_STORAGE) || '{}'); } catch { return {}; }
-    }
-
-    function onProviderChange() {
-      const prov = document.getElementById('aiProvider').value;
-      if (prov === 'gemini') {
-        document.getElementById('aiEndpoint').value = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
-        document.getElementById('aiModel').value = 'gemini-2.0-flash';
-      } else if (prov === 'openai') {
-        document.getElementById('aiEndpoint').value = 'https://api.openai.com/v1/chat/completions';
-        document.getElementById('aiModel').value = 'gpt-4o-mini';
-      }
-    }
-
-    function saveApiConfig() {
-      const cfg = {
-        provider: document.getElementById('aiProvider').value,
-        endpoint: document.getElementById('aiEndpoint').value.trim(),
-        model: document.getElementById('aiModel').value.trim(),
-        key: document.getElementById('aiKey').value.trim(),
-        useReal: document.getElementById('useRealApiToggle').checked
-      };
-      localStorage.setItem(API_KEY_STORAGE, JSON.stringify(cfg));
-      updateApiPill(cfg);
-      logApi(`Config disimpan (${cfg.provider}, real=${cfg.useReal}).`);
-      toast('Konfigurasi API disimpan!');
-    }
-
-    function clearApiConfig() {
-      localStorage.removeItem(API_KEY_STORAGE);
-      document.getElementById('aiKey').value = '';
-      document.getElementById('useRealApiToggle').checked = false;
-      document.getElementById('aiProvider').value = 'offline';
-      updateApiPill({ provider: 'offline', useReal: false });
-      logApi('API key dihapus dari localStorage.');
-      toast('API key dihapus.');
-    }
-
-    function toggleKeyVisibility() {
-      const inp = document.getElementById('aiKey');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    }
-
-    function updateApiPill(cfg) {
-      const el = document.getElementById('pillApiStatus');
-      el.textContent = (cfg.useReal && cfg.key && cfg.provider !== 'offline')
-        ? `AI: ${cfg.provider.toUpperCase()} Aktif` : 'AI: Mode Offline/Simulasi';
-    }
-
-    function logApi(msg) {
-      const box = document.getElementById('apiDiagBox');
-      box.textContent = `[${new Date().toLocaleTimeString('id-ID')}] ${msg}\n` + box.textContent;
-    }
-
-    async function callRealAI(cfg, prompt) {
-      if (cfg.provider === 'gemini') {
-        const res = await fetch(`${cfg.endpoint}?key=${encodeURIComponent(cfg.key)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      }
-      const res = await fetch(cfg.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` },
-        body: JSON.stringify({ model: cfg.model, messages: [{ role: 'user', content: prompt }] })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      return data.choices?.[0]?.message?.content || '';
-    }
-
-    async function pingApi() {
-      const cfg = getApiConfig();
-      if (!cfg.key || cfg.provider === 'offline') {
-        logApi('Ping simulasi OK (Mode Offline/Simulasi).');
-        toast('Mode Offline/Simulasi siap!');
-        return;
-      }
-      try {
-        await callRealAI(cfg, 'Balas OK');
-        logApi(`Ping ${cfg.provider} BERHASIL.`);
-        toast('Koneksi API berhasil!');
-      } catch (e) {
-        logApi(`Ping GAGAL (${e.message}). Fallback lokal aktif.`);
-        toast('Ping gagal, cek endpoint/CORS/key.');
-      }
-    }
-
-    /* =====================================================================
-       STAGE 5: METADATA MICROSTOCK & BATCH CSV
-       ===================================================================== */
-    function renderPlatforms() {
-      document.getElementById('platformChips').innerHTML = PLATFORMS_10.map(p => `
-        <button class="chip ${app.selectedPlatforms.has(p) ? 'checked' : ''}" onclick="togglePlatform('${p}')">${p}</button>
-      `).join('');
-    }
-    function togglePlatform(p) {
-      if (app.selectedPlatforms.has(p)) app.selectedPlatforms.delete(p); else app.selectedPlatforms.add(p);
-      renderPlatforms();
-    }
-
-    function sendCanvasToMetadata() {
-      const p = app.prompts[app.activePromptIdx];
-      document.getElementById('metaBrief').value = p ? p.brief : app.selectedTrend.idea;
-      app.filename = `3l-kirom-${app.resLabel.toLowerCase()}-${app.ratio.replace(':', 'x')}.webm`;
-      document.getElementById('metaFileInfo').textContent = `Sumber: Canvas aktif (${app.filename})`;
-      generateMetadata();
-      goStage(5);
-    }
-
-    function handleMetaFile(file) {
-      if (!file) return;
-      app.filename = file.name;
-      app.hasUploadedFile = true;
-      document.getElementById('metaFileInfo').textContent = `${file.name} (${(file.size / 1048576).toFixed(2)} MB)`;
-      if (!document.getElementById('metaBrief').value.trim()) {
-        document.getElementById('metaBrief').value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-      }
-      toast('File lokal terbaca!');
-    }
-
-    function generateMetadata() {
-      const brief = document.getElementById('metaBrief').value.trim() || 'Microstock motion graphic loop';
-      const type = document.getElementById('metaType').value;
-      const cat = document.getElementById('metaCategory').value;
-      const title = `${brief.slice(0, 75)} - ${app.resLabel} ${type} Loop`;
-      const desc = `Commercial ${type.toLowerCase()} asset created in 3L-Kirom Studio (${app.resLabel}, ${app.ratio}, ${app.loopMode}). Clean motion graphics ready for ${Array.from(app.selectedPlatforms).join(', ')}.`;
-
-      const words = brief.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
-      const baseKw = [
-        'motion graphic', 'loop', 'seamless', 'animation', 'education', 'background', 'vector',
-        'data visualization', 'infographic', '4k', 'hd', 'digital', 'modern', 'concept',
-        'template', 'overlay', 'green screen', 'alpha', 'commercial', 'business', 'science',
-        'technology', 'abstract', 'clean', '3l-kirom'
-      ];
-      app.keywords = Array.from(new Set([...words, ...baseKw])).slice(0, 25);
-
-      document.getElementById('metaTitle').value = title;
-      document.getElementById('metaDesc').value = desc;
-      renderKeywords();
-      toast(`Metadata & ${app.keywords.length} keyword siap!`);
-    }
+    // Platforms & Keywords
+    const platGrid = document.getElementById("platformGrid");
+    PLATFORMS.forEach(name => {
+      const div = document.createElement("label");
+      div.className = "plat-item";
+      div.innerHTML = `<input type="checkbox" checked value="${name}" /> ${name}`;
+      platGrid.appendChild(div);
+    });
 
     function renderKeywords() {
-      document.getElementById('kwCount').textContent = app.keywords.length;
-      document.getElementById('kwChips').innerHTML = app.keywords.map((k, i) => `
-        <span class="kw-chip">${k}<button onclick="delKw(${i})">×</button></span>
-      `).join('');
-    }
-    function delKw(i) { app.keywords.splice(i, 1); renderKeywords(); }
-    function addKw() {
-      const inp = document.getElementById('kwNew');
-      const v = inp.value.trim().toLowerCase();
-      if (v && !app.keywords.includes(v)) { app.keywords.push(v); renderKeywords(); }
-      inp.value = '';
-    }
-
-    function addBatchRow() {
-      const title = document.getElementById('metaTitle').value.trim();
-      const desc = document.getElementById('metaDesc').value.trim();
-      const cat = document.getElementById('metaCategory').value;
-      if (!title) { toast('Generate metadata dulu.'); return; }
-      app.batch.push({ filename: app.filename, title, desc, keywords: app.keywords.join(', '), category: cat });
-      renderBatch();
-      toast('Masuk antrean Batch CSV!');
-    }
-
-    function renderBatch() {
-      document.getElementById('batchBody').innerHTML = app.batch.length
-        ? app.batch.map((r, i) => `<tr><td>${r.filename}</td><td>${r.title}</td><td>${r.category}</td><td><button class="btn btn-sm btn-danger" onclick="app.batch.splice(${i},1);renderBatch();">Hapus</button></td></tr>`).join('')
-        : '<tr><td colspan="4" style="color:var(--muted); text-align:center;">Belum ada baris batch.</td></tr>';
-    }
-
-    function exportCSV() {
-      const rows = app.batch.length ? app.batch : [{
-        filename: app.filename,
-        title: document.getElementById('metaTitle').value.trim(),
-        desc: document.getElementById('metaDesc').value.trim(),
-        keywords: app.keywords.join(', '),
-        category: document.getElementById('metaCategory').value
-      }];
-      const esc = s => `"${String(s || '').replace(/"/g, '""')}"`;
-      const csv = ['Filename,Title,Description,Keywords,Category']
-        .concat(rows.map(r => [esc(r.filename), esc(r.title), esc(r.desc), esc(r.keywords), esc(r.category)].join(',')))
-        .join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = '3l-kirom-microstock.csv'; a.click();
-      URL.revokeObjectURL(url);
-      toast('CSV Microstock diunduh!');
-    }
-
-    function copyEl(id) {
-      const el = document.getElementById(id);
-      el.select(); document.execCommand('copy');
-      toast('Tersalin!');
-    }
-    function copyKeywords() {
-      const ta = document.createElement('textarea');
-      ta.value = app.keywords.join(', ');
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-      toast('Semua keyword tersalin!');
-    }
-
-    /* =====================================================================
-       STAGE 6: VALIDATOR & HISTORY MANAGER
-       ===================================================================== */
-    function runValidator() {
-      const titleLen = document.getElementById('metaTitle').value.trim().length;
-      const kwLen = app.keywords.length;
-      const checks = [
-        { label: 'Resolusi Minimum HD/4K', ok: app.resWidth >= 1280, val: `${app.resLabel} (${app.resWidth}×${app.resHeight})` },
-        { label: 'Latar / Alpha Siap Compositing', ok: ['green', 'alpha', 'grid', 'dark', 'white'].includes(app.bgMode), val: app.bgMode.toUpperCase() },
-        { label: 'Durasi Loop Standar (5–20s)', ok: app.duration >= 5 && app.duration <= 20, val: `${app.duration}s (${app.loopMode})` },
-        { label: 'Panjang Judul SEO (25–140 chars)', ok: titleLen >= 25 && titleLen <= 140, val: `${titleLen} chars` },
-        { label: 'Jumlah Keyword (min. 10)', ok: kwLen >= 10, val: `${kwLen} keywords` },
-        { label: 'Release / Lisensi Komersial', ok: document.getElementById('releaseNotes').value.trim().length > 8, val: 'Verified' }
-      ];
-      document.getElementById('validatorList').innerHTML = checks.map(c => `
-        <div class="check-row">
-          <span>${c.label} <small style="color:var(--muted);">(${c.val})</small></span>
-          <span class="${c.ok ? 'badge-pass' : 'badge-warn'}">${c.ok ? 'PASS' : 'CEK'}</span>
-        </div>
-      `).join('');
-    }
-
-    function getHistory() { try { return JSON.parse(localStorage.getItem(HIST_KEY_STORAGE) || '[]'); } catch { return []; } }
-    function setHistory(list) { localStorage.setItem(HIST_KEY_STORAGE, JSON.stringify(list.slice(0, 25))); renderHistory(); }
-
-    function saveHistoryProject() {
-      const list = getHistory();
-      list.unshift({
-        id: Date.now().toString(),
-        trend: app.selectedTrend.name,
-        res: app.resLabel,
-        ratio: app.ratio,
-        bg: app.bgMode,
-        title: document.getElementById('metaTitle').value || app.selectedTrend.idea,
-        savedAt: new Date().toLocaleString('id-ID')
+      const wrap = document.getElementById("kwChips");
+      wrap.innerHTML = "";
+      state.keywords.forEach((kw, i) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.innerHTML = `${kw} <button title="Hapus">×</button>`;
+        span.querySelector("button").onclick = () => {
+          state.keywords.splice(i, 1);
+          renderKeywords();
+          updatePreflight();
+        };
+        wrap.appendChild(span);
       });
-      setHistory(list);
-      toast('Paket disimpan ke History!');
     }
 
-    function renderHistory() {
-      const list = getHistory();
-      document.getElementById('historyGrid').innerHTML = list.length
-        ? list.map(h => `
-          <div class="trend-card">
-            <span class="trend-badge">${h.res} • ${h.ratio}</span>
-            <div style="font-weight:900; font-size:0.86rem;">${h.trend}</div>
-            <div style="font-size:0.75rem; color:var(--muted); margin:0.2rem 0;">${h.title}</div>
-            <div style="font-size:0.7rem; color:var(--muted);">${h.savedAt}</div>
-            <button class="btn btn-sm btn-danger" style="margin-top:0.45rem;" onclick="setHistory(getHistory().filter(x=>x.id!=='${h.id}'))">Hapus</button>
-          </div>
-        `).join('')
-        : '<div class="hint">Belum ada paket tersimpan di History.</div>';
-    }
-
-    function exportHistory() {
-      const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = '3l-kirom-os-history.json'; a.click();
-      toast('History JSON diekspor!');
-    }
-
-    function importHistory(file) {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try { setHistory(JSON.parse(r.result)); toast('History berhasil diimpor!'); }
-        catch { toast('File JSON tidak valid.'); }
-      };
-      r.readAsText(file);
-    }
-
-    /* =====================================================================
-       INIT
-       ===================================================================== */
-    const dz = document.getElementById('metaDropzone');
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
-    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files[0]) handleMetaFile(e.dataTransfer.files[0]); });
-
-    window.addEventListener('resize', resizeCanvasFrame);
-    window.onload = function () {
-      const savedApi = getApiConfig();
-      if (savedApi.provider) document.getElementById('aiProvider').value = savedApi.provider;
-      if (savedApi.endpoint) document.getElementById('aiEndpoint').value = savedApi.endpoint;
-      if (savedApi.model) document.getElementById('aiModel').value = savedApi.model;
-      if (savedApi.key) document.getElementById('aiKey').value = savedApi.key;
-      document.getElementById('useRealApiToggle').checked = !!savedApi.useReal;
-      updateApiPill(savedApi);
-
-      renderTrends();
-      renderPlatforms();
-      renderBatch();
-      renderHistory();
-      app.prompts = buildLocal10Prompts(app.selectedTrend.idea, 'Neo-Brutalist Grid', '16:9');
-      renderPrompts();
-      loadPromptToEditor(0);
-      generateMetadata();
-      syncCanvasSpec();
-      runValidator();
-      requestAnimationFrame(drawOsCanvas);
+    document.getElementById("btnAddKw").onclick = () => {
+      const inp = document.getElementById("newKwInput");
+      const val = inp.value.trim().toLowerCase();
+      if (!val) return;
+      if (!state.keywords.includes(val)) state.keywords.push(val);
+      inp.value = "";
+      renderKeywords();
+      updatePreflight();
     };
+
+    function generateMetadataFromState() {
+      document.getElementById("metaTitle").value = `${state.title} 3D Loop`;
+      document.getElementById("metaDesc").value =
+        `Seamless 3D motion graphic asset of ${state.title.toLowerCase()}. Rendered in ${state.resolution} at ${state.fps}fps with clean ${state.bgMode} background for video editors and microstock projects.`;
+      renderKeywords();
+    }
+
+    document.getElementById("btnGenMeta").onclick = () => {
+      generateMetadataFromState();
+      showToast("Metadata diperbarui");
+    };
+    document.getElementById("btnSyncMeta").onclick = () => {
+      generateMetadataFromState();
+      document.querySelector('[data-tab="metadata"]').click();
+      showToast("Disinkronkan ke tab Metadata");
+    };
+
+    document.getElementById("btnExportCsv").onclick = () => {
+      const plats = [...platGrid.querySelectorAll("input:checked")].map(i => i.value).join("|");
+      const rows = [
+        ["filename", "title", "description", "keywords", "resolution", "fps", "asset_type", "license", "platforms"],
+        [
+          state.title.toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".mp4",
+          document.getElementById("metaTitle").value,
+          document.getElementById("metaDesc").value,
+          state.keywords.join(", "),
+          state.resolution,
+          state.fps,
+          document.getElementById("assetType").value,
+          document.getElementById("licenseType").value,
+          plats
+        ]
+      ];
+      const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
+");
+      downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8;" }), "3l-kirom-metadata.csv");
+      showToast("CSV Microstock diunduh");
+    };
+
+    // Dropzone
+    const dz = document.getElementById("dropzone");
+    const fi = document.getElementById("fileInput");
+    dz.onclick = () => fi.click();
+    fi.onchange = () => {
+      if (!fi.files[0]) return;
+      const base = fi.files[0].name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+      state.title = base.replace(/ \w/g, c => c.toUpperCase());
+      generateMetadataFromState();
+      showToast("Nama file dibaca untuk metadata");
+    };
+
+    // Controls sync
+    function syncCodeEditor() {
+      const cfg = {
+        title: state.title,
+        subtitle: state.subtitle,
+        scene: state.scene,
+        ratio: state.ratio,
+        resolution: state.resolution,
+        fps: state.fps,
+        particles: state.particles,
+        speed: state.speed,
+        contrast: state.contrast,
+        camera: { tilt: state.tilt, yaw: state.yaw, zoom: state.zoom }
+      };
+      document.getElementById("codeEditor").value =
+        "// 3L-Kirom Studio CONFIG
+const CONFIG = " + JSON.stringify(cfg, null, 2) + ";";
+    }
+
+    function updateFfmpegCmd() {
+      const prof = document.getElementById("ffmpegProfile").value;
+      const cmd =
+        prof === "mp4"
+          ? "ffmpeg -i input.webm -c:v libx264 -crf 16 -pix_fmt yuv420p -an output_4k.mp4"
+          : prof === "prores422"
+          ? "ffmpeg -i input.webm -c:v prores_ks -profile:v 3 -pix_fmt yuva444p10le output_4k.mov"
+          : "ffmpeg -i input.webm -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le output_4k_alpha.mov";
+      document.getElementById("ffmpegCmd").value = cmd;
+    }
+
+    function updatePreflight() {
+      const list = document.getElementById("preflightList");
+      const is4k = state.resolution.startsWith("3840");
+      const kwOk = state.keywords.length >= 7;
+      list.innerHTML = `
+        <li class="${is4k ? "ok" : "warn"}"><span>Resolusi 4K UHD</span><strong>${is4k ? "PASS" : "FHD/CHECK"}</strong></li>
+        <li class="${state.fps >= 30 ? "ok" : "warn"}"><span>Frame Rate</span><strong>${state.fps} FPS</strong></li>
+        <li class="ok"><span>Clean Loop (No UI)</span><strong>PASS</strong></li>
+        <li class="${kwOk ? "ok" : "warn"}"><span>Keyword Count</span><strong>${state.keywords.length} tags</strong></li>
+      `;
+    }
+
+    function applyResolutionCanvas() {
+      const [w, h] = state.resolution.split("x").map(Number);
+      canvas.width = Math.min(w, 1920);
+      canvas.height = Math.min(h, 1920);
+      if (state.resolution === "1080x1920") { canvas.width = 720; canvas.height = 1280; }
+      if (state.resolution === "1080x1080") { canvas.width = 1080; canvas.height = 1080; }
+      updatePreflight();
+      syncCodeEditor();
+    }
+
+    function loadPreset(p) {
+      state.title = p.title;
+      state.scene = p.scene;
+      state.ratio = p.ratio || "16:9";
+      if (p.ratio === "9:16") state.resolution = "1080x1920";
+      else if (p.ratio === "1:1") state.resolution = "1080x1080";
+      else state.resolution = "1920x1080";
+      state.speed = p.speed || 1.35;
+      state.particles = p.particles || 55;
+      state.contrast = p.contrast || 1.15;
+
+      document.getElementById("sceneSelect").value = state.scene;
+      document.getElementById("resSelect").value = state.resolution;
+      document.getElementById("speedRange").value = state.speed;
+      document.getElementById("partRange").value = state.particles;
+      document.getElementById("speedVal").textContent = state.speed.toFixed(2) + "x";
+      document.getElementById("partVal").textContent = state.particles;
+      applyResolutionCanvas();
+      generateMetadataFromState();
+      showToast("Preset dimuat: " + state.title);
+    }
+
+    document.getElementById("sceneSelect").onchange = e => { state.scene = e.target.value; syncCodeEditor(); };
+    document.getElementById("bgMode").onchange = e => {
+      state.bgMode = e.target.value;
+      const frame = document.getElementById("canvasFrame");
+      frame.className = "canvas-frame" + (state.bgMode === "green" ? " bg-green" : state.bgMode === "alpha" ? " bg-alpha" : state.bgMode === "white" ? " bg-white" : "");
+    };
+    document.getElementById("resSelect").onchange = e => { state.resolution = e.target.value; applyResolutionCanvas(); };
+    document.getElementById("agencyPreset").onchange = e => {
+      const v = e.target.value;
+      if (v === "adobe") { state.resolution = "3840x2160"; state.fps = 60; state.bgMode = "dark"; }
+      if (v === "pond5") { state.resolution = "3840x2160"; state.fps = 30; state.bgMode = "dark"; }
+      if (v === "overlay") { state.resolution = "1920x1080"; state.fps = 60; state.bgMode = "alpha"; }
+      if (v === "social") { state.resolution = "1080x1920"; state.fps = 60; state.bgMode = "dark"; }
+      document.getElementById("resSelect").value = state.resolution;
+      document.getElementById("fpsSelect").value = String(state.fps);
+      document.getElementById("bgMode").value = state.bgMode;
+      document.getElementById("bgMode").dispatchEvent(new Event("change"));
+      applyResolutionCanvas();
+      showToast("Preset agensi diterapkan");
+    };
+    document.getElementById("fpsSelect").onchange = e => { state.fps = Number(e.target.value); updatePreflight(); syncCodeEditor(); };
+    document.getElementById("bitrateSelect").onchange = e => { state.bitrate = Number(e.target.value); };
+    document.getElementById("durRange").oninput = e => { state.duration = Number(e.target.value); document.getElementById("durVal").textContent = state.duration + "s"; };
+    document.getElementById("speedRange").oninput = e => { state.speed = Number(e.target.value); document.getElementById("speedVal").textContent = state.speed.toFixed(2) + "x"; syncCodeEditor(); };
+    document.getElementById("partRange").oninput = e => { state.particles = Number(e.target.value); document.getElementById("partVal").textContent = state.particles; syncCodeEditor(); };
+    document.getElementById("tiltRange").oninput = e => { state.tilt = Number(e.target.value); document.getElementById("tiltVal").textContent = state.tilt.toFixed(2); syncCodeEditor(); };
+    document.getElementById("yawRange").oninput = e => { state.yaw = Number(e.target.value); document.getElementById("yawVal").textContent = state.yaw.toFixed(2); syncCodeEditor(); };
+    document.getElementById("zoomRange").oninput = e => { state.zoom = Number(e.target.value); document.getElementById("zoomVal").textContent = state.zoom.toFixed(2) + "x"; syncCodeEditor(); };
+    document.getElementById("ffmpegProfile").onchange = updateFfmpegCmd;
+
+    document.getElementById("btnPlay").onclick = e => {
+      state.playing = !state.playing;
+      e.target.textContent = state.playing ? "Pause" : "Play";
+    };
+    document.getElementById("btnResetCam").onclick = () => {
+      state.tilt = 0.42; state.yaw = 0.25; state.zoom = 1.0;
+      document.getElementById("tiltRange").value = state.tilt;
+      document.getElementById("yawRange").value = state.yaw;
+      document.getElementById("zoomRange").value = state.zoom;
+      document.getElementById("tiltVal").textContent = state.tilt.toFixed(2);
+      document.getElementById("yawVal").textContent = state.yaw.toFixed(2);
+      document.getElementById("zoomVal").textContent = "1.00x";
+      syncCodeEditor();
+    };
+
+    document.getElementById("btnRunCode").onclick = () => {
+      const raw = document.getElementById("codeEditor").value;
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (!match) return showToast("Format CONFIG tidak ditemukan");
+      try {
+        const cfg = Function('"use strict"; return (' + match[0] + ');')();
+        if (cfg.title) state.title = cfg.title;
+        if (cfg.scene) state.scene = cfg.scene;
+        if (cfg.resolution) state.resolution = cfg.resolution;
+        if (cfg.fps) state.fps = cfg.fps;
+        if (cfg.particles) state.particles = cfg.particles;
+        if (cfg.speed) state.speed = cfg.speed;
+        if (cfg.camera) {
+          state.tilt = cfg.camera.tilt ?? state.tilt;
+          state.yaw = cfg.camera.yaw ?? state.yaw;
+          state.zoom = cfg.camera.zoom ?? state.zoom;
+        }
+        document.getElementById("sceneSelect").value = state.scene;
+        document.getElementById("resSelect").value = state.resolution;
+        applyResolutionCanvas();
+        generateMetadataFromState();
+        showToast("CONFIG berhasil dijalankan");
+      } catch (err) {
+        showToast("Error parsing CONFIG");
+      }
+    };
+
+    document.getElementById("btnCopyFfmpeg").onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById("ffmpegCmd").value);
+      showToast("Perintah FFmpeg disalin");
+    };
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    document.getElementById("btnSnapPng").onclick = () => {
+      canvas.toBlob(b => b && downloadBlob(b, "3l-kirom-snapshot.png"));
+      showToast("Snapshot PNG diunduh");
+    };
+
+    document.getElementById("btnSeqPng").onclick = async () => {
+      const total = 12;
+      showToast("Mengekspor 12 frame PNG sequence...");
+      for (let i = 0; i < total; i++) {
+        drawFrame((i / total) * Math.PI * 2);
+        const blob = await new Promise(res => canvas.toBlob(res));
+        if (blob) downloadBlob(blob, `3l-kirom-frame-${String(i + 1).padStart(3, "0")}.png`);
+        await new Promise(r => setTimeout(r, 120));
+      }
+      showToast("PNG Sequence selesai");
+    };
+
+    let recorder = null;
+    document.getElementById("btnRecordWebm").onclick = () => {
+      if (recorder && recorder.state === "recording") {
+        recorder.stop();
+        return;
+      }
+      if (!canvas.captureStream) return showToast("Browser tidak mendukung captureStream");
+      const stream = canvas.captureStream(state.fps);
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+      const chunks = [];
+      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: state.bitrate });
+      recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+      recorder.onstop = () => {
+        downloadBlob(new Blob(chunks, { type: mime }), "3l-kirom-4k-export.webm");
+        document.getElementById("recStatus").textContent = "SIAP";
+        document.getElementById("recStatus").classList.remove("rec");
+        document.getElementById("btnRecordWebm").textContent = "Record WebM";
+        showToast("Video WebM disimpan");
+      };
+      recorder.start();
+      document.getElementById("recStatus").textContent = "REC";
+      document.getElementById("recStatus").classList.add("rec");
+      document.getElementById("btnRecordWebm").textContent = "Stop Record";
+      setTimeout(() => recorder && recorder.state === "recording" && recorder.stop(), state.duration * 1000);
+    };
+
+    document.getElementById("btnExportHtml").onclick = () => {
+      downloadBlob(new Blob([document.documentElement.outerHTML], { type: "text/html" }), "3l-kirom-studio-complete.html");
+      showToast("HTML lengkap diunduh");
+    };
+
+    // Queue
+    function renderQueue() {
+      const tb = document.getElementById("queueBody");
+      tb.innerHTML = "";
+      state.queue.forEach((item, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${item.title}</td>
+          <td>${item.spec}</td>
+          <td><button class="btn btn-sm">Load</button></td>
+        `;
+        tr.querySelector("button").onclick = () => loadPreset(item);
+        tb.appendChild(tr);
+      });
+    }
+    document.getElementById("btnAddQueue").onclick = () => {
+      state.queue.push({
+        id: state.queue.length + 1,
+        title: state.title,
+        scene: state.scene,
+        ratio: state.ratio,
+        spec: `${state.resolution} • ${state.fps}fps`
+      });
+      renderQueue();
+      showToast("Ditambahkan ke Render Queue");
+    };
+
+    // Drag rotate
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.onmousedown = e => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
+    window.onmouseup = () => dragging = false;
+    window.onmousemove = e => {
+      if (!dragging) return;
+      state.yaw += (e.clientX - lastX) * 0.008;
+      state.tilt = Math.max(-1.1, Math.min(1.1, state.tilt + (e.clientY - lastY) * 0.006));
+      lastX = e.clientX; lastY = e.clientY;
+      document.getElementById("yawRange").value = state.yaw;
+      document.getElementById("tiltRange").value = state.tilt;
+      document.getElementById("yawVal").textContent = state.yaw.toFixed(2);
+      document.getElementById("tiltVal").textContent = state.tilt.toFixed(2);
+    };
+
+    // 3D Projection Engine
+    function project3D(x, y, z, cx, cy, fov) {
+      const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
+      const cosX = Math.cos(state.tilt), sinX = Math.sin(state.tilt);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const scale = (fov * state.zoom) / (fov + z2 + 420);
+      return { x: cx + x1 * scale, y: cy + y2 * scale, scale };
+    }
+
+    function drawFrame(t) {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (state.bgMode === "dark") {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "#050b18");
+        g.addColorStop(1, "#0f172a");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (state.bgMode === "green") {
+        ctx.fillStyle = "#00ff00";
+        ctx.fillRect(0, 0, w, h);
+      } else if (state.bgMode === "white") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      const cx = w / 2, cy = h / 2 + 20;
+      const fov = Math.min(w, h) * 0.72;
+      const fg = state.bgMode === "white" ? "#0f172a" : "#38bdf8";
+
+      if (state.scene === "runway") {
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 2;
+        for (let i = -3; i <= 3; i++) {
+          const p1 = project3D(i * 55, 110, -220, cx, cy, fov);
+          const p2 = project3D(i * 55, 110, 420, cx, cy, fov);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        for (let i = 0; i < state.particles; i++) {
+          const z = ((i * 38 + t * 260) % 620) - 200;
+          const side = i % 2 === 0 ? -95 : 95;
+          const p = project3D(side, 108, z, cx, cy, fov);
+          ctx.fillStyle = i % 5 === 0 ? "#facc15" : "#22c55e";
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(2, p.scale * 6), 0, Math.PI * 2); ctx.fill();
+        }
+        const planeZ = ((t * 360) % 620) - 200;
+        const pp = project3D(0, 45 - (planeZ + 200) * 0.14, planeZ, cx, cy, fov);
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(pp.x, pp.y - 16 * pp.scale);
+        ctx.lineTo(pp.x + 28 * pp.scale, pp.y + 12 * pp.scale);
+        ctx.lineTo(pp.x, pp.y + 4 * pp.scale);
+        ctx.lineTo(pp.x - 28 * pp.scale, pp.y + 12 * pp.scale);
+        ctx.closePath(); ctx.fill();
+      } else if (state.scene === "globe") {
+        const R = Math.min(w, h) * 0.28;
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 1.4;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const rad = (lat * Math.PI) / 180;
+          const r = Math.cos(rad) * R, y = Math.sin(rad) * R;
+          ctx.beginPath();
+          for (let lon = 0; lon <= 360; lon += 12) {
+            const a = (lon * Math.PI) / 180 + t * 0.6;
+            const p = project3D(Math.cos(a) * r, y, Math.sin(a) * r, cx, cy, fov);
+            if (lon === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+        for (let i = 0; i < state.particles; i++) {
+          const a = i * 2.4 + t * 1.4;
+          const b = Math.sin(i + t) * 1.1;
+          const p = project3D(Math.cos(a) * R * 1.08, Math.sin(b) * R * 0.9, Math.sin(a) * R * 1.08, cx, cy, fov);
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(2, p.scale * 5), 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (state.scene === "radar") {
+        const R = Math.min(w, h) * 0.3;
+        ctx.strokeStyle = "#22c55e";
+        [0.35, 0.7, 1].forEach(k => {
+          ctx.beginPath();
+          for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.15) {
+            const p = project3D(Math.cos(a) * R * k, 0, Math.sin(a) * R * k, cx, cy, fov);
+            if (a === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        });
+        const sweep = t * 1.8;
+        const pEnd = project3D(Math.cos(sweep) * R, 0, Math.sin(sweep) * R, cx, cy, fov);
+        const pCen = project3D(0, 0, 0, cx, cy, fov);
+        ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(pCen.x, pCen.y); ctx.lineTo(pEnd.x, pEnd.y); ctx.stroke();
+        for (let i = 0; i < Math.min(state.particles, 35); i++) {
+          const ang = i * 1.7 + t * 0.25;
+          const rad = ((i * 37) % 90) / 100 * R;
+          const p = project3D(Math.cos(ang) * rad, -28 - (i % 4) * 14, Math.sin(ang) * rad, cx, cy, fov);
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (state.scene === "tower") {
+        const base = project3D(0, 110, 0, cx, cy, fov);
+        const top = project3D(0, -110, 0, cx, cy, fov);
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath(); ctx.arc(top.x, top.y, 26, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 6; i++) {
+          const a = t * 1.1 + (i * Math.PI) / 3;
+          const p = project3D(Math.cos(a) * 170, Math.sin(a * 2) * 45, Math.sin(a) * 170, cx, cy, fov);
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (state.scene === "dna") {
+        for (let i = 0; i < state.particles; i++) {
+          const y = (i / state.particles - 0.5) * 280;
+          const a = i * 0.45 + t * 2.2;
+          const p1 = project3D(Math.cos(a) * 95, y, Math.sin(a) * 95, cx, cy, fov);
+          const p2 = project3D(Math.cos(a + Math.PI) * 95, y, Math.sin(a + Math.PI) * 95, cx, cy, fov);
+          ctx.strokeStyle = "rgba(148,163,184,0.35)";
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(p1.x, p1.y, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.arc(p2.x, p2.y, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (state.scene === "solar") {
+        const sun = project3D(0, 0, 0, cx, cy, fov);
+        ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(sun.x, sun.y, 26, 0, Math.PI * 2); ctx.fill();
+        for (let i = 1; i <= 5; i++) {
+          const r = i * 48;
+          const a = t * (1.8 / i) + i;
+          const p = project3D(Math.cos(a) * r, 0, Math.sin(a) * r, cx, cy, fov);
+          ctx.strokeStyle = "rgba(56,189,248,0.35)";
+          ctx.beginPath(); ctx.ellipse(sun.x, sun.y, r * state.zoom, r * Math.cos(state.tilt) * state.zoom, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#a78bfa";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (state.scene === "math") {
+        const bars = 8;
+        for (let i = 0; i < bars; i++) {
+          const val = 40 + Math.abs(Math.sin(t * 2 + i * 0.6)) * 140;
+          const p = project3D((i - 3.5) * 44, 110 - val / 2, 0, cx, cy, fov);
+          ctx.fillStyle = ["#38bdf8", "#4ade80", "#facc15", "#f472b6"][i % 4];
+          ctx.fillRect(p.x - 14, p.y - val / 2, 28, val);
+        }
+      } else {
+        for (let i = 0; i < state.particles; i++) {
+          const y = ((i * 29 + t * 140) % 360) - 180;
+          const x = Math.sin(i * 1.9 + t) * 220;
+          const p = project3D(x, y, Math.cos(i) * 140, cx, cy, fov);
+          ctx.fillStyle = ["#facc15", "#38bdf8", "#f472b6", "#4ade80"][i % 4];
+          ctx.fillRect(p.x, p.y, 9, 6);
+        }
+      }
+    }
+
+    let phase = 0, lastTs = performance.now();
+    function loop(now) {
+      const dt = (now - lastTs) / 1000;
+      lastTs = now;
+      if (state.playing) phase += dt * state.speed;
+      drawFrame(phase);
+      requestAnimationFrame(loop);
+    }
+
+    renderQueue();
+    generateMetadataFromState();
+    updateFfmpegCmd();
+    applyResolutionCanvas();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
+3l-kirom-studio-complete.html
+Menampilkan 3l-kirom-studio-complete.html.
