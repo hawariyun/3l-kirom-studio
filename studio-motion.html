@@ -1,0 +1,156 @@
+let batchQueue = [];
+let visionDataUrl = '';
+let visionMime = '';
+
+function queueCurrentMotion4K() {
+  const title = document.getElementById('motionTitle').value.trim() || 'motion-4k';
+  const preset = document.getElementById('motionPreset').value;
+  const bg = document.getElementById('motionBg').value;
+  const codec = document.getElementById('exportCodec').value;
+  const loopSec = Number(document.getElementById('loopSeconds').value) || 4;
+
+  batchQueue.push({
+    id: `${Date.now()}-${batchQueue.length + 1}`,
+    filename: sanitizeFilename(`${title.toLowerCase().replace(/\s+/g, '-')}-4k.${codec === 'prores' ? 'mov' : codec}`),
+    title,
+    preset,
+    bg,
+    width: 3840,
+    height: 2160,
+    fps: 60,
+    durationSec: loopSec,
+    codec
+  });
+  updateBatchStatus();
+  toast('Job 4K ditambahkan ke antrean.');
+}
+
+function updateBatchStatus() {
+  document.getElementById('batchStatus').textContent =
+    `Antrean: ${batchQueue.length} job (${batchQueue.map(j => j.codec).join(', ') || '-'})`;
+}
+
+function downloadBridgeManifest() {
+  if (!batchQueue.length) { toast('Antrean batch masih kosong.', true); return; }
+  downloadBlob(
+    JSON.stringify({ version: APP_VERSION, jobs: batchQueue }, null, 2),
+    'application/json',
+    `elkirom-batch-4k-${Date.now()}.json`
+  );
+  toast('Manifest batch 4K diunduh.');
+}
+
+async function runBatchQueue() {
+  if (!batchQueue.length) { toast('Tambahkan job ke antrean dulu.', true); return; }
+  const bridgeUrl = document.getElementById('bridgeUrl').value.trim();
+
+  try {
+    const res = await fetch(`${bridgeUrl}/render-batch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jobs: batchQueue })
+    });
+    if (!res.ok) throw new Error(`Bridge HTTP ${res.status}`);
+    const out = await res.json();
+    batchQueue = [];
+    updateBatchStatus();
+    toast(`Batch selesai di laptop bridge (${out.completed ?? 'OK'}).`);
+  } catch {
+    // Fallback aman di laptop tanpa server: unduh manifest agar bisa diproses CLI FFmpeg
+    downloadBridgeManifest();
+    toast('Bridge lokal belum aktif — manifest JSON diunduh untuk CLI FFmpeg.', true);
+  }
+}
+
+function handleVisionFile(file) {
+  if (!file) return;
+  if (file.type.startsWith('image/')) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      visionDataUrl = reader.result;
+      visionMime = file.type;
+      document.getElementById('visionInfo').textContent = `Gambar siap: ${file.name}`;
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+  // Untuk video: ambil 1 frame di detik ke-1 agar hemat token & cepat di laptop
+  const vid = document.createElement('video');
+  vid.src = URL.createObjectURL(file);
+  vid.muted = true;
+  vid.onloadeddata = () => { vid.currentTime = Math.min(1, vid.duration / 2 || 0); };
+  vid.onseeked = () => {
+    const c = document.createElement('canvas');
+    c.width = Math.min(1280, vid.videoWidth || 1280);
+    c.height = Math.round((c.width / (vid.videoWidth || 16)) * (vid.videoHeight || 9));
+    c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+    visionDataUrl = c.toDataURL('image/jpeg', 0.85);
+    visionMime = 'image/jpeg';
+    URL.revokeObjectURL(vid.src);
+    document.getElementById('visionInfo').textContent = `Frame video diekstrak: ${file.name}`;
+  };
+}
+
+async function analyzeMediaWithGeminiVision() {
+  const cfg = loadGeminiConfig();
+  if (!cfg.key) { toast('Isi Gemini API Key di tab API Gemini dulu.', true); return; }
+  if (!visionDataUrl) { toast('Pilih gambar atau video terlebih dahulu.', true); return; }
+
+  const base64 = visionDataUrl.split(',')[1] || '';
+  const btn = document.getElementById('visionBtn');
+  btn.disabled = true; btn.textContent = 'Menganalisis...';
+
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: 'Analyze this media for microstock. Return JSON only: {"title":"","description":"","category":"8","keywords":[]}. Adobe category 1..21.' },
+            { inline_data: { mime_type: visionMime, data: base64 } }
+          ]
+        }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    const parsed = JSON.parse(raw.replace(/```json|```/gi, '').trim());
+    fillMetaFields({
+      title: parsed.title || 'Vision Asset',
+      description: parsed.description || '',
+      category: String(parsed.category || '8'),
+      keywords: Array.isArray(parsed.keywords) ? parsed.keywords.join(', ') : (parsed.keywords || '')
+    });
+    switchTab('metadata');
+    toast('Metadata Vision berhasil diisi ke tab Metadata.');
+  } catch (err) {
+    toast(`Vision gagal: ${err.message}`, true);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Analisis dengan Gemini Vision';
+  }
+}
+
+async function sendCanvasToVectorizer() {
+  const pngDataUrl = canvas.toDataURL('image/png');
+  const bridgeUrl = document.getElementById('bridgeUrl').value.trim();
+
+  try {
+    const res = await fetch(`${bridgeUrl}/vectorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pngDataUrl })
+    });
+    if (!res.ok) throw new Error(`Bridge HTTP ${res.status}`);
+    const { svg } = await res.json();
+    document.getElementById('svgPreview').innerHTML = svg;
+    toast('SVG hasil vectorizer diterima dari bridge.');
+  } catch {
+    // Fallback ringan di browser: embed raster ke SVG wrapper agar tetap bisa diunduh
+    const fallbackSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}" viewBox="0 0 ${canvas.width} ${canvas.height}"><image href="${pngDataUrl}" width="${canvas.width}" height="${canvas.height}"/></svg>`;
+    document.getElementById('svgPreview').innerHTML = fallbackSvg;
+    toast('Bridge offline — SVG wrapper dibuat (gunakan VTracer/Potrace untuk true vector).', true);
+  }
+}
