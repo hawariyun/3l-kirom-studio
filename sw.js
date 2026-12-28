@@ -1,5 +1,5 @@
 const CACHE_NAME = 'elkirom-studio-v1.3.0';
-const CORE_ASSETS = ['./studio-motion.html', './manifest.json'];
+const CORE_ASSETS = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE_ASSETS)));
