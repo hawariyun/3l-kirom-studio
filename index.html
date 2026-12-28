@@ -3,926 +3,1469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f19" />
-  <link rel="manifest" href="manifest.json" />
-  <title>El-Kirom Studio Motion — Motion Engine &amp; Metadata (Gemini)</title>
+  <title>3L-Kirom Studio — Microstock Motion &amp; Metadata OS</title>
   <style>
+    /* =====================================================================
+       NEO-BRUTALIST / BLUEPRINT GRID DESIGN SYSTEM (100% OFFLINE)
+       ===================================================================== */
     :root {
-      --bg: #0b0f19;
-      --panel: #111827;
-      --panel-2: #0f172a;
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --lime: #a3e635;
-      --amber: #fbbf24;
-      --red: #f87171;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --lime: #16a34a;
+      --lime-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --border: 2.5px solid #0f172a;
+      --shadow: 5px 5px 0px #0f172a;
+      --shadow-sm: 3px 3px 0px #0f172a;
+      --radius: 12px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .navbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border); padding: 0.7rem 1rem;
-    }
-    .nav-inner {
-      max-width: 1220px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; }
-    .brand-logo {
-      width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
-      background: var(--cyan); color: #061018;
-    }
-    .accent { color: var(--cyan); }
-    .tag {
-      font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px;
-      background: rgba(163, 230, 53, 0.16); color: #bef264;
-    }
-    .nav-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-    .tab-btn {
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.42rem 0.72rem; font-weight: 600; cursor: pointer; font-size: 0.85rem;
-    }
-    .tab-btn.active { background: rgba(34, 211, 238, 0.15); color: var(--cyan); border-color: var(--cyan); }
-    .badge { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: #cbd5e1; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
 
-    main { max-width: 1220px; margin: 0 auto; padding: 1.25rem 1rem 3.5rem; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+    .topbar-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-box {
+      width: 38px; height: 38px;
+      background: var(--blue); color: #fff;
+      border: var(--border); border-radius: 9px;
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-sm);
+      font-weight: 900;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1.5px solid var(--ink);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .status-pills { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.74rem; font-weight: 800;
+      padding: 0.32rem 0.68rem; border-radius: 999px;
+      border: 2px solid var(--ink); background: var(--surface);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .pill.ok { background: var(--lime-soft); color: #14532d; }
+    .pill.ai { background: var(--blue-soft); color: var(--blue-dark); }
+
+    /* Main Layout */
+    .wrap { max-width: 1460px; margin: 0 auto; padding: 1.15rem 1.25rem 3rem; }
+
+    /* 6-Stage Stepper */
+    .stepper-card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0.85rem 1rem 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-2);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 16.6%;
+      background: var(--blue);
+      transition: width 0.28s ease;
+    }
+    .steps-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+    .step-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s;
+      display: flex; flex-direction: column; gap: 0.12rem;
+    }
+    .step-btn:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); }
+    .step-btn.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .step-btn .num { font-size: 0.68rem; font-weight: 900; opacity: 0.85; text-transform: uppercase; }
+    .step-btn .lbl { font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+
+    /* Panels & Cards */
+    .stage-panel { display: none; animation: popIn 0.2s ease; }
+    .stage-panel.active { display: block; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.15rem; margin-bottom: 1rem;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem;
     }
-    .warn-box {
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.4);
-      color: #fde68a; border-radius: 10px; padding: 0.75rem 0.9rem; font-size: 0.85rem; margin-bottom: 0.85rem;
+    .card + .card { margin-top: 1rem; }
+    .card-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; }
-    .input-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .input-row input, .input-row select { flex: 1 1 180px; }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
-    input, select, textarea {
-      width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px; padding: 0.56rem 0.72rem; font: inherit;
+    .card-title { font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 0.45rem; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
+    .grid-motion { display: grid; grid-template-columns: 380px 1fr; gap: 1.15rem; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; }
+    @media (max-width: 1020px) { .grid-2, .grid-motion { grid-template-columns: 1fr; } }
+
+    /* Form Controls */
+    .field { margin-bottom: 0.8rem; }
+    label { display: block; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.32rem; }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.56rem 0.72rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      outline: none;
     }
-    textarea { min-height: 78px; resize: vertical; }
-    code.sandbox-code {
-      display: block; width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem; line-height: 1.45;
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
     }
-    .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.9rem; }
+    textarea.code-editor {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      min-height: 290px;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* Buttons */
     .btn {
-      border: 1px solid var(--border); background: #1e293b; color: var(--text);
-      border-radius: 8px; padding: 0.52rem 0.85rem; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
+      background: var(--surface); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 8px;
+      padding: 0.55rem 0.88rem; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, background 0.12s;
+      white-space: nowrap;
     }
-    .btn-primary { background: var(--cyan); color: #061018; border-color: transparent; }
-    .btn-lime { background: var(--lime); color: #0d1604; border-color: transparent; }
-    .btn-danger { background: rgba(248, 113, 113, 0.16); color: var(--red); border-color: rgba(248, 113, 113, 0.4); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:hover { transform: translate(-1px, -1px); background: var(--surface-2); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-lime { background: var(--lime); color: #fff; }
+    .btn-amber { background: var(--amber-soft); color: #78350f; }
+    .btn-danger { background: var(--danger-soft); color: #7f1d1d; }
+    .btn-sm { padding: 0.34rem 0.62rem; font-size: 0.75rem; }
 
-    .canvas-wrap {
-      background: #050811; border: 1px solid var(--border); border-radius: 12px;
-      padding: 0.75rem; display: grid; place-items: center; overflow: hidden;
+    /* Chips & Tren */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      background: var(--surface-2); color: var(--ink);
+      border: 2px solid var(--ink); border-radius: 999px;
+      padding: 0.32rem 0.72rem; font-size: 0.76rem; font-weight: 800;
+      cursor: pointer;
     }
-    canvas { max-width: 100%; height: auto; border-radius: 8px; background: #090d16; }
-    .meta-hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+    .chip.active { background: var(--blue); color: #fff; }
+    .chip.checked { background: var(--lime-soft); color: #14532d; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.55rem; text-align: left; vertical-align: top; }
-    th { color: var(--muted); cursor: pointer; user-select: none; }
-    .table-tools { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-    .table-tools > * { flex: 1 1 180px; }
+    .trend-card {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .trend-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-sm); }
+    .trend-card.selected { background: var(--blue-soft); border-color: var(--blue-dark); }
+    .trend-badge {
+      display: inline-block; font-size: 0.68rem; font-weight: 900;
+      background: var(--ink); color: #fff; padding: 0.12rem 0.45rem; border-radius: 5px;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Prompt List */
+    .prompt-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.55rem; }
+    .prompt-item {
+      background: var(--bg); border: 2px solid var(--ink); border-radius: 9px;
+      padding: 0.65rem 0.75rem; cursor: pointer; text-align: left;
+    }
+    .prompt-item.active { background: var(--blue); color: #fff; box-shadow: var(--shadow-sm); }
+    .prompt-item .p-meta { font-size: 0.7rem; opacity: 0.82; margin-top: 0.22rem; font-weight: 700; }
+
+    /* Canvas Viewport */
+    .viewport {
+      background: #0f172a;
+      border: var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      min-height: 360px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .frame {
+      position: relative;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .frame.alpha-bg {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+    #osCanvas { display: block; width: 100%; height: 100%; }
+
+    /* Dropzone & Keywords */
+    .dropzone {
+      border: 2.5px dashed var(--ink);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1.1rem;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 0.8rem;
+    }
+    .dropzone.drag { background: var(--blue-soft); border-color: var(--blue); }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
+    .kw-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--surface-2); border: 1.5px solid var(--ink);
+      border-radius: 6px; padding: 0.2rem 0.5rem; font-size: 0.74rem; font-weight: 700;
+    }
+    .kw-chip button { border: none; background: none; font-weight: 900; cursor: pointer; color: var(--danger); }
+
+    /* Checklist & Tables */
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.65rem 0.8rem; border: 2px solid var(--ink); border-radius: 8px;
+      background: var(--bg); margin-bottom: 0.5rem; font-size: 0.84rem; font-weight: 700;
+    }
+    .badge-pass { background: var(--lime-soft); color: #14532d; border: 1.5px solid var(--ink); padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.72rem; }
+    .badge-warn { background: var(--amber-soft); color: #78350f; border: 1.5px solid var(--ink); padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.72rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { border: 2px solid var(--ink); padding: 0.55rem 0.65rem; text-align: left; }
+    th { background: var(--surface-2); font-weight: 900; }
+
+    pre.cmd-box {
+      background: #0f172a; color: #e2e8f0; border: 2px solid var(--ink);
+      border-radius: 8px; padding: 0.75rem; font-family: var(--font-mono);
+      font-size: 0.76rem; overflow-x: auto; line-height: 1.5;
+    }
 
     .toast {
-      position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
-      background: #0f172a; border: 1px solid var(--cyan); color: var(--text);
-      padding: 0.72rem 1rem; border-radius: 10px; max-width: 380px;
-      opacity: 0; transform: translateY(10px); transition: 0.2s ease; pointer-events: none;
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 999;
+      background: var(--ink); color: #fff; border: 2px solid var(--blue);
+      border-radius: 9px; padding: 0.68rem 1rem; font-size: 0.83rem; font-weight: 800;
+      box-shadow: var(--shadow-sm); opacity: 0; transform: translateY(16px);
+      transition: all 0.22s ease; pointer-events: none;
     }
-    .toast.error { border-color: var(--red); color: #fecaca; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 640px) {
-      .actions .btn, .input-row .btn { width: 100%; }
-    }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-logo">EK</div>
-        <div>El-Kirom <span class="accent">Studio Motion</span> <span class="tag">v1.3 • studio-motion.html</span></div>
+        <div class="brand-box">3L</div>
+        <span>3L-Kirom Studio</span>
+        <span class="brand-tag">Microstock Motion &amp; Metadata OS</span>
       </div>
-
-      <nav class="nav-tabs" aria-label="Navigasi Utama">
-        <button class="tab-btn active" data-tab="motion" onclick="switchTab('motion')">Motion Engine</button>
-        <button class="tab-btn" data-tab="metadata" onclick="switchTab('metadata')">Metadata</button>
-        <button class="tab-btn" data-tab="presets" onclick="switchTab('presets')">Preset</button>
-        <button class="tab-btn" data-tab="api" onclick="switchTab('api')">API Gemini</button>
-        <button class="tab-btn" data-tab="help" onclick="switchTab('help')">Bantuan</button>
-        <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">Pengaturan</button>
-      </nav>
-
-      <div class="badge"><span class="dot"></span><span id="storageStatus">Storage: localStorage</span></div>
+      <div class="status-pills">
+        <span class="pill ok" id="pillEngine">100% Client-Side</span>
+        <span class="pill ai" id="pillApiStatus">AI: Mode Offline/Simulasi</span>
+        <span class="pill" id="pillResStatus">1080p • 16:9 • 60fps</span>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- TAB 1: MOTION ENGINE -->
-    <section id="tab-motion" class="tab-panel active">
-      <div class="card">
-        <h2 style="margin-top:0;">Motion Engine 60fps (Seamless Loop + Sandbox)</h2>
-        <div class="grid-3">
-          <div>
-            <label for="motionTitle">Teks / Judul Animasi</label>
-            <input id="motionTitle" value="Solar System Orbit 4K" />
+  <main class="wrap">
+    <!-- 6-STAGE STEPPER -->
+    <section class="stepper-card">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="steps-nav" id="stepsNav">
+        <button class="step-btn active" data-stage="1" onclick="goStage(1)"><span class="num">Tahap 1/6</span><span class="lbl">💡 Ide &amp; Tren AI</span></button>
+        <button class="step-btn" data-stage="2" onclick="goStage(2)"><span class="num">Tahap 2/6</span><span class="lbl">🧩 Prompt &amp; Kode</span></button>
+        <button class="step-btn" data-stage="3" onclick="goStage(3)"><span class="num">Tahap 3/6</span><span class="lbl">🎬 Canvas &amp; Resolusi</span></button>
+        <button class="step-btn" data-stage="4" onclick="goStage(4)"><span class="num">Tahap 4/6</span><span class="lbl">🔌 API AI Connector</span></button>
+        <button class="step-btn" data-stage="5" onclick="goStage(5)"><span class="num">Tahap 5/6</span><span class="lbl">🏷️ Metadata Stock</span></button>
+        <button class="step-btn" data-stage="6" onclick="goStage(6)"><span class="num">Tahap 6/6</span><span class="lbl">📦 Checklist &amp; Market</span></button>
+      </div>
+    </section>
+
+    <!-- TAHAP 1: IDE & TREN AI -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">💡 Input 1 Ide Manual atau Riset Tren Microstock</h2>
           </div>
-          <div>
-            <label for="motionPreset">Preset Animasi</label>
-            <select id="motionPreset">
-              <option value="orbit">Orbit Planet</option>
-              <option value="wave">Gelombang Edukasi</option>
-              <option value="pulse">Node Jaringan</option>
-              <option value="custom">Custom Sandbox JS</option>
-            </select>
+          <p class="hint">Tulis 1 ide sendiri atau pilih tren 2026 di kanan, lalu klik <strong>Generate 10 Prompt</strong>.</p>
+          <div class="field">
+            <label for="ideaInput">Ide Utama Kontributor</label>
+            <input type="text" id="ideaInput" value="Animasi Edukasi Interaktif & Grafik Data" placeholder="Contoh: Infografis AI Neural Network Loop" />
           </div>
-          <div>
-            <label for="motionAspect">Rasio &amp; Resolusi</label>
-            <select id="motionAspect" onchange="resizeCanvas()">
-              <option value="16:9|1280x720">16:9 HD (1280×720)</option>
-              <option value="16:9|3840x2160">16:9 4K (3840×2160)</option>
-              <option value="9:16|1080x1920">9:16 Vertical (1080×1920)</option>
-              <option value="1:1|1080x1080">1:1 Square (1080×1080)</option>
-            </select>
+          <div class="grid-2" style="gap:0.65rem;">
+            <div class="field">
+              <label for="ideaStyle">Gaya Visual</label>
+              <select id="ideaStyle">
+                <option value="Neo-Brutalist Grid">Neo-Brutalist Grid</option>
+                <option value="Clean Vector Motion">Clean Vector Motion</option>
+                <option value="Neon Tech HUD">Neon Tech HUD</option>
+                <option value="Editorial Flat">Editorial Flat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ideaRatio">Rasio Default</label>
+              <select id="ideaRatio">
+                <option value="16:9">16:9 (Landscape)</option>
+                <option value="9:16">9:16 (Reels/Shorts)</option>
+                <option value="1:1">1:1 (Square)</option>
+                <option value="4:5">4:5 (Portrait)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button class="btn btn-amber" onclick="findTrendIdea()">🔥 Cari Ide Tren Microstock</button>
+            <button class="btn btn-primary" onclick="generate10Prompts()">⚡ Generate 10 Prompt</button>
           </div>
         </div>
 
-        <div class="grid-3" style="margin-top:0.75rem;">
-          <div>
-            <label for="motionBg">Mode Latar</label>
-            <select id="motionBg">
-              <option value="dark">Dark Studio</option>
-              <option value="greenscreen">Green Screen (#00FF00)</option>
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">📈 Tren Microstock 2026</h2>
+            <span class="pill ai" id="trendSelectedName">Edukasi Interaktif</span>
+          </div>
+          <div class="grid-3" id="trendGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 2: PROMPT & KODE ENGINE -->
+    <section id="stage-2" class="stage-panel">
+      <div class="card">
+        <div class="card-hd">
+          <h2 class="card-title">📋 10 Prompt Terstruktur Hasil AI / Generator</h2>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" onclick="generate10Prompts()">↻ Regenerate 10 Prompt</button>
+            <button class="btn btn-sm btn-lime" onclick="goStage(3)">Lanjut ke Canvas ➔</button>
+          </div>
+        </div>
+        <div class="prompt-list" id="promptList"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">💻 Editor Kode Animasi / HTML / Canvas</h2>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-sm" onclick="copyCode()">Copy Kode</button>
+              <button class="btn btn-sm btn-primary" onclick="applyCodeToCanvas()">▶ Terapkan ke Canvas</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="codeEditor">Kode Aktif (Bisa diedit langsung atau direvisi AI)</label>
+            <textarea id="codeEditor" class="code-editor"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">🛠️ Tools Revisi AI / Cerdas</h2>
+          </div>
+          <p class="hint">Terapkan patch cepat atau tulis instruksi revisi bebas untuk memodifikasi parameter &amp; kode animasi.</p>
+          <div class="field">
+            <label>Patch Revisi Cepat</label>
+            <div class="chips">
+              <button class="chip" onclick="applyRevisionPatch('tambah partikel')">+ Tambah Partikel</button>
+              <button class="chip" onclick="applyRevisionPatch('percepat loop')">⚡ Percepat Loop</button>
+              <button class="chip" onclick="applyRevisionPatch('lebih kontras')">◐ Lebih Kontras</button>
+              <button class="chip" onclick="applyRevisionPatch('ganti warna')">🎨 Ganti Warna</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="revisionInput">Instruksi Revisi Bebas</label>
+            <textarea id="revisionInput" placeholder="Contoh: buat gerakan lebih halus, tambah grid aksen, dan perjelas judul di tengah..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="runFreeRevision()">✨ Jalankan Revisi Kode</button>
+          <div class="field" style="margin-top:0.85rem;">
+            <label>Catatan Revisi</label>
+            <pre class="cmd-box" id="revisionLog">[Init] 10 prompt siap. Pilih prompt lalu revisi sesuai kebutuhan.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 3: CANVAS OLAH MOTION & RESOLUSI -->
+    <section id="stage-3" class="stage-panel">
+      <div class="grid-motion">
+        <aside class="card">
+          <div class="card-hd"><h2 class="card-title">🎛️ Resolusi, Latar &amp; Loop</h2></div>
+          <div class="field">
+            <label for="resSelect">Resolusi Output</label>
+            <select id="resSelect" onchange="syncCanvasSpec()">
+              <option value="1280x720|720p">720p HD (1280×720)</option>
+              <option value="1920x1080|1080p" selected>1080p Full HD (1920×1080)</option>
+              <option value="2560x1440|1440p">1440p 2K (2560×1440)</option>
+              <option value="3840x2160|4K">4K UHD (3840×2160)</option>
             </select>
           </div>
-          <div>
-            <label for="loopSeconds">Durasi Seamless Loop (detik)</label>
-            <input id="loopSeconds" type="number" min="1" max="30" value="4" />
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="ratioSelect">Aspect Ratio</label>
+              <select id="ratioSelect" onchange="syncCanvasSpec()">
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+                <option value="1:1">1:1</option>
+                <option value="4:5">4:5</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fpsSelect">FPS</label>
+              <select id="fpsSelect" onchange="syncCanvasSpec()">
+                <option value="30">30 FPS</option>
+                <option value="60" selected>60 FPS</option>
+              </select>
+            </div>
           </div>
-          <div>
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="durSelect">Durasi (detik)</label>
+              <select id="durSelect" onchange="syncCanvasSpec()">
+                <option value="5">5s</option>
+                <option value="10" selected>10s</option>
+                <option value="15">15s</option>
+                <option value="20">20s</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="loopMode">Loop Mode</label>
+              <select id="loopMode" onchange="syncCanvasSpec()">
+                <option value="seamless" selected>Seamless Loop</option>
+                <option value="pingpong">Ping-Pong</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Fitur Latar (Background)</label>
+            <div class="chips" id="bgChips">
+              <button class="chip active" data-bg="dark" onclick="setBg('dark')">Dark Studio</button>
+              <button class="chip" data-bg="green" onclick="setBg('green')">Green Screen #00FF00</button>
+              <button class="chip" data-bg="alpha" onclick="setBg('alpha')">Alpha Transparent</button>
+              <button class="chip" data-bg="white" onclick="setBg('white')">White BG</button>
+              <button class="chip" data-bg="grid" onclick="setBg('grid')">Blueprint Grid</button>
+            </div>
+          </div>
+          <div class="field">
             <label for="accentColor">Warna Aksen</label>
-            <input id="accentColor" type="color" value="#a3e635" />
+            <select id="accentColor" onchange="syncCanvasSpec()">
+              <option value="#2563eb" selected>Biru Elektrik (#2563eb)</option>
+              <option value="#16a34a">Hijau Microstock (#16a34a)</option>
+              <option value="#e11d48">Merah Coral (#e11d48)</option>
+              <option value="#d97706">Amber Gold (#d97706)</option>
+              <option value="#7c3aed">Ungu Kreatif (#7c3aed)</option>
+            </select>
           </div>
-        </div>
+        </aside>
 
-        <div class="grid-3" style="margin-top:0.75rem;">
-          <div>
-            <label for="motionScale">Skala Elemen (<span id="scaleVal">1.0</span>x)</label>
-            <input id="motionScale" type="range" min="0.5" max="1.8" step="0.1" value="1.0" oninput="document.getElementById('scaleVal').textContent=this.value" />
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title" id="canvasActiveTitle">Live Preview — Prompt #1</h2>
+            <span class="pill ok" id="recPill" style="display:none; background:var(--danger-soft); color:#7f1d1d;">● REC</span>
           </div>
-          <div>
-            <label for="motionSpeed">Kecepatan Loop (<span id="speedVal">1.0</span>x)</label>
-            <input id="motionSpeed" type="range" min="0.2" max="3" step="0.1" value="1.0" oninput="document.getElementById('speedVal').textContent=this.value" />
-          </div>
-          <div style="display:flex;align-items:flex-end;">
-            <label style="display:flex;align-items:center;gap:0.45rem;margin:0;cursor:pointer;">
-              <input id="showGuides" type="checkbox" style="width:auto;" checked /> Tampilkan Safe-Zone / Grid
-            </label>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" onclick="togglePlay()" id="playBtn">Pause</button>
-          <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
-          <button class="btn" onclick="snapshotPNG()">Snapshot PNG</button>
-          <button class="btn btn-lime" onclick="recordWebM()" id="recBtn">Rekam WebM</button>
-          <button class="btn" onclick="sendMotionToMetadata()">Kirim ke Metadata</button>
-        </div>
-      </div>
-
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="motionCanvas" width="1280" height="720"></canvas>
-      </div>
-
-      <div class="card" style="margin-top:1rem;">
-        <h3 style="margin-top:0;">Code Sandbox &amp; Gemini Motion Generator</h3>
-        <div class="input-row" style="margin-bottom:0.6rem;">
-          <input id="motionPrompt" placeholder="Brief animasi, mis. cincin atom berputar dengan partikel cahaya" />
-          <button class="btn btn-primary" id="genCodeBtn" onclick="generateMotionCodeWithGemini()">Generate JS (Gemini)</button>
-          <button class="btn btn-lime" onclick="applySandboxCode()">Terapkan ke Canvas</button>
-        </div>
-        <textarea id="sandboxCode" class="sandbox-code">// phase: 0..2*PI (seamless loop)
-ctx.strokeStyle = accent;
-ctx.lineWidth = 4;
-for (let i = 0; i < 3; i++) {
-  const r = Math.min(w, h) * (0.14 + i * 0.08) * scale;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, phase + i, phase + i + Math.PI * 1.25);
-  ctx.stroke();
-}</textarea>
-        <div class="meta-hint">Variabel tersedia: <code>ctx, w, h, cx, cy, phase, scale, accent</code>.</div>
-      </div>
-    </section>
-
-    <!-- TAB 2: METADATA -->
-    <section id="tab-metadata" class="tab-panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Metadata Microstock (Gemini + Fallback Lokal)</h2>
-        <div class="warn-box">
-          <strong>Peringatan API Key:</strong> API key disimpan di <code>localStorage</code> browser dan dipanggil langsung dari sisi klien. Gunakan hanya untuk penggunaan pribadi/lokal.
-        </div>
-
-        <form id="metaForm" onsubmit="saveMetadataRow(event)">
-          <input type="hidden" id="editId" />
-          <div class="grid-2">
-            <div>
-              <label for="filename">Nama File</label>
-              <div class="input-row">
-                <input id="filename" required placeholder="solar-orbit-16x9-4k.webm" oninput="updateFilenameHints()" />
-                <button type="button" class="btn" onclick="generateMetadata('heuristic')">Rule Lokal</button>
-                <button type="button" class="btn btn-primary" id="gemBtn" onclick="generateMetadata('gemini')">Gemini AI</button>
-              </div>
-              <div class="meta-hint" id="fileHint">Deteksi: auto</div>
-            </div>
-            <div>
-              <label for="platform">Platform Microstock</label>
-              <select id="platform" onchange="validateLimits()">
-                <option value="Adobe Stock">Adobe Stock (Kat 1–21)</option>
-                <option value="Shutterstock">Shutterstock</option>
-                <option value="Freepik">Freepik</option>
-                <option value="Pond5">Pond5</option>
-                <option value="Vecteezy">Vecteezy</option>
-                <option value="123RF">123RF</option>
-                <option value="Dreamstime">Dreamstime</option>
-                <option value="Canva">Canva</option>
-                <option value="Magnific">Magnific</option>
-              </select>
+          <div class="viewport">
+            <div class="frame" id="canvasFrame">
+              <canvas id="osCanvas"></canvas>
             </div>
           </div>
-
-          <div class="grid-2" style="margin-top:0.75rem;">
-            <div>
-              <label for="briefPreset">Preset Brief</label>
-              <select id="briefPreset" onchange="applyBriefPreset()">
-                <option value="">-- Pilih Preset Brief --</option>
-                <option value="Animasi edukasi orbit tata surya seamless loop untuk sains dan presentasi">Tata Surya / Sains</option>
-                <option value="Visualisasi sel dan DNA modern untuk materi biologi serta kesehatan">Biologi / Medis</option>
-                <option value="Jaringan node data dan koneksi digital berulang untuk teknologi">Jaringan Data / Tech</option>
-                <option value="Latar belakang explainer minimalis untuk infografis edukasi">Explainer / Edukasi</option>
-              </select>
-            </div>
-            <div>
-              <label for="brief">Brief / Catatan Tambahan</label>
-              <input id="brief" placeholder="Tulis brief singkat atau pilih preset di samping" />
-            </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.85rem; justify-content:center;">
+            <button class="btn" id="playBtn" onclick="togglePlay()">⏸ Pause</button>
+            <button class="btn" onclick="resetCanvas()">↺ Reset</button>
+            <button class="btn btn-amber" onclick="exportPNG()">📸 Snapshot PNG</button>
+            <button class="btn btn-primary" id="recBtn" onclick="toggleRecord()">⏺ Record WebM</button>
+            <button class="btn btn-lime" onclick="sendCanvasToMetadata()">🏷️ Kirim ke Metadata ➔</button>
           </div>
-
-          <div class="grid-2" style="margin-top:0.75rem;">
-            <div>
-              <label for="title">Judul <span id="titleCount"></span></label>
-              <input id="title" required oninput="validateLimits()" />
-            </div>
-            <div>
-              <label for="adobeCategorySelect">Kategori Adobe Stock (1–21)</label>
-              <div class="input-row">
-                <select id="adobeCategorySelect" onchange="syncAdobeCategory()">
-                  <option value="1">1 - Animals</option>
-                  <option value="2">2 - Buildings &amp; Architecture</option>
-                  <option value="3">3 - Business</option>
-                  <option value="4">4 - Drinks</option>
-                  <option value="5">5 - The Environment</option>
-                  <option value="6">6 - States of Mind</option>
-                  <option value="7">7 - Food</option>
-                  <option value="8" selected>8 - Graphic Resources</option>
-                  <option value="9">9 - Hobbies &amp; Leisure</option>
-                  <option value="10">10 - Industry</option>
-                  <option value="11">11 - Landscape</option>
-                  <option value="12">12 - Lifestyle</option>
-                  <option value="13">13 - People</option>
-                  <option value="14">14 - Plants &amp; Animals</option>
-                  <option value="15">15 - Culture &amp; Religion</option>
-                  <option value="16">16 - Science</option>
-                  <option value="17">17 - Social Issues</option>
-                  <option value="18">18 - Sports</option>
-                  <option value="19">19 - Technology</option>
-                  <option value="20">20 - Transport</option>
-                  <option value="21">21 - Travel</option>
-                </select>
-                <input id="category" value="8" />
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top:0.75rem;">
-            <label for="description">Deskripsi (Shutterstock / umum)</label>
-            <textarea id="description" placeholder="1–2 kalimat deskripsi aset"></textarea>
-          </div>
-
-          <div style="margin-top:0.75rem;">
-            <label for="keywords">Keywords (pisah koma) <span id="kwCount"></span></label>
-            <textarea id="keywords" oninput="validateLimits()"></textarea>
-          </div>
-
-          <div class="actions">
-            <button type="submit" class="btn btn-primary" id="saveMetaBtn">Simpan Baris</button>
-            <button type="button" class="btn" onclick="resetMetaForm()">Reset</button>
-            <button type="button" class="btn btn-lime" onclick="exportCSV()">Export CSV Platform</button>
-            <button type="button" class="btn" onclick="exportJSON()">Export JSON</button>
-            <button type="button" class="btn" onclick="document.getElementById('csvIn').click()">Import CSV</button>
-            <input type="file" id="csvIn" accept=".csv,text/csv" style="display:none" onchange="importCSV(this.files[0])" />
-            <button type="button" class="btn" onclick="document.getElementById('jsonIn').click()">Import JSON</button>
-            <input type="file" id="jsonIn" accept=".json,application/json" style="display:none" onchange="importJSON(this.files[0])" />
-          </div>
-        </form>
-      </div>
-
-      <div class="card">
-        <div class="table-tools">
-          <input id="searchTable" placeholder="Cari judul, file, atau keyword..." oninput="renderTable()" />
-          <select id="filterPlatform" onchange="renderTable()">
-            <option value="">Semua Platform</option>
-            <option>Adobe Stock</option><option>Shutterstock</option><option>Freepik</option>
-            <option>Pond5</option><option>Vecteezy</option><option>123RF</option>
-            <option>Dreamstime</option><option>Canva</option><option>Magnific</option>
-          </select>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th onclick="sortBy('filename')">File</th>
-                <th onclick="sortBy('platform')">Platform</th>
-                <th onclick="sortBy('title')">Judul</th>
-                <th>Kategori</th>
-                <th>Keywords</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="metaBody"></tbody>
-          </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: PRESET -->
-    <section id="tab-presets" class="tab-panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Preset Cepat</h2>
-        <div class="actions">
-          <button class="btn" onclick="applyPreset('orbit','16:9|1280x720','dark','Solar Orbit 16:9')">Orbit 16:9</button>
-          <button class="btn" onclick="applyPreset('wave','9:16|1080x1920','greenscreen','Wave Reels Green Screen')">Wave 9:16 Green</button>
-          <button class="btn" onclick="applyPreset('pulse','1:1|1080x1080','dark','Network Pulse 1:1')">Pulse 1:1</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: API GEMINI -->
-    <section id="tab-api" class="tab-panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Konfigurasi Gemini API</h2>
-        <div class="warn-box">
-          <strong>Keamanan:</strong> Jangan menaruh API key ini di repositori publik atau situs yang diakses orang lain.
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="geminiKey">Gemini API Key</label>
-            <input id="geminiKey" type="password" placeholder="AIza..." />
+    <!-- TAHAP 4: API AI CONNECTOR -->
+    <section id="stage-4" class="stage-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd"><h2 class="card-title">🔌 Konfigurasi API AI Lokal</h2></div>
+          <p class="hint">Disimpan di <code>localStorage</code> browser Anda. Jika API key kosong atau gagal, sistem otomatis fallback ke generator lokal.</p>
+          <div class="field">
+            <label for="aiProvider">Provider</label>
+            <select id="aiProvider" onchange="onProviderChange()">
+              <option value="offline" selected>Mode Offline/Simulasi</option>
+              <option value="gemini">Gemini API</option>
+              <option value="openai">OpenAI-compatible</option>
+            </select>
           </div>
-          <div>
-            <label for="geminiModel">Model Gemini</label>
-            <input id="geminiModel" value="gemini-2.5-flash" />
+          <div class="field">
+            <label for="aiEndpoint">Endpoint URL</label>
+            <input type="text" id="aiEndpoint" value="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent" />
+          </div>
+          <div class="field">
+            <label for="aiModel">Model</label>
+            <input type="text" id="aiModel" value="gemini-2.0-flash" />
+          </div>
+          <div class="field">
+            <label for="aiKey">API Key</label>
+            <div style="display:flex; gap:0.45rem;">
+              <input type="password" id="aiKey" placeholder="Tempel API key di sini..." />
+              <button class="btn btn-sm" onclick="toggleKeyVisibility()">👁</button>
+            </div>
+          </div>
+          <div class="check-row">
+            <span>Gunakan API Asli untuk Ide, 10 Prompt, Revisi Kode &amp; Metadata</span>
+            <input type="checkbox" id="useRealApiToggle" onchange="saveApiConfig()" />
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="saveApiConfig()">💾 Simpan Config</button>
+            <button class="btn" onclick="pingApi()">📡 Test Koneksi / Ping</button>
+            <button class="btn btn-danger" onclick="clearApiConfig()">🗑 Hapus Key</button>
           </div>
         </div>
-        <div class="actions">
-          <button class="btn btn-primary" onclick="saveGeminiConfig()">Simpan API Key</button>
-          <button class="btn btn-danger" onclick="clearGeminiConfig()">Hapus Key</button>
+
+        <div class="card">
+          <div class="card-hd"><h2 class="card-title">🧪 Log Diagnostik API</h2></div>
+          <pre class="cmd-box" id="apiDiagBox" style="min-height:250px;">Status: Mode Offline/Simulasi aktif.
+Fallback lokal selalu siap agar alur kerja microstock tidak pernah terhenti.</pre>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: BANTUAN -->
-    <section id="tab-help" class="tab-panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Bantuan &amp; Batasan Teknis</h2>
-        <ul>
-          <li><strong>PWA:</strong> Jalankan lewat <code>http://localhost</code> atau HTTPS agar <code>sw.js</code> (network-first) aktif.</li>
-          <li><strong>Belum didukung di browser ringan:</strong> Export MP4/MOV ProRes native, batch render 4K otomatis, AI Vision untuk analisis frame video, dan vectorizer raster-ke-SVG.</li>
-        </ul>
+    <!-- TAHAP 5: METADATA MICROSTOCK -->
+    <section id="stage-5" class="stage-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">📤 Input Aset &amp; Target 10 Platform</h2>
+            <button class="btn btn-sm btn-primary" onclick="sendCanvasToMetadata()">🔗 Ambil dari Canvas</button>
+          </div>
+          <div class="dropzone" id="metaDropzone" onclick="document.getElementById('metaFile').click()">
+            <div style="font-weight:900;">Drop / Klik File Lokal (Foto, Vektor, Video, PSD)</div>
+            <div class="hint" id="metaFileInfo" style="margin:0.25rem 0 0;">Belum ada file dipilih (menggunakan aset aktif)</div>
+            <input type="file" id="metaFile" style="display:none;" onchange="handleMetaFile(this.files[0])" />
+          </div>
+          <div class="grid-2" style="gap:0.6rem;">
+            <div class="field">
+              <label for="metaType">Tipe File</label>
+              <select id="metaType"><option>Video</option><option>Vektor</option><option>Foto</option><option>PSD</option></select>
+            </div>
+            <div class="field">
+              <label for="metaCategory">Kategori</label>
+              <select id="metaCategory"><option>Education</option><option>Technology</option><option>Business</option><option>Science</option><option>Abstract</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="metaBrief">Brief / Deskripsi Visual</label>
+            <textarea id="metaBrief">3L-Kirom Studio educational motion graphic loop with clean vector charts</textarea>
+          </div>
+          <div class="field">
+            <label>Ceklis 10 Platform Microstock</label>
+            <div class="chips" id="platformChips"></div>
+          </div>
+          <button class="btn btn-lime" style="width:100%;" onclick="generateMetadata()">✨ Generate Metadata SEO</button>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">📝 Hasil Metadata &amp; Batch CSV</h2>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-amber" onclick="addBatchRow()">+ Batch</button>
+              <button class="btn btn-sm btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Judul (SEO English) <button class="btn btn-sm" style="float:right;" onclick="copyEl('metaTitle')">Copy</button></label>
+            <input type="text" id="metaTitle" />
+          </div>
+          <div class="field">
+            <label>Deskripsi <button class="btn btn-sm" style="float:right;" onclick="copyEl('metaDesc')">Copy</button></label>
+            <textarea id="metaDesc" style="min-height:66px;"></textarea>
+          </div>
+          <div class="field">
+            <label>Keywords (<span id="kwCount">0</span>) <button class="btn btn-sm" style="float:right;" onclick="copyKeywords()">Copy All</button></label>
+            <div class="kw-list" id="kwChips"></div>
+            <div style="display:flex; gap:0.4rem;">
+              <input type="text" id="kwNew" placeholder="Tambah keyword..." onkeydown="if(event.key==='Enter'){event.preventDefault();addKw();}" />
+              <button class="btn btn-sm btn-lime" onclick="addKw()">Tambah</button>
+            </div>
+          </div>
+          <div style="max-height:190px; overflow:auto;">
+            <table>
+              <thead><tr><th>Filename</th><th>Title</th><th>Category</th><th>Aksi</th></tr></thead>
+              <tbody id="batchBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 6: PENGATURAN -->
-    <section id="tab-settings" class="tab-panel">
-      <div class="card">
-        <h2 style="margin-top:0;">Pengaturan Penyimpanan</h2>
-        <div class="actions">
-          <button class="btn btn-danger" onclick="clearAllRows()">Hapus Semua Baris Metadata</button>
+    <!-- TAHAP 6: CHECKLIST & PAKET UPLOAD MARKET -->
+    <section id="stage-6" class="stage-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-hd">
+            <h2 class="card-title">✅ Validator Kesiapan Upload Microstock</h2>
+            <button class="btn btn-sm btn-primary" onclick="runValidator()">↻ Cek Ulang</button>
+          </div>
+          <div id="validatorList"></div>
+          <div class="field" style="margin-top:0.8rem;">
+            <label for="releaseNotes">Catatan Release / Lisensi Komersial</label>
+            <input type="text" id="releaseNotes" value="100% Original 3L-Kirom Studio Procedural Asset • No Third-Party IP" />
+          </div>
+          <button class="btn btn-lime" onclick="saveHistoryProject()">💾 Simpan Paket ke History</button>
         </div>
+
+        <div class="card">
+          <div class="card-hd"><h2 class="card-title">🎞️ Konversi WebM ➔ MP4 / ProRes (FFmpeg &amp; OBS)</h2></div>
+          <pre class="cmd-box"># MP4 H.264 siap upload mayoritas agensi microstock
+ffmpeg -i 3l-kirom-motion.webm -c:v libx264 -crf 17 -pix_fmt yuv420p output-1080p.mp4
+
+# MOV ProRes 422 / 4444 (untuk kebutuhan broadcast / stock premium)
+ffmpeg -i 3l-kirom-motion.webm -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le output-prores.mov
+
+# OBS Studio: Gunakan Browser Source (1920x1080 / 3840x2160),
+# matikan Capture Cursor, rekam MKV/MP4, lalu Remux Recordings.</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <h2 class="card-title">🗂️ History Manager (localStorage)</h2>
+          <div style="display:flex; gap:0.4rem;">
+            <button class="btn btn-sm" onclick="document.getElementById('histImport').click()">⬆ Import JSON</button>
+            <input type="file" id="histImport" accept="application/json" style="display:none;" onchange="importHistory(this.files[0])" />
+            <button class="btn btn-sm btn-primary" onclick="exportHistory()">⬇ Export JSON</button>
+          </div>
+        </div>
+        <div class="grid-3" id="historyGrid"></div>
       </div>
     </section>
   </main>
 
-  <div id="toast" class="toast"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const APP_VERSION = '1.3.0';
-    const ROWS_KEY = 'elkirom_motion_rows_v1';
-    const GEMINI_KEY = 'elkirom_gemini_cfg_v1';
-    const memoryFallback = { rows: [], gemini: { key: '', model: 'gemini-2.5-flash' } };
+    /* =====================================================================
+       STATE & CONSTANTS
+       ===================================================================== */
+    const TRENDS = [
+      { id: 'edu', tag: 'TREN 2026', name: 'Edukasi Interaktif', idea: 'Rumus Matematika, Tata Surya & Grafik Edukasi Loop' },
+      { id: 'ai', tag: 'HIGH DEMAND', name: 'AI & Data Viz', idea: 'Visualisasi Neural Network, Dashboard & Chart Realtime' },
+      { id: 'bio', tag: 'EVERGREEN', name: 'Kesehatan / Biotech', idea: 'Heliks DNA, Sel Biologi & Mikroskop Pastel Loop' },
+      { id: 'fin', tag: 'COMMERCIAL', name: 'Finance / Crypto', idea: 'Grafik Pertumbuhan, Node Transaksi & Fintech HUD' },
+      { id: 'eco', tag: 'GREEN', name: 'Sustainability', idea: 'Energi Surya, Peta Rute Hijau & Siklus Bumi' },
+      { id: 'rem', tag: 'SAAS', name: 'Remote Work', idea: 'Kelas Virtual, Kuis Interaktif & Sertifikat Digital' },
+      { id: 'ar', tag: '3D UI', name: 'AR / 3D UI', idea: 'Komponen Antarmuka Isometrik & Transisi Alpha' }
+    ];
 
-    let rows = loadRows();
-    let sortField = 'filename';
-    let sortAsc = true;
-    let playing = true;
-    let animId = null;
-    let compiledSandbox = null;
+    const PLATFORMS_10 = [
+      'Adobe Stock', 'Shutterstock', 'Vecteezy', 'Pond5', 'Freepik',
+      'Dreamstime', 'iStock/Getty', 'Canva', 'Depositphotos', '123RF'
+    ];
 
-    const canvas = document.getElementById('motionCanvas');
-    const ctx = canvas.getContext('2d');
+    const API_KEY_STORAGE = 'kirom_os_api_v1';
+    const HIST_KEY_STORAGE = 'kirom_os_history_v1';
 
-    function safeGet(key) {
-      try { return localStorage.getItem(key); }
-      catch {
-        document.getElementById('storageStatus').textContent = 'Storage: Memory (Private)';
-        return null;
-      }
-    }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, val); return true; }
-      catch {
-        document.getElementById('storageStatus').textContent = 'Storage: Memory Only';
-        return false;
-      }
-    }
-    function loadRows() {
-      try { return JSON.parse(safeGet(ROWS_KEY) || 'null') || memoryFallback.rows; }
-      catch { return memoryFallback.rows; }
-    }
-    function saveRows() {
-      memoryFallback.rows = rows;
-      if (!safeSet(ROWS_KEY, JSON.stringify(rows))) {
-        toast('Penyimpanan lokal diblokir/penuh; data disimpan di memori.', true);
-      }
-      renderTable();
-    }
-    function loadGeminiConfig() {
-      try { return { ...memoryFallback.gemini, ...JSON.parse(safeGet(GEMINI_KEY) || '{}') }; }
-      catch { return memoryFallback.gemini; }
-    }
-    function saveGeminiConfig() {
-      const cfg = {
-        key: document.getElementById('geminiKey').value.trim(),
-        model: (document.getElementById('geminiModel').value || 'gemini-2.5-flash').trim()
-      };
-      memoryFallback.gemini = cfg;
-      safeSet(GEMINI_KEY, JSON.stringify(cfg));
-      toast('Konfigurasi Gemini tersimpan.');
-    }
-    function clearGeminiConfig() {
-      document.getElementById('geminiKey').value = '';
-      saveGeminiConfig();
-      toast('API Key dihapus.');
-    }
+    let app = {
+      stage: 1,
+      selectedTrend: TRENDS[0],
+      prompts: [],
+      activePromptIdx: 0,
+      revisionLog: ['[Init] 3L-Kirom Studio OS siap.'],
+      resWidth: 1920, resHeight: 1080, resLabel: '1080p',
+      ratio: '16:9', fps: 60, duration: 10, loopMode: 'seamless',
+      bgMode: 'dark', accent: '#2563eb',
+      playing: true,
+      particles: 28, speedMult: 1, contrastBoost: 1,
+      selectedPlatforms: new Set(PLATFORMS_10.slice(0, 6)),
+      keywords: [],
+      batch: [],
+      filename: '3l-kirom-motion.webm',
+      hasUploadedFile: false
+    };
 
-    function switchTab(name) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    const toast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    };
+
+    /* =====================================================================
+       NAVIGATION (6-STAGE STEPPER)
+       ===================================================================== */
+    function goStage(n) {
+      app.stage = n;
+      document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', +b.dataset.stage === n));
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.toggle('active', p.id === `stage-${n}`));
+      document.getElementById('progressFill').style.width = `${(n / 6) * 100}%`;
+      if (n === 3) resizeCanvasFrame();
+      if (n === 6) runValidator();
     }
 
-    function resizeCanvas() {
-      const [, size] = document.getElementById('motionAspect').value.split('|');
-      const [w, h] = size.split('x').map(Number);
-      canvas.width = w;
-      canvas.height = h;
-    }
-
-    function applySandboxCode() {
-      const code = document.getElementById('sandboxCode').value;
-      try {
-        compiledSandbox = new Function('ctx', 'w', 'h', 'cx', 'cy', 'phase', 'scale', 'accent', code);
-        document.getElementById('motionPreset').value = 'custom';
-        toast('Kode sandbox diterapkan ke canvas.');
-      } catch (err) {
-        toast(`Error kode sandbox: ${err.message}`, true);
-      }
-    }
-
-    function drawFrame(t) {
-      const w = canvas.width, h = canvas.height;
-      const mode = document.getElementById('motionBg').value;
-      const preset = document.getElementById('motionPreset').value;
-      const title = document.getElementById('motionTitle').value || 'El-Kirom Studio Motion';
-      const loopMs = Math.max(1000, (Number(document.getElementById('loopSeconds').value) || 4) * 1000);
-      const speed = Number(document.getElementById('motionSpeed').value) || 1;
-      const scale = Number(document.getElementById('motionScale').value) || 1;
-      const accent = document.getElementById('accentColor').value || '#a3e635';
-      const phase = (((t * speed) % loopMs) / loopMs) * Math.PI * 2;
-
-      ctx.fillStyle = mode === 'greenscreen' ? '#00ff00' : '#090d16';
-      ctx.fillRect(0, 0, w, h);
-
-      const cx = w / 2, cy = h / 2;
-      const rBase = Math.min(w, h) * 0.24 * scale;
-
-      if (document.getElementById('showGuides').checked && mode !== 'greenscreen') {
-        ctx.strokeStyle = 'rgba(148,163,184,0.16)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(w * 0.05, h * 0.05, w * 0.9, h * 0.9);
-      }
-
-      if (preset === 'orbit') {
-        ctx.strokeStyle = 'rgba(34,211,238,0.45)';
-        ctx.lineWidth = Math.max(2, w / 400);
-        ctx.beginPath(); ctx.arc(cx, cy, rBase, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = accent;
-        ctx.beginPath();
-        ctx.arc(cx + Math.cos(phase) * rBase, cy + Math.sin(phase) * rBase, Math.max(10, w / 70) * scale, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (preset === 'wave') {
-        ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = Math.max(3, w / 300);
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 24) {
-          const y = cy + Math.sin((x / w) * Math.PI * 4 + phase) * (h * 0.15 * scale);
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      } else if (preset === 'pulse') {
-        const p = 0.75 + 0.25 * Math.sin(phase);
-        ctx.fillStyle = accent;
-        ctx.beginPath(); ctx.arc(cx, cy, rBase * 0.45 * p, 0, Math.PI * 2); ctx.fill();
-      } else if (compiledSandbox) {
-        try { compiledSandbox(ctx, w, h, cx, cy, phase, scale, accent); }
-        catch (err) { compiledSandbox = null; toast(`Sandbox dihentikan: ${err.message}`, true); }
-      }
-
-      ctx.fillStyle = mode === 'greenscreen' ? '#0b0f19' : '#f8fafc';
-      ctx.font = `700 ${Math.max(20, Math.round(w / 28))}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText(title, cx, h - Math.max(28, h * 0.08));
-
-      if (playing) animId = requestAnimationFrame(drawFrame);
-    }
-
-    function togglePlay() {
-      playing = !playing;
-      document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Play';
-      if (playing) animId = requestAnimationFrame(drawFrame); else cancelAnimationFrame(animId);
-    }
-
-    function toggleFullscreen() {
-      const wrap = document.getElementById('canvasWrap');
-      if (!document.fullscreenElement) wrap.requestFullscreen?.().catch(() => toast('Fullscreen tidak didukung.', true));
-      else document.exitFullscreen?.();
-    }
-
-    function snapshotPNG() {
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = sanitizeFilename(`elkirom-${Date.now()}.png`);
-      a.click();
-      toast('Snapshot PNG diunduh.');
-    }
-
-    function recordWebM() {
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        toast('Browser tidak mendukung perekaman WebM.', true); return;
-      }
-      const mime = ['video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
-      if (!mime) { toast('Codec WebM tidak tersedia.', true); return; }
-      const btn = document.getElementById('recBtn');
-      btn.disabled = true;
-      const rec = new MediaRecorder(canvas.captureStream(30), { mimeType: mime });
-      const chunks = [];
-      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      rec.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = sanitizeFilename(`elkirom-${Date.now()}.webm`); a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1200);
-        btn.disabled = false;
-        toast('Video WebM selesai direkam.');
-      };
-      rec.start();
-      const secs = Math.min(30, Math.max(1, Number(document.getElementById('loopSeconds').value) || 4));
-      toast(`Merekam ${secs} detik...`);
-      setTimeout(() => rec.stop(), secs * 1000);
-    }
-
-    async function callGeminiJSON(prompt) {
-      const cfg = loadGeminiConfig();
-      if (!cfg.key) throw new Error('Gemini API Key kosong');
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.key },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-      return JSON.parse(raw.replace(/```json|```/gi, '').trim());
-    }
-
-    async function generateMotionCodeWithGemini() {
-      const brief = document.getElementById('motionPrompt').value.trim() || document.getElementById('motionTitle').value.trim();
-      if (!brief) { toast('Isi brief animasi terlebih dahulu.', true); return; }
-      const btn = document.getElementById('genCodeBtn');
-      btn.disabled = true; btn.textContent = 'Generating...';
-      try {
-        const parsed = await callGeminiJSON(
-          `Return JSON only {"js":"..."}. Write HTML5 Canvas 2D seamless loop JS using variables ctx,w,h,cx,cy,phase,scale,accent for: ${brief}`
-        );
-        if (!parsed.js) throw new Error('Respons kosong');
-        document.getElementById('sandboxCode').value = parsed.js;
-        applySandboxCode();
-        toast('Kode animasi dibuat oleh Gemini.');
-      } catch (err) {
-        toast(`Gemini gagal (${err.message}). Anda bisa edit manual di sandbox.`, true);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Generate JS (Gemini)';
-      }
-    }
-
-    function applyPreset(preset, aspect, bg, title) {
-      document.getElementById('motionPreset').value = preset;
-      document.getElementById('motionAspect').value = aspect;
-      document.getElementById('motionBg').value = bg;
-      document.getElementById('motionTitle').value = title;
-      resizeCanvas();
-      switchTab('motion');
-      toast('Preset diterapkan.');
-    }
-
-    function sendMotionToMetadata() {
-      const [ratio, size] = document.getElementById('motionAspect').value.split('|');
-      const title = document.getElementById('motionTitle').value.trim() || 'motion-clip';
-      document.getElementById('filename').value = sanitizeFilename(`${title.toLowerCase().replace(/\s+/g, '-')}-${ratio.replace(':', 'x')}-${size.includes('3840') ? '4k' : 'hd'}.webm`);
-      document.getElementById('brief').value = title;
-      updateFilenameHints();
-      switchTab('metadata');
-    }
-
-    function applyBriefPreset() {
-      const val = document.getElementById('briefPreset').value;
-      if (val) document.getElementById('brief').value = val;
-    }
-
-    function syncAdobeCategory() {
-      document.getElementById('category').value = document.getElementById('adobeCategorySelect').value;
-    }
-
-    function detectHints(filename) {
-      const f = filename.toLowerCase();
-      const ratio = f.includes('9x16') || f.includes('vertical') ? '9:16' : f.includes('1x1') || f.includes('square') ? '1:1' : '16:9';
-      const res = f.includes('4k') || f.includes('2160') ? '4K' : 'HD';
-      return { ratio, res };
-    }
-
-    function updateFilenameHints() {
-      const h = detectHints(document.getElementById('filename').value || '');
-      document.getElementById('fileHint').textContent = `Deteksi: rasio ${h.ratio}, resolusi ${h.res}`;
-    }
-
-    function heuristicGenerate(filename, brief, platform) {
-      const hints = detectHints(filename);
-      const base = (brief || filename.replace(/\.[^.]+$/, '')).replace(/[_-]+/g, ' ').trim();
-      const title = `${base || 'Educational Motion'} ${hints.res} ${hints.ratio}`.slice(0, 190);
-      const description = `Seamless loop ${base || 'motion graphic'} background in ${hints.res} ${hints.ratio} format.`;
-      const kws = [...new Set([...base.toLowerCase().split(/\W+/).filter(w => w.length > 2), 'motion', 'background', 'loop', hints.res.toLowerCase(), 'education'])];
-      const cat = platform === 'Adobe Stock' ? document.getElementById('adobeCategorySelect').value : '16';
-      return { title, description, category: cat, keywords: kws.slice(0, 25).join(', ') };
-    }
-
-    async function generateMetadata(mode) {
-      const filename = document.getElementById('filename').value.trim();
-      const brief = document.getElementById('brief').value.trim();
-      const platform = document.getElementById('platform').value;
-      if (!filename && !brief) { toast('Isi nama file atau brief dulu.', true); return; }
-
-      const fallback = heuristicGenerate(filename, brief, platform);
-      if (mode === 'heuristic') { fillMetaFields(fallback); toast('Metadata dibuat dengan rule lokal.'); return; }
-
-      const btn = document.getElementById('gemBtn');
-      btn.disabled = true; btn.textContent = 'Memproses...';
-      try {
-        const parsed = await callGeminiJSON(
-          `Return JSON only {"title":"","description":"","category":"","keywords":[]}. Platform: ${platform}. Filename: ${filename}. Brief: ${brief}. Adobe category must be 1..21.`
-        );
-        fillMetaFields({
-          title: parsed.title || fallback.title,
-          description: parsed.description || fallback.description,
-          category: String(parsed.category || fallback.category),
-          keywords: Array.isArray(parsed.keywords) ? parsed.keywords.join(', ') : (parsed.keywords || fallback.keywords)
-        });
-        toast('Metadata dibuat oleh Gemini.');
-      } catch (err) {
-        fillMetaFields(fallback);
-        toast(`Gemini gagal (${err.message}) — fallback lokal dipakai.`, true);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Gemini AI';
-      }
-    }
-
-    function fillMetaFields(d) {
-      document.getElementById('title').value = d.title;
-      document.getElementById('description').value = d.description;
-      document.getElementById('category').value = d.category;
-      if (/^([1-9]|1\d|2[01])$/.test(d.category)) {
-        document.getElementById('adobeCategorySelect').value = d.category;
-      }
-      document.getElementById('keywords').value = d.keywords;
-      validateLimits();
-    }
-
-    function validateLimits() {
-      const platform = document.getElementById('platform').value;
-      const maxTitle = platform === 'Adobe Stock' ? 200 : 180;
-      const title = document.getElementById('title').value;
-      const kws = document.getElementById('keywords').value.split(',').map(s => s.trim()).filter(Boolean);
-      document.getElementById('titleCount').textContent = `(${title.length}/${maxTitle})`;
-      document.getElementById('kwCount').textContent = `(${kws.length} tags)`;
-    }
-
-    function saveMetadataRow(e) {
-      e.preventDefault();
-      const id = document.getElementById('editId').value || String(Date.now());
-      const row = {
-        id,
-        filename: sanitizeFilename(document.getElementById('filename').value.trim()),
-        platform: document.getElementById('platform').value,
-        title: document.getElementById('title').value.trim(),
-        category: document.getElementById('category').value.trim(),
-        description: document.getElementById('description').value.trim(),
-        keywords: document.getElementById('keywords').value.split(',').map(s => s.trim()).filter(Boolean).join(', ')
-      };
-      const idx = rows.findIndex(r => r.id === id);
-      if (idx >= 0) rows[idx] = row; else rows.unshift(row);
-      saveRows(); resetMetaForm(); toast('Baris metadata disimpan.');
-    }
-
-    function editRow(id) {
-      const r = rows.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById('editId').value = r.id;
-      document.getElementById('filename').value = r.filename;
-      document.getElementById('platform').value = r.platform;
-      document.getElementById('title').value = r.title;
-      document.getElementById('description').value = r.description || '';
-      document.getElementById('keywords').value = r.keywords;
-      fillMetaFields({ title: r.title, description: r.description || '', category: r.category, keywords: r.keywords });
-    }
-
-    function deleteRow(id) { rows = rows.filter(r => r.id !== id); saveRows(); toast('Baris dihapus.'); }
-    function clearAllRows() { rows = []; saveRows(); toast('Semua baris dihapus.'); }
-
-    function resetMetaForm() {
-      document.getElementById('metaForm').reset();
-      document.getElementById('editId').value = '';
-      document.getElementById('category').value = '8';
-      document.getElementById('adobeCategorySelect').value = '8';
-      validateLimits();
-    }
-
-    function sortBy(field) {
-      if (sortField === field) sortAsc = !sortAsc; else { sortField = field; sortAsc = true; }
-      renderTable();
-    }
-
-    function renderTable() {
-      const q = (document.getElementById('searchTable').value || '').toLowerCase();
-      const pf = document.getElementById('filterPlatform').value;
-      const list = rows
-        .filter(r => (!pf || r.platform === pf) && (!q || `${r.filename} ${r.title} ${r.keywords}`.toLowerCase().includes(q)))
-        .sort((a, b) => String(a[sortField] || '').localeCompare(String(b[sortField] || '')) * (sortAsc ? 1 : -1));
-      const body = document.getElementById('metaBody');
-      if (!list.length) {
-        body.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">Belum ada data.</td></tr>';
-        return;
-      }
-      body.innerHTML = list.map(r => `
-        <tr>
-          <td>${esc(r.filename)}</td>
-          <td>${esc(r.platform)}</td>
-          <td>${esc(r.title)}</td>
-          <td>${esc(r.category)}</td>
-          <td>${esc(r.keywords)}</td>
-          <td>
-            <button class="btn" onclick="editRow('${r.id}')">Edit</button>
-            <button class="btn btn-danger" onclick="deleteRow('${r.id}')">Hapus</button>
-          </td>
-        </tr>
+    /* =====================================================================
+       STAGE 1: TREND & 10 PROMPTS
+       ===================================================================== */
+    function renderTrends() {
+      document.getElementById('trendGrid').innerHTML = TRENDS.map(t => `
+        <div class="trend-card ${app.selectedTrend.id === t.id ? 'selected' : ''}" onclick="pickTrend('${t.id}')">
+          <span class="trend-badge">${t.tag}</span>
+          <div style="font-weight:900; font-size:0.88rem;">${t.name}</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:0.2rem;">${t.idea}</div>
+        </div>
       `).join('');
     }
 
-    function csvCell(v) { return `"${String(v ?? '').replace(/"/g, '""')}"`; }
+    function pickTrend(id) {
+      const t = TRENDS.find(x => x.id === id);
+      if (!t) return;
+      app.selectedTrend = t;
+      document.getElementById('ideaInput').value = t.idea;
+      document.getElementById('trendSelectedName').textContent = t.name;
+      renderTrends();
+      toast(`Tren dipilih: ${t.name}`);
+    }
+
+    function findTrendIdea() {
+      const idx = (TRENDS.findIndex(x => x.id === app.selectedTrend.id) + 1) % TRENDS.length;
+      pickTrend(TRENDS[idx].id);
+    }
+
+    function buildLocal10Prompts(idea, style, ratio) {
+      const angles = [
+        'Isometric Bar Chart Loop', 'Orbital Data Nodes', 'Floating Formula Grid',
+        'Split Screen Explainer', 'Pulse Wave Telemetry', 'Alpha Badge Reveal',
+        'Blueprint Route Map', 'Particle Matrix Burst', 'Kinetic Typography', 'Clean Loop Card'
+      ];
+      return angles.map((ang, i) => {
+        const dur = i % 2 === 0 ? 10 : 15;
+        const code = `// 3L-Kirom Prompt #${i + 1}: ${idea} (${ang})
+const CONFIG = {
+  title: "${idea.replace(/"/g, '')}",
+  subtitle: "${ang} • ${style}",
+  ratio: "${ratio}",
+  particles: ${22 + i * 4},
+  speed: ${(0.85 + (i % 4) * 0.25).toFixed(2)},
+  contrast: 1.0,
+  pattern: ${i % 4}
+};`;
+        return {
+          index: i + 1,
+          title: `#${i + 1} ${ang}`,
+          brief: `${idea} — ${style} (${ratio}, ${dur}s)`,
+          duration: dur,
+          ratio,
+          style,
+          code
+        };
+      });
+    }
+
+    async function generate10Prompts() {
+      const idea = document.getElementById('ideaInput').value.trim() || 'Microstock Motion Loop';
+      const style = document.getElementById('ideaStyle').value;
+      const ratio = document.getElementById('ideaRatio').value;
+      document.getElementById('ratioSelect').value = ratio;
+
+      const apiCfg = getApiConfig();
+      if (apiCfg.useReal && apiCfg.key && apiCfg.provider !== 'offline') {
+        try {
+          const promptText = `Buat 10 ide prompt motion graphic microstock untuk ide "${idea}" gaya "${style}" rasio "${ratio}". Kembalikan JSON array berisi {title,brief,duration}.`;
+          const raw = await callRealAI(apiCfg, promptText);
+          const match = raw.match(/\[[\s\S]*\]/);
+          if (match) {
+            const arr = JSON.parse(match[0]).slice(0, 10);
+            app.prompts = arr.map((item, i) => ({
+              index: i + 1,
+              title: item.title || `#${i + 1} Motion Loop`,
+              brief: item.brief || idea,
+              duration: Number(item.duration) || 10,
+              ratio, style,
+              code: `// AI Prompt #${i + 1}\nconst CONFIG = { title: "${(item.title || idea).replace(/"/g, '')}", subtitle: "${style}", ratio: "${ratio}", particles: ${24 + i * 3}, speed: 1.1, contrast: 1.0, pattern: ${i % 4} };`
+            }));
+            finalizePrompts(idea);
+            return;
+          }
+        } catch (e) {
+          logApi('Fallback lokal dipakai saat generate 10 prompt: ' + e.message);
+        }
+      }
+
+      app.prompts = buildLocal10Prompts(idea, style, ratio);
+      finalizePrompts(idea);
+    }
+
+    function finalizePrompts(idea) {
+      app.activePromptIdx = 0;
+      renderPrompts();
+      loadPromptToEditor(0);
+      document.getElementById('metaBrief').value = idea;
+      toast('10 Prompt berhasil dibuat!');
+      goStage(2);
+    }
+
+    /* =====================================================================
+       STAGE 2: PROMPT LIST, CODE EDITOR & REVISION TOOLS
+       ===================================================================== */
+    function renderPrompts() {
+      document.getElementById('promptList').innerHTML = app.prompts.map((p, i) => `
+        <button class="prompt-item ${i === app.activePromptIdx ? 'active' : ''}" onclick="loadPromptToEditor(${i})">
+          <div style="font-weight:900; font-size:0.84rem;">${p.title}</div>
+          <div class="p-meta">${p.ratio} • ${p.duration}s • ${p.style}</div>
+        </button>
+      `).join('');
+    }
+
+    function loadPromptToEditor(idx) {
+      app.activePromptIdx = idx;
+      const p = app.prompts[idx];
+      if (!p) return;
+      document.getElementById('codeEditor').value = p.code;
+      document.getElementById('durSelect').value = String(p.duration);
+      document.getElementById('ratioSelect').value = p.ratio;
+      renderPrompts();
+      applyCodeToCanvas(true);
+    }
+
+    function parseConfigFromCode(code) {
+      const getNum = (k, def) => {
+        const m = code.match(new RegExp(`${k}\\s*:\\s*([0-9.]+)`));
+        return m ? parseFloat(m[1]) : def;
+      };
+      const getStr = (k, def) => {
+        const m = code.match(new RegExp(`${k}\\s*:\\s*["']([^"']+)["']`));
+        return m ? m[1] : def;
+      };
+      return {
+        title: getStr('title', app.selectedTrend.idea),
+        subtitle: getStr('subtitle', '3L-Kirom Motion'),
+        particles: Math.max(6, Math.min(140, Math.round(getNum('particles', app.particles)))),
+        speed: Math.max(0.2, Math.min(3.5, getNum('speed', app.speedMult))),
+        contrast: Math.max(0.6, Math.min(1.8, getNum('contrast', app.contrastBoost))),
+        pattern: Math.round(getNum('pattern', app.activePromptIdx % 4))
+      };
+    }
+
+    function applyCodeToCanvas(silent = false) {
+      const code = document.getElementById('codeEditor').value;
+      const p = app.prompts[app.activePromptIdx];
+      if (p) p.code = code;
+      const cfg = parseConfigFromCode(code);
+      app.particles = cfg.particles;
+      app.speedMult = cfg.speed;
+      app.contrastBoost = cfg.contrast;
+      document.getElementById('canvasActiveTitle').textContent = `Live Preview — ${cfg.title}`;
+      syncCanvasSpec();
+      if (!silent) { toast('Kode diterapkan ke Canvas!'); goStage(3); }
+    }
+
+    function applyRevisionPatch(patch) {
+      let code = document.getElementById('codeEditor').value;
+      const cfg = parseConfigFromCode(code);
+      if (patch === 'tambah partikel') cfg.particles = Math.min(120, cfg.particles + 18);
+      if (patch === 'percepat loop') cfg.speed = +(cfg.speed * 1.35).toFixed(2);
+      if (patch === 'lebih kontras') cfg.contrast = +(Math.min(1.6, cfg.contrast + 0.25)).toFixed(2);
+      if (patch === 'ganti warna') {
+        const colors = ['#2563eb', '#16a34a', '#e11d48', '#d97706', '#7c3aed'];
+        app.accent = colors[(colors.indexOf(app.accent) + 1) % colors.length];
+        document.getElementById('accentColor').value = app.accent;
+      }
+      code = code
+        .replace(/particles\s*:\s*[0-9.]+/, `particles: ${cfg.particles}`)
+        .replace(/speed\s*:\s*[0-9.]+/, `speed: ${cfg.speed}`)
+        .replace(/contrast\s*:\s*[0-9.]+/, `contrast: ${cfg.contrast}`);
+      document.getElementById('codeEditor').value = code;
+      appendRevisionLog(`Patch "${patch}" diterapkan.`);
+      applyCodeToCanvas(true);
+    }
+
+    async function runFreeRevision() {
+      const instr = document.getElementById('revisionInput').value.trim();
+      if (!instr) { toast('Tulis instruksi revisi terlebih dahulu.'); return; }
+      const apiCfg = getApiConfig();
+      let code = document.getElementById('codeEditor').value;
+      if (apiCfg.useReal && apiCfg.key && apiCfg.provider !== 'offline') {
+        try {
+          const out = await callRealAI(apiCfg, `Revisi kode berikut sesuai instruksi "${instr}". Kembalikan kode saja:\n${code}`);
+          code = out.replace(/```[a-z]*\n?|```/gi, '').trim() || code;
+          document.getElementById('codeEditor').value = code;
+          appendRevisionLog(`AI Revisi: ${instr}`);
+          applyCodeToCanvas(true);
+          return;
+        } catch (e) {
+          logApi('Fallback revisi lokal: ' + e.message);
+        }
+      }
+      const cfg = parseConfigFromCode(code);
+      if (/partikel|particle/i.test(instr)) cfg.particles = Math.min(120, cfg.particles + 20);
+      if (/cepat|fast/i.test(instr)) cfg.speed = +(cfg.speed * 1.25).toFixed(2);
+      if (/lambat|slow/i.test(instr)) cfg.speed = Math.max(0.3, +(cfg.speed * 0.75).toFixed(2));
+      if (/kontras/i.test(instr)) cfg.contrast = +(Math.min(1.6, cfg.contrast + 0.2)).toFixed(2);
+      code += `\n// Revisi: ${instr.replace(/\n/g, ' ')}`;
+      code = code
+        .replace(/particles\s*:\s*[0-9.]+/, `particles: ${cfg.particles}`)
+        .replace(/speed\s*:\s*[0-9.]+/, `speed: ${cfg.speed}`)
+        .replace(/contrast\s*:\s*[0-9.]+/, `contrast: ${cfg.contrast}`);
+      document.getElementById('codeEditor').value = code;
+      appendRevisionLog(`Revisi Lokal: ${instr}`);
+      applyCodeToCanvas(true);
+    }
+
+    function appendRevisionLog(line) {
+      app.revisionLog.unshift(`[${new Date().toLocaleTimeString('id-ID')}] ${line}`);
+      document.getElementById('revisionLog').textContent = app.revisionLog.slice(0, 8).join('\n');
+    }
+
+    function copyCode() {
+      const ta = document.getElementById('codeEditor');
+      ta.select(); document.execCommand('copy');
+      toast('Kode disalin!');
+    }
+
+    /* =====================================================================
+       STAGE 3: CANVAS 2D ENGINE, RESOLUTION, BACKGROUNDS & RECORD WEBM
+       ===================================================================== */
+    const canvas = document.getElementById('osCanvas');
+    const ctx = canvas.getContext('2d');
+    let animTime = 0, lastFrame = performance.now();
+    let recorder = null, recChunks = [], isRec = false, recTimer = null;
+
+    function syncCanvasSpec() {
+      const [dims, label] = document.getElementById('resSelect').value.split('|');
+      const [rw, rh] = dims.split('x').map(Number);
+      app.resWidth = rw; app.resHeight = rh; app.resLabel = label;
+      app.ratio = document.getElementById('ratioSelect').value;
+      app.fps = +document.getElementById('fpsSelect').value;
+      app.duration = +document.getElementById('durSelect').value;
+      app.loopMode = document.getElementById('loopMode').value;
+      app.accent = document.getElementById('accentColor').value;
+      document.getElementById('pillResStatus').textContent = `${label} • ${app.ratio} • ${app.fps}fps`;
+      resizeCanvasFrame();
+    }
+
+    function resizeCanvasFrame() {
+      const frame = document.getElementById('canvasFrame');
+      const vp = frame.parentElement;
+      const maxW = Math.min(Math.max(240, vp.clientWidth - 24), 760);
+      const maxH = 380;
+      const [rw, rh] = app.ratio.split(':').map(Number);
+      const target = rw / rh;
+      let w = maxW, h = Math.round(w / target);
+      if (h > maxH) { h = maxH; w = Math.round(h * target); }
+      frame.style.width = `${w}px`;
+      frame.style.height = `${h}px`;
+      canvas.width = Math.min(app.resWidth, 1920);
+      canvas.height = Math.round(canvas.width / target);
+    }
+
+    function setBg(mode) {
+      app.bgMode = mode;
+      document.querySelectorAll('#bgChips .chip').forEach(c => c.classList.toggle('active', c.dataset.bg === mode));
+      document.getElementById('canvasFrame').classList.toggle('alpha-bg', mode === 'alpha');
+    }
+
+    function togglePlay() {
+      app.playing = !app.playing;
+      document.getElementById('playBtn').textContent = app.playing ? '⏸ Pause' : '▶ Play';
+    }
+
+    function resetCanvas() { animTime = 0; toast('Canvas di-reset.'); }
+
+    function drawOsCanvas(now) {
+      const dt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+      if (app.playing) animTime += dt * app.speedMult;
+
+      const w = canvas.width, h = canvas.height;
+      if (app.bgMode === 'alpha') {
+        ctx.clearRect(0, 0, w, h);
+      } else if (app.bgMode === 'green') {
+        ctx.fillStyle = '#00FF00'; ctx.fillRect(0, 0, w, h);
+      } else if (app.bgMode === 'white') {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      } else if (app.bgMode === 'grid') {
+        ctx.fillStyle = '#f4f7fb'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(37,99,235,0.18)'; ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      } else {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      }
+
+      const prog = (animTime % app.duration) / app.duration;
+      const loopProg = app.loopMode === 'pingpong' ? (prog < 0.5 ? prog * 2 : (1 - prog) * 2) : prog;
+      const theta = loopProg * Math.PI * 2;
+      const isLight = app.bgMode === 'white' || app.bgMode === 'grid' || app.bgMode === 'alpha';
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, 0.72 * app.contrastBoost);
+      for (let i = 0; i < app.particles; i++) {
+        const px = ((i * 97 + Math.cos(theta + i) * 45) % w + w) % w;
+        const py = ((i * 61 + Math.sin(theta + i * 0.7) * 45) % h + h) % h;
+        ctx.fillStyle = i % 3 === 0 ? app.accent : (isLight ? '#0f172a' : '#38bdf8');
+        ctx.beginPath(); ctx.arc(px, py, 3 + (i % 4) * 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      const bars = 6, cw = Math.min(w * 0.62, 540), ch = Math.min(h * 0.36, 220);
+      const sx = (w - cw) / 2, baseY = h * 0.66;
+      for (let i = 0; i < bars; i++) {
+        const bw = (cw / bars) * 0.62;
+        const bx = sx + i * (cw / bars) + (cw / bars - bw) * 0.19;
+        const bh = (0.3 + 0.65 * (0.5 + 0.5 * Math.sin(theta + i * 0.9))) * ch;
+        ctx.fillStyle = i % 2 === 0 ? app.accent : '#16a34a';
+        ctx.strokeStyle = isLight ? '#0f172a' : '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.fillRect(bx, baseY - bh, bw, bh);
+        ctx.strokeRect(bx, baseY - bh, bw, bh);
+      }
+
+      const p = app.prompts[app.activePromptIdx];
+      const label = p ? `${p.title} • ${app.resLabel}` : `3L-Kirom Studio • ${app.resLabel}`;
+      ctx.save();
+      ctx.font = `800 ${Math.max(16, Math.round(w * 0.024))}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
+      ctx.fillText(label, w / 2, h * 0.16);
+      ctx.restore();
+
+      requestAnimationFrame(drawOsCanvas);
+    }
+
+    function exportPNG() {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `3l-kirom-${app.resLabel.toLowerCase()}.png`;
+      a.click();
+      toast('Snapshot PNG diunduh!');
+    }
+
+    function toggleRecord() {
+      if (isRec) { recorder.stop(); return; }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        toast('Browser tidak mendukung MediaRecorder.'); return;
+      }
+      const stream = canvas.captureStream(Math.min(60, app.fps));
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      recChunks = [];
+      recorder = new MediaRecorder(stream, { mimeType: mime });
+      recorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      recorder.onstop = () => {
+        isRec = false;
+        clearTimeout(recTimer);
+        document.getElementById('recPill').style.display = 'none';
+        document.getElementById('recBtn').textContent = '⏺ Record WebM';
+        const blob = new Blob(recChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = app.filename; a.click();
+        URL.revokeObjectURL(url);
+        toast(`Video ${app.filename} diunduh!`);
+      };
+      recorder.start();
+      isRec = true;
+      document.getElementById('recPill').style.display = 'inline-flex';
+      document.getElementById('recBtn').textContent = '⏹ Stop Record';
+      recTimer = setTimeout(() => { if (isRec) recorder.stop(); }, app.duration * 1000);
+      toast(`Merekam ${app.duration} detik...`);
+    }
+
+    /* =====================================================================
+       STAGE 4: API AI CONNECTOR
+       ===================================================================== */
+    function getApiConfig() {
+      try { return JSON.parse(localStorage.getItem(API_KEY_STORAGE) || '{}'); } catch { return {}; }
+    }
+
+    function onProviderChange() {
+      const prov = document.getElementById('aiProvider').value;
+      if (prov === 'gemini') {
+        document.getElementById('aiEndpoint').value = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+        document.getElementById('aiModel').value = 'gemini-2.0-flash';
+      } else if (prov === 'openai') {
+        document.getElementById('aiEndpoint').value = 'https://api.openai.com/v1/chat/completions';
+        document.getElementById('aiModel').value = 'gpt-4o-mini';
+      }
+    }
+
+    function saveApiConfig() {
+      const cfg = {
+        provider: document.getElementById('aiProvider').value,
+        endpoint: document.getElementById('aiEndpoint').value.trim(),
+        model: document.getElementById('aiModel').value.trim(),
+        key: document.getElementById('aiKey').value.trim(),
+        useReal: document.getElementById('useRealApiToggle').checked
+      };
+      localStorage.setItem(API_KEY_STORAGE, JSON.stringify(cfg));
+      updateApiPill(cfg);
+      logApi(`Config disimpan (${cfg.provider}, real=${cfg.useReal}).`);
+      toast('Konfigurasi API disimpan!');
+    }
+
+    function clearApiConfig() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      document.getElementById('aiKey').value = '';
+      document.getElementById('useRealApiToggle').checked = false;
+      document.getElementById('aiProvider').value = 'offline';
+      updateApiPill({ provider: 'offline', useReal: false });
+      logApi('API key dihapus dari localStorage.');
+      toast('API key dihapus.');
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById('aiKey');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateApiPill(cfg) {
+      const el = document.getElementById('pillApiStatus');
+      el.textContent = (cfg.useReal && cfg.key && cfg.provider !== 'offline')
+        ? `AI: ${cfg.provider.toUpperCase()} Aktif` : 'AI: Mode Offline/Simulasi';
+    }
+
+    function logApi(msg) {
+      const box = document.getElementById('apiDiagBox');
+      box.textContent = `[${new Date().toLocaleTimeString('id-ID')}] ${msg}\n` + box.textContent;
+    }
+
+    async function callRealAI(cfg, prompt) {
+      if (cfg.provider === 'gemini') {
+        const res = await fetch(`${cfg.endpoint}?key=${encodeURIComponent(cfg.key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+      const res = await fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` },
+        body: JSON.stringify({ model: cfg.model, messages: [{ role: 'user', content: prompt }] })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      return data.choices?.[0]?.message?.content || '';
+    }
+
+    async function pingApi() {
+      const cfg = getApiConfig();
+      if (!cfg.key || cfg.provider === 'offline') {
+        logApi('Ping simulasi OK (Mode Offline/Simulasi).');
+        toast('Mode Offline/Simulasi siap!');
+        return;
+      }
+      try {
+        await callRealAI(cfg, 'Balas OK');
+        logApi(`Ping ${cfg.provider} BERHASIL.`);
+        toast('Koneksi API berhasil!');
+      } catch (e) {
+        logApi(`Ping GAGAL (${e.message}). Fallback lokal aktif.`);
+        toast('Ping gagal, cek endpoint/CORS/key.');
+      }
+    }
+
+    /* =====================================================================
+       STAGE 5: METADATA MICROSTOCK & BATCH CSV
+       ===================================================================== */
+    function renderPlatforms() {
+      document.getElementById('platformChips').innerHTML = PLATFORMS_10.map(p => `
+        <button class="chip ${app.selectedPlatforms.has(p) ? 'checked' : ''}" onclick="togglePlatform('${p}')">${p}</button>
+      `).join('');
+    }
+    function togglePlatform(p) {
+      if (app.selectedPlatforms.has(p)) app.selectedPlatforms.delete(p); else app.selectedPlatforms.add(p);
+      renderPlatforms();
+    }
+
+    function sendCanvasToMetadata() {
+      const p = app.prompts[app.activePromptIdx];
+      document.getElementById('metaBrief').value = p ? p.brief : app.selectedTrend.idea;
+      app.filename = `3l-kirom-${app.resLabel.toLowerCase()}-${app.ratio.replace(':', 'x')}.webm`;
+      document.getElementById('metaFileInfo').textContent = `Sumber: Canvas aktif (${app.filename})`;
+      generateMetadata();
+      goStage(5);
+    }
+
+    function handleMetaFile(file) {
+      if (!file) return;
+      app.filename = file.name;
+      app.hasUploadedFile = true;
+      document.getElementById('metaFileInfo').textContent = `${file.name} (${(file.size / 1048576).toFixed(2)} MB)`;
+      if (!document.getElementById('metaBrief').value.trim()) {
+        document.getElementById('metaBrief').value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      }
+      toast('File lokal terbaca!');
+    }
+
+    function generateMetadata() {
+      const brief = document.getElementById('metaBrief').value.trim() || 'Microstock motion graphic loop';
+      const type = document.getElementById('metaType').value;
+      const cat = document.getElementById('metaCategory').value;
+      const title = `${brief.slice(0, 75)} - ${app.resLabel} ${type} Loop`;
+      const desc = `Commercial ${type.toLowerCase()} asset created in 3L-Kirom Studio (${app.resLabel}, ${app.ratio}, ${app.loopMode}). Clean motion graphics ready for ${Array.from(app.selectedPlatforms).join(', ')}.`;
+
+      const words = brief.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
+      const baseKw = [
+        'motion graphic', 'loop', 'seamless', 'animation', 'education', 'background', 'vector',
+        'data visualization', 'infographic', '4k', 'hd', 'digital', 'modern', 'concept',
+        'template', 'overlay', 'green screen', 'alpha', 'commercial', 'business', 'science',
+        'technology', 'abstract', 'clean', '3l-kirom'
+      ];
+      app.keywords = Array.from(new Set([...words, ...baseKw])).slice(0, 25);
+
+      document.getElementById('metaTitle').value = title;
+      document.getElementById('metaDesc').value = desc;
+      renderKeywords();
+      toast(`Metadata & ${app.keywords.length} keyword siap!`);
+    }
+
+    function renderKeywords() {
+      document.getElementById('kwCount').textContent = app.keywords.length;
+      document.getElementById('kwChips').innerHTML = app.keywords.map((k, i) => `
+        <span class="kw-chip">${k}<button onclick="delKw(${i})">×</button></span>
+      `).join('');
+    }
+    function delKw(i) { app.keywords.splice(i, 1); renderKeywords(); }
+    function addKw() {
+      const inp = document.getElementById('kwNew');
+      const v = inp.value.trim().toLowerCase();
+      if (v && !app.keywords.includes(v)) { app.keywords.push(v); renderKeywords(); }
+      inp.value = '';
+    }
+
+    function addBatchRow() {
+      const title = document.getElementById('metaTitle').value.trim();
+      const desc = document.getElementById('metaDesc').value.trim();
+      const cat = document.getElementById('metaCategory').value;
+      if (!title) { toast('Generate metadata dulu.'); return; }
+      app.batch.push({ filename: app.filename, title, desc, keywords: app.keywords.join(', '), category: cat });
+      renderBatch();
+      toast('Masuk antrean Batch CSV!');
+    }
+
+    function renderBatch() {
+      document.getElementById('batchBody').innerHTML = app.batch.length
+        ? app.batch.map((r, i) => `<tr><td>${r.filename}</td><td>${r.title}</td><td>${r.category}</td><td><button class="btn btn-sm btn-danger" onclick="app.batch.splice(${i},1);renderBatch();">Hapus</button></td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:var(--muted); text-align:center;">Belum ada baris batch.</td></tr>';
+    }
 
     function exportCSV() {
-      if (!rows.length) { toast('Tidak ada baris untuk di-export.', true); return; }
-      const platform = document.getElementById('platform').value;
-      let headers, lines;
-      if (platform === 'Adobe Stock') {
-        headers = ['Filename', 'Title', 'Keywords', 'Category'];
-        lines = rows.map(r => [r.filename, r.title, r.keywords, r.category]);
-      } else if (platform === 'Shutterstock') {
-        headers = ['Filename', 'Description', 'Keywords', 'Categories'];
-        lines = rows.map(r => [r.filename, r.description || r.title, r.keywords, r.category]);
-      } else {
-        headers = ['Filename', 'Platform', 'Title', 'Description', 'Category', 'Keywords'];
-        lines = rows.map(r => [r.filename, r.platform, r.title, r.description || '', r.category, r.keywords]);
-      }
-      const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...lines.map(l => l.map(csvCell).join(','))].join('\r\n');
-      downloadBlob(csv, 'text/csv;charset=utf-8;', `elkirom-${sanitizeFilename(platform)}-v${APP_VERSION}.csv`);
-      toast('CSV berhasil diunduh.');
-    }
-
-    function exportJSON() {
-      if (!rows.length) { toast('Tidak ada data JSON.', true); return; }
-      downloadBlob(JSON.stringify({ version: APP_VERSION, rows }, null, 2), 'application/json', `elkirom-metadata-v${APP_VERSION}.json`);
-      toast('JSON berhasil diunduh.');
-    }
-
-    function importJSON(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const arr = Array.isArray(parsed) ? parsed : parsed.rows;
-          if (!Array.isArray(arr)) throw new Error('Format JSON tidak valid');
-          rows = arr.map((r, i) => ({ ...r, id: r.id || `${Date.now()}-${i}` }));
-          saveRows(); toast('Import JSON berhasil.');
-        } catch (err) { toast(err.message, true); }
-      };
-      reader.readAsText(file);
-    }
-
-    function importCSV(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const lines = String(reader.result).split(/\r?\n/).filter(Boolean);
-        if (lines.length < 2) { toast('CSV kosong.', true); return; }
-        const imported = lines.slice(1).map((line, i) => {
-          const cols = line.match(/("([^"]|"")*"|[^,]*)/g)?.filter((_, idx, arr) => idx < arr.length - 1 || !line.endsWith(',')) || [];
-          const clean = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"').trim());
-          return {
-            id: `${Date.now()}-${i}`,
-            filename: sanitizeFilename(clean[0] || `asset-${i}.mp4`),
-            platform: 'Adobe Stock',
-            title: clean[1] || 'Imported Asset',
-            keywords: clean[2] || '',
-            category: clean[3] || '8',
-            description: clean[1] || ''
-          };
-        });
-        rows = [...imported, ...rows]; saveRows(); toast(`Import ${imported.length} baris CSV.`);
-      };
-      reader.readAsText(file);
-    }
-
-    function sanitizeFilename(name) {
-      return String(name || 'file').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-');
-    }
-    function downloadBlob(content, type, filename) {
-      const blob = new Blob([content], { type });
+      const rows = app.batch.length ? app.batch : [{
+        filename: app.filename,
+        title: document.getElementById('metaTitle').value.trim(),
+        desc: document.getElementById('metaDesc').value.trim(),
+        keywords: app.keywords.join(', '),
+        category: document.getElementById('metaCategory').value
+      }];
+      const esc = s => `"${String(s || '').replace(/"/g, '""')}"`;
+      const csv = ['Filename,Title,Description,Keywords,Category']
+        .concat(rows.map(r => [esc(r.filename), esc(r.title), esc(r.desc), esc(r.keywords), esc(r.category)].join(',')))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1200);
-    }
-    function esc(s) {
-      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-    function toast(msg, isError = false) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.toggle('error', isError); el.classList.add('show');
-      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800);
+      const a = document.createElement('a'); a.href = url; a.download = '3l-kirom-microstock.csv'; a.click();
+      URL.revokeObjectURL(url);
+      toast('CSV Microstock diunduh!');
     }
 
-    const gemCfg = loadGeminiConfig();
-    document.getElementById('geminiKey').value = gemCfg.key;
-    document.getElementById('geminiModel').value = gemCfg.model;
-    validateLimits();
-    renderTable();
-    animId = requestAnimationFrame(drawFrame);
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+    function copyEl(id) {
+      const el = document.getElementById(id);
+      el.select(); document.execCommand('copy');
+      toast('Tersalin!');
     }
+    function copyKeywords() {
+      const ta = document.createElement('textarea');
+      ta.value = app.keywords.join(', ');
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      toast('Semua keyword tersalin!');
+    }
+
+    /* =====================================================================
+       STAGE 6: VALIDATOR & HISTORY MANAGER
+       ===================================================================== */
+    function runValidator() {
+      const titleLen = document.getElementById('metaTitle').value.trim().length;
+      const kwLen = app.keywords.length;
+      const checks = [
+        { label: 'Resolusi Minimum HD/4K', ok: app.resWidth >= 1280, val: `${app.resLabel} (${app.resWidth}×${app.resHeight})` },
+        { label: 'Latar / Alpha Siap Compositing', ok: ['green', 'alpha', 'grid', 'dark', 'white'].includes(app.bgMode), val: app.bgMode.toUpperCase() },
+        { label: 'Durasi Loop Standar (5–20s)', ok: app.duration >= 5 && app.duration <= 20, val: `${app.duration}s (${app.loopMode})` },
+        { label: 'Panjang Judul SEO (25–140 chars)', ok: titleLen >= 25 && titleLen <= 140, val: `${titleLen} chars` },
+        { label: 'Jumlah Keyword (min. 10)', ok: kwLen >= 10, val: `${kwLen} keywords` },
+        { label: 'Release / Lisensi Komersial', ok: document.getElementById('releaseNotes').value.trim().length > 8, val: 'Verified' }
+      ];
+      document.getElementById('validatorList').innerHTML = checks.map(c => `
+        <div class="check-row">
+          <span>${c.label} <small style="color:var(--muted);">(${c.val})</small></span>
+          <span class="${c.ok ? 'badge-pass' : 'badge-warn'}">${c.ok ? 'PASS' : 'CEK'}</span>
+        </div>
+      `).join('');
+    }
+
+    function getHistory() { try { return JSON.parse(localStorage.getItem(HIST_KEY_STORAGE) || '[]'); } catch { return []; } }
+    function setHistory(list) { localStorage.setItem(HIST_KEY_STORAGE, JSON.stringify(list.slice(0, 25))); renderHistory(); }
+
+    function saveHistoryProject() {
+      const list = getHistory();
+      list.unshift({
+        id: Date.now().toString(),
+        trend: app.selectedTrend.name,
+        res: app.resLabel,
+        ratio: app.ratio,
+        bg: app.bgMode,
+        title: document.getElementById('metaTitle').value || app.selectedTrend.idea,
+        savedAt: new Date().toLocaleString('id-ID')
+      });
+      setHistory(list);
+      toast('Paket disimpan ke History!');
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      document.getElementById('historyGrid').innerHTML = list.length
+        ? list.map(h => `
+          <div class="trend-card">
+            <span class="trend-badge">${h.res} • ${h.ratio}</span>
+            <div style="font-weight:900; font-size:0.86rem;">${h.trend}</div>
+            <div style="font-size:0.75rem; color:var(--muted); margin:0.2rem 0;">${h.title}</div>
+            <div style="font-size:0.7rem; color:var(--muted);">${h.savedAt}</div>
+            <button class="btn btn-sm btn-danger" style="margin-top:0.45rem;" onclick="setHistory(getHistory().filter(x=>x.id!=='${h.id}'))">Hapus</button>
+          </div>
+        `).join('')
+        : '<div class="hint">Belum ada paket tersimpan di History.</div>';
+    }
+
+    function exportHistory() {
+      const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = '3l-kirom-os-history.json'; a.click();
+      toast('History JSON diekspor!');
+    }
+
+    function importHistory(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { setHistory(JSON.parse(r.result)); toast('History berhasil diimpor!'); }
+        catch { toast('File JSON tidak valid.'); }
+      };
+      r.readAsText(file);
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    const dz = document.getElementById('metaDropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files[0]) handleMetaFile(e.dataTransfer.files[0]); });
+
+    window.addEventListener('resize', resizeCanvasFrame);
+    window.onload = function () {
+      const savedApi = getApiConfig();
+      if (savedApi.provider) document.getElementById('aiProvider').value = savedApi.provider;
+      if (savedApi.endpoint) document.getElementById('aiEndpoint').value = savedApi.endpoint;
+      if (savedApi.model) document.getElementById('aiModel').value = savedApi.model;
+      if (savedApi.key) document.getElementById('aiKey').value = savedApi.key;
+      document.getElementById('useRealApiToggle').checked = !!savedApi.useReal;
+      updateApiPill(savedApi);
+
+      renderTrends();
+      renderPlatforms();
+      renderBatch();
+      renderHistory();
+      app.prompts = buildLocal10Prompts(app.selectedTrend.idea, 'Neo-Brutalist Grid', '16:9');
+      renderPrompts();
+      loadPromptToEditor(0);
+      generateMetadata();
+      syncCanvasSpec();
+      runValidator();
+      requestAnimationFrame(drawOsCanvas);
+    };
   </script>
 </body>
 </html>
